@@ -37,6 +37,8 @@ function merged(slug,remote){
  if(!changed)return null;const ev=[...byId.values()].sort((a,b)=>a.ts<b.ts?-1:a.ts>b.ts?1:0);
  return {v:1,who:'Arjen',lesson:slug,updated:new Date().toISOString(),n:ev.length,events:ev};}
 async function flush(slug){
+ if(W.LP_RESET&&W.LP_RESET.ready)try{await W.LP_RESET.ready;}catch(e){}
+ if(W.LP_RESET&&W.LP_RESET.allowRemote===false)return 'local';
  if(!BASE)return 'local';const s=st(slug);
  if(s.busy){s.again=true;return 'busy';}
  if(typeof navigator!=='undefined'&&navigator.onLine===false){sched(slug,30000);return 'offline';}
@@ -51,19 +53,23 @@ async function flush(slug){
  }catch(err){s.fails++;sched(slug,Math.min(300000,5000*Math.pow(2,s.fails)));return 'error';}
  finally{s.busy=false;if(s.again){s.again=false;setTimeout(()=>flush(slug),500);}}}
 /* Beim Verlassen der Seite: ohne vorheriges Lesen senden (mit letztem bekannten Stand) */
-function beacon(slug){if(!BASE)return;const s=st(slug);if(!s.unsent||!s.remote||s.busy)return;const doc=merged(slug,s.remote);if(!doc)return;
+function beacon(slug){if(W.LP_RESET&&W.LP_RESET.allowRemote===false)return;if(!BASE)return;const s=st(slug);if(!s.unsent||!s.remote||s.busy)return;const doc=merged(slug,s.remote);if(!doc)return;
  const body=JSON.stringify(doc);try{fetch(url(slug),{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:body.length<60000});}catch(e){}}
 let SLUG=null;
 function attach(slug){SLUG=slug;
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')beacon(slug);else if(st(slug).unsent)flush(slug);});
- W.addEventListener('pagehide',()=>beacon(slug));
- W.addEventListener('online',()=>flush(slug));
- if(st(slug).unsent)setTimeout(()=>flush(slug),1500);else setTimeout(()=>flush(slug),4000); // Stand abgleichen (heilt verlorene Daten)
+ const go=()=>{
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')beacon(slug);else if(st(slug).unsent)flush(slug);});
+  W.addEventListener('pagehide',()=>beacon(slug));
+  W.addEventListener('online',()=>flush(slug));
+  if(st(slug).unsent)setTimeout(()=>flush(slug),1500);else setTimeout(()=>flush(slug),4000); // Stand abgleichen (heilt verlorene Daten)
+ };
+ if(W.LP_RESET&&W.LP_RESET.pending&&W.LP_RESET.ready)W.LP_RESET.ready.then(go);else go();
 }
 /* Stand-Abgleich (Snapshot): Was im gespeicherten Fortschritt steht (Durchgänge, Bestwerte, gelöste Aufgaben),
    wird pro Kapitel als ein Eintrag mit fester id gemeldet und bei Änderungen ersetzt – nie doppelt.
    So kommen auch Durchgänge an, die vor dem Protokoll oder in einem alten, noch offenen Tab gemacht wurden. */
 function backfill(slug,P,chapters){
+ if(W.LP_RESET&&W.LP_RESET.pending)return 0;
  const prev=get('fr_log_snap_'+slug,{});const now=Date.now();let n=0;
  const put=(key,data)=>{const sig=JSON.stringify(data);if(prev[key]===sig)return;prev[key]=sig;n++;
   event(slug,Object.assign({id:'snap-'+dev+'-'+key,kind:key==='test'?'snapshot_test':'snapshot_chapter',snap:true,backfill:true,rev:now},data));};

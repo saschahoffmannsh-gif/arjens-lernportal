@@ -3,7 +3,7 @@
 'use strict';
 const W=window,C=W.ENC,E=C.E,LG=C.LG,FR=LG.code==='fr',HC=FR?'#1e3a8a':'#0f766e',PG=W.PAGE||{},$=s=>document.querySelector(s),esc=C.esc;
 const TYP={klassenarbeit:{t:'Klassenarbeiten',ic:'🎯',dir:'klassenarbeiten',c:'#1e3a8a',g:['#e11d48','#fb923c']},hausaufgabe:{t:'Hausaufgaben',ic:'📝',dir:'hausaufgaben',c:'#0d9488',g:['#0d9488','#4ade80']}};
-const PKGS=[E.pkg];
+const PKGS=[]; /* Stand auf null: Vokabel-Hausaufgabe (E.pkg) nicht in der Liste */
 const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 const pdate=p=>{const [y,m,d]=p.datum.split('-').map(Number);return new Date(y,m-1,d);};
 const ring=(pct,col)=>`<span class="pk-ring" style="--p:${pct};--rc:${col}"><b>${pct}<small>%</small></b></span>`;

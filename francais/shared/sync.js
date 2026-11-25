@@ -69,6 +69,8 @@ async function getDoc(slug){const ac=typeof AbortController!=='undefined'?new Ab
  finally{clearTimeout(tm);}}
 let loading=null;let state=BASE?'warte':'lokal';
 function load(){if(loading)return loading;
+ if(W.LP_RESET&&W.LP_RESET.pending&&W.LP_RESET.ready){loading=W.LP_RESET.ready.then(()=>{loading=null;return load();});return loading;}
+ if(W.LP_RESET&&W.LP_RESET.allowRemote===false){loading=Promise.resolve({state:'lokal',changed:0});return loading;}
  if(!BASE){loading=Promise.resolve({state:'lokal',changed:0});return loading;}
  if(typeof navigator!=='undefined'&&navigator.onLine===false){state='offline';pill('offline – lokaler Stand','off');loading=Promise.resolve({state,changed:0});return loading;}
  const slugs=(W.LESSONS||[]).map(m=>m.slug);
