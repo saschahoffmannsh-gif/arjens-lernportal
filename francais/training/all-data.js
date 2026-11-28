@@ -2526,6 +2526,1038 @@ hoeren:{vis:'<div class="aset">'+V.b('copain','r',{lbl:'[kɔpɛ̃]'})+V.b('copin
 
 })();
 window.HUBCAP("unite2-volet3");
+/* >>> Wochenend-Training 28.11.2026 */
+(function(){
+/* Lektion: Sich vorstellen & kennenlernen (Wochenend-Training 28.11.2026 · Unité 1) */
+const {F,G,dlg,merk,attn,tip,hoer,card,reveal,grp,spk}=H;
+const {mc,gap,gapw,ord,wr,mt,dl,mul,seg,det,zl}=X;
+window.LESSON={slug:'kennenlernen',title:'Sich vorstellen & kennenlernen',kicker:'Wochenend-Training 28.–29.11.',fr:'Salut! Je m’appelle … · Tu es nouveau?',icon:'👋',color:'#2563eb',testN:8,
+ intro:'Du triffst Yann an deiner französischen Partnerschule. Hier lernst du alles, was du dafür brauchst: <b>begrüßen</b>, <b>dich vorstellen</b>, nach dem <b>Namen</b> fragen, sagen, <b>woher</b> du kommst und in welcher <b>Klasse</b> du bist, <b>nouveau / nouvelle</b>, <b>c’est … / ce sont …</b> und dich <b>verabschieden</b>. Zum Schluss schreibst du ganze Dialoge – genau wie in der Arbeit.'};
+const LS=window.LS,LC=LS.C,LE=LS.E;
+/* Dialog zum Entdecken */
+const D1=[
+ ['Clara','Salut! Je m’appelle Clara. Et toi, comment tu t’appelles?','Hallo! Ich heiße Clara. Und du, wie heißt du?'],
+ ['Karim','Salut, Clara! Je m’appelle Karim.','Hallo, Clara! Ich heiße Karim.'],
+ ['Clara','Tu es nouveau?','Bist du neu?'],
+ ['Karim','Oui, je suis nouveau. Je suis de Berlin.','Ja, ich bin neu. Ich komme aus Berlin.'],
+ ['Clara','Cool! Voilà Théo. Nous sommes en sixième A.','Cool! Das ist Théo. Wir sind in der 6A.'],
+ ['Karim','Moi, je suis en sixième B, dans la classe de madame Fournier.','Ich bin in der 6B, in der Klasse von Frau Fournier.'],
+ ['Théo','Regarde, Karim! Ce sont les surveillants.','Schau mal, Karim! Das sind die Aufsichtspersonen.'],
+ ['Karim','Et la fille avec Jade, c’est qui?','Und das Mädchen bei Jade, wer ist das?'],
+ ['Clara','C’est Yasmine. C’est l’amie de Jade.','Das ist Yasmine. Das ist Jades Freundin.'],
+ ['Théo','Oh, c’est la récré! À plus, Karim!','Oh, es ist Pause! Bis später, Karim!'],
+ ['Karim','À plus!','Bis später!']];
+const C1=[['Clara','Voilà Clara.','Das ist Clara.'],['Théo','Et la fille avec Clara, c’est qui?','Und das Mädchen bei Clara, wer ist das?'],['Clara','C’est Yasmine. C’est l’amie de Clara.','Das ist Yasmine. Das ist Claras Freundin.']];
+const C2=[['Jade','Voilà Noah.','Das ist Noah.'],['Samira','Et le garçon avec Noah, c’est qui?','Und der Junge bei Noah, wer ist das?'],['Jade','C’est Karim. C’est l’ami de Noah.','Das ist Karim. Das ist Noahs Freund.']];
+const TAB_HI=`<table class="t"><tr><th>Was willst du sagen?</th><th>Französisch</th></tr>
+ <tr><td>👋 Hallo! (zu Freunden)</td><td>${F('Salut!')}</td></tr>
+ <tr><td>👋 Guten Tag! (zu allen, auch Erwachsenen)</td><td>${F('Bonjour!')} · ${F('Bonjour, Madame!')} · ${F('Bonjour, Monsieur!')}</td></tr>
+ <tr><td>🙋 Ich heiße Arjen.</td><td>${F('Je m’appelle Arjen.')} · ${F('Moi, c’est Arjen.')}</td></tr>
+ <tr><td>❓ Wie heißt du?</td><td>${F('Comment tu t’appelles?')} · ${F('Tu t’appelles comment?')}</td></tr>
+ <tr><td>❓ Und du? · Und Sie?</td><td>${F('Et toi?')} · ${F('Et vous?')} <span class="wo-de">(zu Erwachsenen)</span></td></tr>
+ <tr><td>🙂 Wie geht’s? – Gut, und dir?</td><td>${F('Ça va?')} – ${F('Ça va, et toi?')}</td></tr></table>`;
+const TAB_BYE=`<table class="t"><tr><th>Tschüss sagen</th><th>Französisch</th></tr>
+ <tr><td>Auf Wiedersehen!</td><td>${F('Au revoir!')}</td></tr><tr><td>Tschüss! (zu Freunden)</td><td>${F('Salut!')}</td></tr>
+ <tr><td>Bis später!</td><td>${F('À plus!')}</td></tr><tr><td>Bis morgen!</td><td>${F('À demain!')}</td></tr><tr><td>Bis bald!</td><td>${F('À bientôt!')}</td></tr></table>`;
+window.CHAPTERS=[
+/* 1 */
+{id:'entdecken',kind:'Einstieg',icon:'🔎',title:'Entdecken: Premier jour!',sub:'Clara lernt den neuen Schüler Karim kennen',lv:1,
+html:card('Lies mit und hör zu','📖','<p>Erster Schultag am Collège. Clara lernt Karim kennen. Oben spielst du den ganzen Dialog ab, neben jeder Sprechblase einen einzelnen Satz. <b>Sprich laut mit!</b></p>'+dlg('Premier jour au collège',D1,{bg:'cour'}))
+ +reveal('🔍 Welche Sätze brauchst du, wenn du jemanden kennenlernst?',`<ul><li>Begrüßen: ${F('Salut!')}</li><li>Name sagen und fragen: ${F('Je m’appelle Clara.')} ${F('Comment tu t’appelles?')}</li><li>Neu? ${F('Tu es nouveau?')} – ${F('Oui, je suis nouveau.')}</li><li>Woher? ${F('Je suis de Berlin.')}</li><li>Klasse: ${F('Nous sommes en sixième A.')}</li><li>Jemanden zeigen: ${F('Voilà Théo.')} ${F('C’est Yasmine.')} ${F('Ce sont les surveillants.')}</li><li>Tschüss: ${F('À plus!')}</li></ul>`),
+ex:[
+ mc('Was bedeutet «Comment tu t’appelles?»',['Wie heißt du?','Wie geht es dir?','Woher kommst du?','Wer ist das?'],'<i>Comment</i> = wie · <i>tu t’appelles</i> = du heißt. Also: Wie heißt du?',{say:'Comment tu t’appelles?'}),
+ mc('Was bedeutet «Tu es nouveau?»',['Bist du neu?','Bist du nett?','Bist du Karim?','Bist du in der 6A?'],'<i>tu es</i> = du bist · <i>nouveau</i> = neu.',{say:'Tu es nouveau?'}),
+ mc('Was bedeutet «Je suis de Berlin.»',['Ich komme aus Berlin.','Ich wohne in Berlin.','Ich bin in Berlin.','Ich fahre nach Berlin.'],'<i>être de</i> + Ort = aus … kommen. Je suis de Berlin. = Ich komme aus Berlin.',{say:'Je suis de Berlin.'}),
+ mc('Was bedeutet «Ce sont les surveillants.»',['Das sind die Aufsichtspersonen.','Das ist der Lehrer.','Sie sind auf dem Schulhof.','Das sind die Schüler.'],'<i>Ce sont</i> = das sind (mehrere) · <i>les surveillants</i> = die Aufsichtspersonen.',{say:'Ce sont les surveillants.'}),
+ mc('Was bedeutet «C’est la récré!»',['Es ist Pause!','Das ist der Schulhof!','Das ist die Klasse!','Es ist Schulschluss!'],'<i>la récré</i> (kurz für <i>la récréation</i>) = die Pause. Der Schulhof heißt <i>la cour</i>.',{say:'C’est la récré!'}),
+ mc('Karim sagt: «Je suis en sixième B.» Was heißt das?',['Ich bin in der 6B.','Ich bin sechs Jahre alt.','Ich komme aus der 6B.','Ich bin der Sechste.'],'<i>en sixième B</i> = in der Klasse 6B.',{say:'Je suis en sixième B.'}),
+ mt('Was gehört zusammen?',[['Salut!','Hallo!'],['À plus!','Bis später!'],['Voilà Théo.','Das ist Théo.'],['C’est qui?','Wer ist das?'],['Regarde!','Schau mal!']],'Diese Sätze brauchst du in jedem Kennenlern-Dialog.',{say:[['','Salut! À plus! Voilà Théo. C’est qui? Regarde!']]}),
+ mul('Mit welchen Sätzen verabschiedest du dich? Tippe alle an.',[['À plus!',1],['À demain!',1],['Au revoir!',1],['Bonjour!',0],['Ça va?',0],['Voilà!',0]],'À plus! (bis später) · À demain! (bis morgen) · Au revoir! (auf Wiedersehen). <i>Bonjour</i> und <i>Ça va?</i> sagst du zur Begrüßung.',{sub:'Mehrere sind richtig.'}),
+]},
+/* 2 */
+{id:'begruessen',kind:'Regel',icon:'🙋',title:'Begrüßen, vorstellen, verabschieden',sub:'Salut! · Je m’appelle … · Comment tu t’appelles? · À plus!',lv:1,
+html:card('Begrüßen und vorstellen','👋',TAB_HI)+card('Verabschieden','🚪',TAB_BYE)
+ +merk('⭐ So schreibst du „heißen“ richtig',`<ul><li>${F('Je m’appelle Arjen.')} – <b>m’</b> + appe<b>ll</b>e (2 × p, 2 × l, am Ende -e)</li><li>${F('Comment tu t’appelles?')} – <b>t’</b> + appe<b>ll</b>e<b>s</b> (bei tu immer <b>-s</b>!)</li><li>${F('Il s’appelle Yann.')} · ${F('Elle s’appelle Nora.')} – <b>s’</b> + appelle</li></ul>`)
+ +attn(`<table class="t"><tr><th>✗ falsch</th><th>✓ richtig</th><th>Warum?</th></tr><tr><td><s>Comment tu t’appelle?</s></td><td>${F('Comment tu t’appelles?')}</td><td>tu → Endung <b>-es</b></td></tr><tr><td><s>Je m’apelle …</s></td><td>${F('Je m’appelle …')}</td><td>2 × p und 2 × l</td></tr><tr><td><s>Salut, Monsieur Lepage!</s></td><td>${F('Bonjour, Monsieur!')}</td><td>Zu Erwachsenen sagt man <b>Bonjour</b>.</td></tr></table>`),
+ex:[
+ seg('Begrüßung oder Verabschiedung?',['👋 Begrüßung','🚪 Tschüss'],[['Bonjour, Madame!','👋 Begrüßung'],['À plus!','🚪 Tschüss'],['À demain, Yann!','🚪 Tschüss'],['Salut, ça va?','👋 Begrüßung'],['Au revoir, Monsieur!','🚪 Tschüss']],'Bonjour / Salut, ça va? = Begrüßung · À plus / À demain / Au revoir = Tschüss.'),
+ gap('Ergänze.','Salut! Je {0} Arjen.',[['m’appelle','t’appelles','appelle']],'ich → <b>je m’appelle</b>.'),
+ gap('Ergänze die Frage.','Et toi, comment tu {0}?',[['t’appelles','m’appelle','t’appelle']],'du → <b>tu t’appelles</b> – mit -s am Ende!'),
+ gap('Ergänze.','Voilà Yann. Il {0} Yann.',[['s’appelle','t’appelles','m’appelle']],'er → <b>il s’appelle</b>.'),
+ mc('Wie fragst du ein Kind nach seinem Namen?',['Comment tu t’appelles?','Comment je m’appelle?','Tu es de Strasbourg?','C’est qui?'],'Wie heißt du? = <b>Comment tu t’appelles?</b> (oder: Tu t’appelles comment?)',{fr:true}),
+ mc('Du begrüßt Monsieur Lepage, den Lehrer. Was passt?',['Bonjour, Monsieur!','Salut, Lepage!','À plus, Monsieur!','Ça va, toi?'],'Zu Erwachsenen: <b>Bonjour, Monsieur / Madame!</b> – <i>Salut</i> nur zu Freunden.',{fr:true}),
+ mc('Du verabschiedest dich bis <b>morgen</b>.',['À demain!','À plus!','Bonjour!','Voilà!'],'Bis morgen = <b>À demain!</b> · Bis später = À plus!',{fr:true}),
+ mc('Du verabschiedest dich bis <b>später</b>.',['À plus!','À demain!','Ça va?','Merci!'],'Bis später = <b>À plus!</b>',{fr:true}),
+ wr('Schreibe auf Französisch: „Wie heißt du?“',['Comment tu t’appelles?','Tu t’appelles comment?','Comment t’appelles-tu?'],'Comment tu t’appelles? – t’ + appelles (pp, ll, -es).',{lv:2}),
+ wr('Schreibe auf Französisch: „Hallo! Ich heiße Arjen.“',['Salut! Je m’appelle Arjen.','Bonjour! Je m’appelle Arjen.','Salut! Moi, c’est Arjen.'],'Salut! Je m’appelle Arjen. – m’ + appelle.',{lv:2}),
+ wr('Schreibe auf Französisch: „Bis später, Yann!“',['À plus, Yann!','À tout à l’heure, Yann!'],'Bis später = <b>À plus!</b> – mit à (Akzent!).',{lv:2}),
+ ord('Bilde die Frage.',['Et toi,','comment','tu','t’appelles','?'],'Et toi, comment tu t’appelles?',['Et toi, tu t’appelles comment?'],{lv:2}),
+]},
+/* 3 */
+{id:'herkunft',kind:'Regel',icon:'📍',title:'Woher kommst du? In welcher Klasse bist du?',sub:'Je suis de Kaiserslautern · en sixième D · la classe de madame Martin',lv:1,
+html:card('Woher kommst du?','📍',`<p>Für die <b>Herkunft</b> nimmst du <b>être de</b> + Ort:</p><ul><li>${F('Je suis de Kaiserslautern.')} – Ich komme aus Kaiserslautern.</li><li>${F('Tu es de Paris?')} – Kommst du aus Paris?</li><li>${F('Yann est de Strasbourg.')} – Yann kommt aus Straßburg.</li><li>${F('Lukas est de Leipzig? – Non, il est de Berlin.')}</li></ul><p class="legend">Achtung: ${F('à la maison')} heißt „zu Hause“ – das ist keine Herkunft!</p>`)
+ +card('In welcher Klasse bist du?','🏫',`<p>Für die <b>Klassenstufe</b> nimmst du <b>en</b> – ohne Artikel:</p><ul><li>${F('Je suis en sixième D.')} – Ich bin in der 6D.</li><li>${F('Nous sommes en sixième A.')} – Wir sind in der 6A.</li><li>${F('Tu es en cinquième B?')} – Bist du in der 7B?</li></ul><p>In Frankreich zählen die Klassen <b>rückwärts</b>: <b>la sixième</b> = 6. Klasse, <b>la cinquième</b> = 7. Klasse.</p><p>Für die Klasse <b>einer Lehrerin / eines Lehrers</b> sagst du <b>la classe de</b> …:</p><ul><li>${F('Je suis dans la classe de madame Martin.')}</li><li>${F('Je suis avec Valentine en sixième B, la classe de madame Martin.')}</li></ul>`)
+ +attn(`<table class="t"><tr><th>✗ falsch</th><th>✓ richtig</th><th>Warum?</th></tr><tr><td><s>Je suis à la maison.</s></td><td>${F('Je suis de Kaiserslautern.')}</td><td>Woher? → <b>être de</b> + Ort</td></tr><tr><td><s>Je suis dans la sixième D.</s></td><td>${F('Je suis en sixième D.')}</td><td>Klassenstufe → <b>en</b></td></tr><tr><td><s>la classe à madame Martin</s></td><td>${F('la classe de madame Martin')}</td><td>von = <b>de</b></td></tr></table>`),
+ex:[
+ mc('Du sagst, woher du kommst (Kaiserslautern).',['Je suis de Kaiserslautern.','Je suis à la maison.','Je suis en Kaiserslautern.','Je m’appelle Kaiserslautern.'],'Woher? → <b>Je suis de</b> + Ort. <i>à la maison</i> heißt „zu Hause“.',{fr:true}),
+ gap('Ergänze.','Lukas est {0} Leipzig?',[['de','à la','en']],'Herkunft → <b>être de</b> + Ort.'),
+ gap('Ergänze.','Clément et moi, nous sommes {0} sixième A.',[['en','de','dans']],'Klassenstufe → <b>en</b> sixième A.'),
+ gap('Ergänze.','Je suis dans la classe {0} madame Martin.',[['de','en','à']],'die Klasse <b>von</b> Frau Martin = la classe <b>de</b> madame Martin.'),
+ seg('de, en oder dans?',['de','en','dans'],[['Je suis … Kaiserslautern.','de'],['Clément est … sixième A.','en'],['Tu es … la classe de monsieur Lepage?','dans'],['Nora est … Strasbourg.','de'],['Nous sommes … cinquième B.','en']],'Herkunft → de · Klassenstufe → en · in der Klasse von … → dans la classe de …'),
+ mc('Was bedeutet «Je suis en cinquième B.»?',['Ich bin in der 7B.','Ich bin in der 5B.','Ich komme aus der 5B.','Ich bin fünf Jahre alt.'],'In Frankreich zählt man rückwärts: <b>la cinquième</b> = die 7. Klasse, <b>la sixième</b> = die 6. Klasse.',{say:'Je suis en cinquième B.'}),
+ wr('Übersetze: „Ich komme aus Kaiserslautern.“',['Je suis de Kaiserslautern.','Moi, je suis de Kaiserslautern.'],'Herkunft → <b>Je suis de</b> Kaiserslautern.',{lv:2,must:true}),
+ wr('Übersetze: „Wir sind in der 6A.“',['Nous sommes en sixième A.','On est en sixième A.','Nous sommes en 6e A.','Nous sommes en 6A.'],'Nous sommes <b>en</b> sixième A.',{lv:2}),
+ wr('Übersetze: „Ich bin in der Klasse von Herrn Lepage.“',['Je suis dans la classe de monsieur Lepage.','Je suis dans la classe de M. Lepage.'],'Je suis dans la classe <b>de</b> monsieur Lepage.',{lv:2}),
+ ord('Bilde den Satz: „Ich bin mit Valentine in der 6B, der Klasse von Frau Martin.“',['Je suis','avec Valentine','en sixième B,','la classe','de madame Martin.'],'Je suis avec Valentine en sixième B, la classe de madame Martin.',['Je suis en sixième B, avec Valentine, la classe de madame Martin.'],{lv:2}),
+ wr('Übersetze: „Kommst du aus Paris?“',['Tu es de Paris?','Est-ce que tu es de Paris?'],'Tu es <b>de</b> Paris? – Frage = Stimme hoch.',{lv:2}),
+]},
+/* 4 */
+{id:'nouveau',kind:'Regel',icon:'👦👧',title:'Junge oder Mädchen? nouveau · nouvelle · l’ami · l’amie',sub:'Das Wort passt sich an die Person an, über die man spricht',lv:1,
+html:card('Ein Junge – ein Mädchen','👦👧',`<p>Manche Wörter verändern sich, je nachdem, ob es um einen <b>Jungen</b> oder ein <b>Mädchen</b> geht:</p>${window.V.agree()}<p class="legend">Man hört bei l’ami / l’amie keinen Unterschied – aber man <b>schreibt</b> ihn!</p>`)
+ +merk('⭐ Wichtig: Um wen geht es?',`<ul><li>Yann fragt <b>dich</b> (Arjen, ein Junge): ${F('Tu es nouveau?','Yann')} – du antwortest: ${F('Oui, je suis nouveau.','Arjen')}</li><li>Yann fragt <b>Nora</b> (ein Mädchen): ${F('Tu es nouvelle?','Yann')} – Nora: ${F('Oui, je suis nouvelle.','Nora')}</li><li>Flore ist ein Mädchen: ${F('C’est l’amie de Francine.')} · Karim ist ein Junge: ${F('C’est l’ami de Noah.')}</li></ul>`)
+ +attn(`<table class="t"><tr><th>✗ falsch</th><th>✓ richtig</th><th>Warum?</th></tr><tr><td><s>(Arjen) Je suis nouvelle.</s></td><td>${F('Je suis nouveau.')}</td><td>👦 Du bist ein Junge → nouveau</td></tr><tr><td><s>Flore, c’est l’ami de Francine.</s></td><td>${F('Flore, c’est l’amie de Francine.')}</td><td>👧 Freundin → l’amie</td></tr><tr><td><s>Nora? Il est nouvelle.</s></td><td>${F('Nora? Elle est nouvelle.')}</td><td>👧 Mädchen → elle</td></tr></table>`),
+ex:[
+ seg('nouveau oder nouvelle?',['nouveau','nouvelle'],[[grp('m')+' Arjen: Je suis …','nouveau'],[grp('f')+' Nora: Je suis …','nouvelle'],[grp('m')+' Yann fragt Arjen: Tu es …?','nouveau'],[grp('f')+' Clara fragt Valentine: Tu es …?','nouvelle'],[grp('m')+' Clément est …','nouveau']],'Junge → <b>nouveau</b> · Mädchen → <b>nouvelle</b>. Entscheidend ist die Person, um die es geht.'),
+ seg('l’ami oder l’amie?',['l’ami','l’amie'],[[grp('f')+' Flore, c’est … de Francine.','l’amie'],[grp('m')+' Karim, c’est … de Noah.','l’ami'],[grp('f')+' Yasmine, c’est … de Clara.','l’amie'],[grp('m')+' Tim, c’est … de David.','l’ami']],'Freund (Junge) → <b>l’ami</b> · Freundin (Mädchen) → <b>l’amie</b>.'),
+ gap('Monsieur Lepage fragt dich (Arjen):','Tu es {0}?',[['nouveau','nouvelle','nouveaux']],'👦 Du bist ein Junge → <b>nouveau</b>.'),
+ gap('Ergänze.','Voilà Nora. {0} est nouvelle.',[['Elle','Il','Elles']],'👧 Nora ist ein Mädchen → <b>elle</b>.'),
+ gap('Ergänze.','Et voilà Flore dans la classe. C’est {0} de Francine.',[['l’amie','l’ami','le ami']],'👧 Flore → <b>l’amie</b> (mit -e).'),
+ mc('Ein Junge sagt: „Ich bin neu.“',['Je suis nouveau.','Je suis nouvelle.','Je suis nouveaux.','Je es nouveau.'],'👦 je suis + <b>nouveau</b>.',{fr:true}),
+ mc('Welcher Satz ist richtig? (Sara ist ein Mädchen.)',['Sara est l’amie de Lara.','Sara est l’ami de Lara.','Sara est le ami de Lara.','Sara est la amie de Lara.'],'👧 l’<b>amie</b> – und vor Vokal immer <b>l’</b> (nie le / la ami).',{fr:true}),
+ wr('Übersetze (du bist ein Junge): „Ja, ich bin neu.“',['Oui, je suis nouveau.'],'👦 Oui, je suis <b>nouveau</b>.',{lv:2,must:true}),
+ wr('Übersetze: „Das ist Flore, die Freundin von Francine.“',['C’est Flore, l’amie de Francine.','C’est Flore. C’est l’amie de Francine.','Voilà Flore, l’amie de Francine.'],'👧 l’<b>amie</b> de Francine.',{lv:2}),
+ wr('Übersetze: „Bist du neu, Nora?“',['Tu es nouvelle, Nora?','Nora, tu es nouvelle?','Est-ce que tu es nouvelle, Nora?'],'👧 Nora ist ein Mädchen → tu es <b>nouvelle</b>.',{lv:2}),
+ wr('Schreibe das Wort richtig: „nouvau“ (neu, Junge)',['nouveau'],'n-o-u-v-<b>eau</b>.',{lv:2}),
+]},
+/* 5 */
+{id:'cest-qui',kind:'Szenen',icon:'🎭',title:'Szenen: Et la fille avec Clara, c’est qui?',sub:'Jemanden zeigen und vorstellen: Voilà … · C’est … · Ce sont …',lv:2,
+html:card('C’est qui?','💬','<p>Lies die zwei Mini-Dialoge. Achte auf <b>la fille → l’amie</b> und <b>le garçon → l’ami</b>.</p>'+dlg('La fille avec Clara',C1,{bg:'cour'})+dlg('Le garçon avec Noah',C2,{bg:'cour'}))
+ +merk('⭐ Jemanden zeigen',`<ul><li>${F('Voilà Clément.')} – Das ist / Da ist Clément.</li><li>${F('C’est Clément.')} – Das ist Clément. (<b>eine</b> Person)</li><li>${F('Ce sont les surveillants.')} – Das sind die Aufsichtspersonen. (<b>mehrere</b>)</li><li>${F('C’est la récré!')} – Es ist Pause!</li></ul>`),
+ex:[
+ dl('Ergänze den Dialog (Barbara / Marie).',[['Clara','Voilà Barbara.'],['Théo','Et la {0} avec Barbara, c’est qui?'],['Clara','C’est Marie. C’est {1} de Barbara.']],[['fille','garçon','fils'],['l’amie','l’ami','la amie']],'Marie ist ein Mädchen → <b>la fille</b> · <b>l’amie</b>.'),
+ dl('Ergänze den Dialog (Pascal / Simon).',[['Jade','Voilà Pascal.'],['Samira','Et le {0} avec Pascal, c’est qui?'],['Jade','C’est Simon. C’est {1} de Pascal.']],[['garçon','fille','frère'],['l’ami','l’amie','le ami']],'Simon ist ein Junge → <b>le garçon</b> · <b>l’ami</b>.'),
+ dl('Ergänze den Dialog (Sonia / Nora).',[['Théo','Voilà Sonia.'],['Clara','Et la fille avec Sonia, {0} qui?'],['Théo','{1} Nora. C’est l’amie de Sonia.']],[['c’est','ce sont','elle est'],['C’est','Il est','Ce sont']],'Wer ist das? → <b>c’est qui?</b> – <b>C’est</b> Nora.'),
+ gapw('Schreibe die fehlenden Wörter (Lara / Sara).','– Voilà Lara.<br>– Et la fille avec Lara, {0} qui?<br>– C’est Sara. C’est {1} de Lara.',[['c’est'],['l’amie']],'c’est qui? · Sara ist ein Mädchen → l’amie.',{lv:2}),
+ gapw('Schreibe die fehlenden Wörter (David / Tim).','– Voilà David.<br>– Et le {0} avec David, c’est qui?<br>– C’est Tim. C’est {1} de David.',[['garçon'],['l’ami']],'Tim ist ein Junge → le garçon · l’ami.',{lv:2}),
+ mc('Yann zeigt auf zwei Aufsichtspersonen: „Das sind die Aufsichtspersonen.“',['Ce sont les surveillants.','Ils sont le surveillant.','C’est les surveillants.','Ce sont le surveillant.'],'Das sind … (mehrere) → <b>Ce sont les</b> surveillant<b>s</b>.',{fr:true,must:true}),
+ mc('Yann stellt dir Clément vor: „Das ist Clément.“',['C’est Clément.','Il est Clément.','Ce sont Clément.','Elle est Clément.'],'Das ist + Name → <b>C’est</b> Clément.',{fr:true}),
+ mc('„Es ist Pause!“',['C’est la récré!','C’est la cour!','Ce sont la récré!','Il est la récréation!'],'Pause = <b>la récré</b> (la récréation). <i>la cour</i> ist der Schulhof.',{fr:true}),
+ wr('Übersetze: „Und der Junge bei Noah, wer ist das?“',['Et le garçon avec Noah, c’est qui?','Et le garçon avec Noah, qui est-ce?'],'Et le garçon avec Noah, c’est qui?',{lv:3}),
+ wr('Übersetze: „Schau mal! Das sind die Aufsichtspersonen.“',['Regarde! Ce sont les surveillants.','Regarde! Ce sont les surveillantes.'],'Regarde! <b>Ce sont les</b> surveillants.',{lv:3,must:true}),
+]},
+/* 6 */
+{id:'dialog',kind:'Training ★★★',icon:'📝',title:'Dialoge schreiben – wie in der Arbeit',sub:'Zeile für Zeile nach deutschen Vorgaben',lv:3,keepOrder:true,
+html:tip('So sieht die Aufgabe in der Arbeit aus: Du bekommst auf Deutsch gesagt, <b>was</b> jemand sagt, und schreibst es auf Französisch. Pro Zeile gibt es <b>2 Punkte</b>. Wichtig sind die <b>Kernteile</b> – Groß-/Kleinschreibung und Satzzeichen sind egal.<br><b>Checkliste:</b> Junge → nouveau · Mädchen → nouvelle · Woher? → je suis de … · Das sind … → ce sont les … · Klasse → en sixième …','📝'),
+ex:[
+ zl('Tu es à l’école en France et tu discutes avec Yann. Écris le dialogue. – Schreibe den Dialog.',[
+  {de:'1. Du begrüßt Yann, stellst dich vor und fragst nach seinem Namen.',sol:['Salut! Je m’appelle Arjen. Comment tu t’appelles?','Salut! Je m’appelle Arjen. Et toi, tu t’appelles comment?'],core:[LC.GREET,LC.NAME,LC.ASK],voice:'Arjen'},
+  {de:'2. Yann stellt sich vor und fragt, ob du neu an der Schule bist.',who:'Yann',voice:'Yann',sol:['Je m’appelle Yann. Tu es nouveau?','Moi, c’est Yann. Tu es nouveau?'],core:[['Je m’appelle Yann',/je m'?\s?appelle yann|moi c'?\s?est yann/],['Tu es nouveau?',/tu es nouveau/]],errs:[LE.NOUVELLE_M]},
+  {de:'3. Du bejahst und teilst Yann mit, woher du kommst.',voice:'Arjen',sol:['Oui, je suis nouveau. Je suis de Kaiserslautern.'],core:[LC.OUI,['Je suis de + Ort',/je suis de (?!a\b|la\b|le\b|l')[a-z]+/]],errs:[LE.DEMAISON,LE.NOUVELLE_M]},
+  {de:'4. Yann stellt dir Clément vor und sagt, dass die beiden in der 6A sind.',who:'Yann',voice:'Yann',sol:['C’est Clément. Nous sommes en sixième A.','Voilà Clément. Nous sommes en sixième A.'],core:[['C’est / Voilà Clément',/(c'?\s?est|voila) clement/],['Nous sommes en sixième A',/(nous sommes|on est) en (sixieme|6e?|6 e) ?a\b/]],errs:[LE.NOUSSONT,LE.DANSCLASSE]},
+  {de:'5. Du sagst, dass du mit Valentine zusammen in der 6B bist, der Klasse von Frau Martin.',voice:'Arjen',sol:['Je suis avec Valentine en sixième B, la classe de madame Martin.','Valentine et moi, nous sommes en sixième B, la classe de madame Martin.'],core:[['avec Valentine',/avec valentine|valentine et moi/],['en sixième B',/en (sixieme|6e?|6 e) ?b\b/],['la classe de madame Martin',/classe de (madame|mme) martin/]],errs:[LE.DANSCLASSE]},
+  {de:'6. Yann zeigt auf zwei Personen auf dem Hof und sagt, dass das die Aufsichtspersonen sind.',who:'Yann',voice:'Yann',sol:['Regarde! Ce sont les surveillants.'],core:[LC.CESONT,LC.SURV],errs:[LE.ILSSONTLE,LE.PLS]},
+  {de:'7. Yann fügt hinzu, dass Pause ist. Dann verabschiedet er sich.',who:'Yann',voice:'Yann',sol:['C’est la récré! À plus!','C’est la récréation! Au revoir!'],core:[LC.RECRE,LC.BYE],errs:[LE.COUR]},
+  {de:'8. Du verabschiedest dich von Yann bis später.',voice:'Arjen',sol:['À plus, Yann!'],core:[['À plus',/\ba plus\b/]]}],'Musterdialog: siehe Lösung.',{must:true}),
+ zl('Dein französischer Austauschpartner Hugo besucht deine Schule. Schreibe den Dialog.',[
+  {de:'1. Du begrüßt Hugo und fragst, wie es ihm geht.',voice:'Arjen',sol:['Salut, Hugo! Ça va?','Bonjour, Hugo! Ça va?'],core:[LC.GREET,LC.CAVA]},
+  {de:'2. Er antwortet: Gut, und dir?',who:'Hugo',voice:'Yann',sol:['Ça va, et toi?','Ça va bien, et toi?'],core:[['Ça va',/\bca va\b/],['et toi?',/\bet toi\b/]]},
+  {de:'3. Du sagst, in welche Klasse du gehst (6D).',voice:'Arjen',sol:['Je suis en sixième D.'],core:[LC.EN6D],errs:[LE.DANSCLASSE]},
+  {de:'4. Er fragt, ob du in der Klasse von Herrn Lepage bist.',who:'Hugo',voice:'Yann',sol:['Tu es dans la classe de monsieur Lepage?'],core:[['Tu es …?',/\btu es\b/],['dans la classe de monsieur Lepage',/dans la classe de (monsieur|m) lepage/]]},
+  {de:'5. Du verneinst und sagst, dass du in der Klasse von Frau Martin bist.',voice:'Arjen',sol:['Non. Je suis dans la classe de madame Martin.'],core:[LC.NON,['Je suis dans la classe de madame Martin',/je suis dans la classe de (madame|mme) martin/]]},
+  {de:'6. Du zeigst auf ein Mädchen und sagst, dass das Nora ist. Sie ist neu.',voice:'Arjen',sol:['C’est Nora. Elle est nouvelle.','Voilà Nora. Elle est nouvelle.'],core:[['C’est / Voilà Nora',/(c'?\s?est|voila) nora/],['Elle est nouvelle',/\belle est nouvelle\b/]],errs:[LE.IL_F,LE.NOUVEAU_F]},
+  {de:'7. Du verabschiedest dich bis morgen.',voice:'Arjen',sol:['À demain, Hugo!','Au revoir, Hugo! À demain!'],core:[['À demain',/\ba demain\b/]]}],'Musterdialog: siehe Lösung.'),
+ zl('Du zeigst Yann deine Freundinnen. Schreibe die Sätze.',[
+  {de:'1. Du sagst: Das ist Flore. Sie ist die Freundin von Francine.',voice:'Arjen',sol:['C’est Flore. C’est l’amie de Francine.','Voilà Flore. Elle est l’amie de Francine.'],core:[['C’est / Voilà Flore',/(c'?\s?est|voila) flore/],['l’amie de Francine',/l'?\s?amie de francine/]],errs:[LE.LAMI_F,LE.IL_F]},
+  {de:'2. Du sagst: Flore und Nora sind in der 6B.',voice:'Arjen',sol:['Flore et Nora sont en sixième B.','Elles sont en sixième B.'],core:[['… sont',/\bsont\b/],['en sixième B',/en (sixieme|6e?|6 e) ?b\b/]],errs:[LE.DANSCLASSE]},
+  {de:'3. Du sagst: Sie (die beiden Mädchen) sind aus Berlin.',voice:'Arjen',sol:['Elles sont de Berlin.'],core:[['Elles sont',/\belles sont\b/],['de Berlin',/\bde berlin\b/]],errs:[LE.ILS_F,LE.DEMAISON]},
+  {de:'4. Yann fragt: Und die zwei Frauen auf dem Hof, wer ist das?',who:'Yann',voice:'Yann',sol:['Et les deux dames dans la cour, c’est qui?','Et les deux femmes dans la cour, c’est qui?'],core:[['dans la cour',/dans la cour/],['c’est qui?',/c'?\s?est qui|qui est ce/]]},
+  {de:'5. Du antwortest: Das sind die Aufsichtspersonen, Frau Leroc und Frau Marty.',voice:'Arjen',sol:['Ce sont les surveillantes, madame Leroc et madame Marty.'],core:[LC.CESONT,['les surveillantes',/\bles surveillantes\b/]],errs:[LE.ILSSONTLE,LE.PLS,[/\bles surveillants\b/,'👩👩 Zwei Frauen → les surveillant<b>es</b> (weiblich, Plural).']]}],'Musterlösung: siehe Lösung.'),
+]},
+/* 7 */
+{id:'spiel',kind:'Spiel',icon:'💬',title:'Spiel: Chat mit Yann',sub:'Wähle im Chat immer die richtige Antwort',lv:2,openHtml:true,
+html:'<div class="wg" data-wg="chat-yann" style="--c:#2563eb"></div>'+tip('Nach dem Chat: Bei <b>„Jetzt üben“</b> baust du die wichtigsten Sätze noch einmal selbst.','💡'),
+ex:[
+ ord('Bilde den Satz.',['Moi,','je suis','en sixième D','.'],'Moi, je suis en sixième D.',[]),
+ ord('Bilde den Satz.',['Salut!','Je m’appelle','Arjen.','Je suis','de Kaiserslautern.'],'Salut! Je m’appelle Arjen. Je suis de Kaiserslautern.',[]),
+ ord('Bilde die Frage.',['Et','la fille','avec Clément,','c’est qui','?'],'Et la fille avec Clément, c’est qui?',[]),
+ ord('Bilde den Satz.',['Regarde!','Ce sont','les surveillants.'],'Regarde! Ce sont les surveillants.',[]),
+ ord('Bilde den Satz.',['Oh,','c’est','la récré!','À plus,','Yann!'],'Oh, c’est la récré! À plus, Yann!',[]),
+]},
+/* 8 */
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'Finde die typischen Fehler – deine Stolpersteine',lv:2,
+html:attn(`<table class="t"><tr><th>✗ falsch</th><th>✓ richtig</th></tr><tr><td><s>Comment tu t’appelle?</s></td><td>${F('Comment tu t’appelles?')}</td></tr><tr><td><s>(Arjen) Je suis nouvelle.</s></td><td>${F('Je suis nouveau.')}</td></tr><tr><td><s>Je suis à la maison.</s> (Woher?)</td><td>${F('Je suis de Kaiserslautern.')}</td></tr><tr><td><s>Ils sont le surveillant.</s></td><td>${F('Ce sont les surveillants.')}</td></tr><tr><td><s>C’est l’ami de Francine.</s> (Flore)</td><td>${F('C’est l’amie de Francine.')}</td></tr><tr><td><s>Clement</s></td><td>${F('Clément')} – mit Akzent!</td></tr></table>`,'Attention! Diese Fehler passieren oft')
+ +tip('<b>Detektiv-Trick:</b> Frag bei jedem Satz: <b>Junge oder Mädchen?</b> · <b>einer oder mehrere?</b> · <b>Woher / welche Klasse?</b>','🔍'),
+ex:[
+ det('Finde die Fehler im Dialog.','Salut! Je [m’apelle|m’appelle] Arjen. Et toi, comment tu [t’appelle|t’appelles]? – Je m’appelle Yann. Tu es nouveau?','Je m’appelle (pp, ll) · tu t’appelles (mit -s).'),
+ det('Finde die Fehler. (Arjen ist ein Junge.)','Oui, je suis [nouvelle|nouveau]. Je suis [à la maison|de Kaiserslautern]. Je suis en sixième D.','Junge → nouveau · Woher? → je suis de + Ort.'),
+ det('Finde die Fehler.','Regarde! [Ils sont|Ce sont] [le surveillant|les surveillants]. C’est la récré. À plus!','Das sind … (mehrere) → Ce sont les surveillants.'),
+ det('Finde die Fehler.','Voilà Flore. C’est [l’ami|l’amie] de Francine. [Il|Elle] est en sixième B.','Flore ist ein Mädchen → l’amie · elle.'),
+ det('Finde die Fehler.','Voilà madame Leroc et madame Marty. [Ils|Elles] sont dans la cour. Ce sont les [surveillants|surveillantes].','Zwei Frauen → elles · les surveillantes.'),
+ wr('Verbessere den Satz: «Je suis dans la sixième D.»',['Je suis en sixième D.'],'Klassenstufe → <b>en</b> sixième D.',{lv:2}),
+ wr('Verbessere den Satz: «Clement est l’ami de Yann.»',['Clément est l’ami de Yann.'],'<b>Clément</b> schreibt man mit é.',{lv:2}),
+ mc('Welcher Satz ist <b>falsch</b>?',['Nora? Il est nouvelle.','Nora? Elle est nouvelle.','Yann? Il est nouveau.','Clément? Il est de Paris.'],'Nora ist ein Mädchen → <b>Elle</b> est nouvelle.',{fr:true}),
+]},
+/* 9 */
+{id:'hoeren',kind:'Hören',icon:'🎧',title:'Hören & Aussprache',sub:'Genau hinhören: Wer? Woher? Welche Klasse?',lv:2,
+html:hoer(`<ul><li>${F('Je m’appelle')} [ʒə mapɛl] – das e am Ende hört man nicht.</li><li>${F('nouveau')} [nuvo] – ${F('nouvelle')} [nuvɛl]: bei nouvelle hört man das <b>l</b>!</li><li>${F('Ce sont')} [sə sɔ̃] – ${F('Ils sont')} [il sɔ̃]: hör auf den Anfang.</li><li>${F('l’ami')} und ${F('l’amie')} klingen <b>gleich</b> – den Unterschied siehst du nur beim Schreiben.</li></ul>`),
+ex:[
+ mc('Hör zu: Woher kommt Yann?',['aus Straßburg','aus Paris','aus Berlin','aus Kaiserslautern'],'«Je suis de Strasbourg.» = Ich komme aus Straßburg.',{au:[['Yann','Salut! Je m’appelle Yann. Je suis de Strasbourg.']]}),
+ mc('Hör zu: In welcher Klasse ist Nora?',['in der 7B','in der 6B','in der 5B','in der 6A'],'«Je suis en cinquième B.» – la cinquième = 7. Klasse.',{au:[['Nora','Bonjour! Je suis Nora. Je suis en cinquième B.']]}),
+ mc('Hör zu: Wer wird gefragt – ein Junge oder ein Mädchen?',['ein Mädchen (nouvelle)','ein Junge (nouveau)'],'Man hört das <b>l</b> am Ende: nouve<b>lle</b> → ein Mädchen.',{au:[['Yann','Tu es nouvelle?']],say:false}),
+ mc('Hör zu: Was sagt Clément?',['Bis morgen, Arjen!','Bis später, Arjen!','Hallo, Arjen!','Auf Wiedersehen, Arjen!'],'«À demain!» = Bis morgen!',{au:[['Clément','À demain, Arjen!']]}),
+ seg('Hör zu: Begrüßung oder Verabschiedung?',['👋 Begrüßung','🚪 Tschüss'],[['Satz 1','👋 Begrüßung','Bonjour, Madame!'],['Satz 2','🚪 Tschüss','Au revoir, Monsieur!'],['Satz 3','🚪 Tschüss','À plus!'],['Satz 4','👋 Begrüßung','Salut, ça va?']],'Bonjour / Salut, ça va? → Begrüßung · Au revoir / À plus → Tschüss.',{sub:'Tippe auf 🔊 und wähle dann.'}),
+ gapw('Hör zu und ergänze.','Comment tu {0}?',[['t’appelles']],'Comment tu t’appelles? – t’ + appelles.',{au:'Comment tu t’appelles?'}),
+ gapw('Hör zu und ergänze.','Je suis {0} Kaiserslautern. Je suis {1} sixième D.',[['de'],['en']],'Je suis de Kaiserslautern. Je suis en sixième D.',{au:[['Arjen','Je suis de Kaiserslautern. Je suis en sixième D.']]}),
+ gapw('Hör zu und ergänze.','{0} les surveillants. C’est la {1}!',[['Ce sont'],['récré']],'Ce sont les surveillants. C’est la récré!',{au:[['Yann','Ce sont les surveillants. C’est la récré!']]}),
+]},
+];
+window.TEST_EX=[
+ wr('Übersetze: „Wie heißt du?“',['Comment tu t’appelles?','Tu t’appelles comment?','Comment t’appelles-tu?'],'Comment tu t’appelles?'),
+ wr('Übersetze: „Ich komme aus Kaiserslautern.“',['Je suis de Kaiserslautern.','Moi, je suis de Kaiserslautern.'],'Je suis de Kaiserslautern.'),
+ wr('Übersetze (Arjen spricht): „Ja, ich bin neu.“',['Oui, je suis nouveau.'],'Junge → nouveau.'),
+ wr('Übersetze: „Das sind die Aufsichtspersonen.“',['Ce sont les surveillants.','Ce sont les surveillantes.'],'Ce sont les surveillants.'),
+ wr('Übersetze: „Wir sind in der 6A.“',['Nous sommes en sixième A.','On est en sixième A.','Nous sommes en 6e A.','Nous sommes en 6A.'],'Nous sommes en sixième A.'),
+ wr('Übersetze: „Es ist Pause! Bis später!“',['C’est la récré! À plus!','C’est la récréation! À plus!'],'C’est la récré! À plus!'),
+ wr('Übersetze: „Und das Mädchen bei Clara, wer ist das?“',['Et la fille avec Clara, c’est qui?','Et la fille avec Clara, qui est-ce?'],'Et la fille avec Clara, c’est qui?'),
+ gapw('Ergänze den Dialog.','Yann: Salut! Je m’appelle Yann. Et toi, comment tu {0}?<br>Arjen: Je m’appelle Arjen. Je suis {1} Kaiserslautern. Je suis {2} sixième D.',[['t’appelles'],['de'],['en']],'tu t’appelles · je suis de … · en sixième D.'),
+ gap('Wähle die richtigen Wörter.','Voilà Flore. C’est {0} de Francine. {1} est en sixième B.',[['l’amie','l’ami','la amie'],['Elle','Il','Elles']],'Flore ist ein Mädchen → l’amie · Elle.'),
+ mc('Du (Arjen) antwortest auf «Tu es nouveau?»:',['Oui, je suis nouveau.','Oui, je suis nouvelle.','Oui, tu es nouveau.','Oui, il est nouveau.'],'Von dir selbst: je suis · Junge: nouveau.',{fr:true}),
+];
+H.setRun({entdecken:4,begruessen:5,herkunft:5,nouveau:5,'cest-qui':4,dialog:1,spiel:2,fehler:3,hoeren:4},{dialog:[0],test:[0,2]});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'chat-yann':{type:'chat',ic:'💬',t:'Chat mit Yann',partner:'Yann',sub:'Yann aus deiner Partnerschule schreibt dir. Wähle immer die passende Antwort. Gezählt wird, was beim <b>ersten</b> Versuch richtig ist.',steps:[
+ {them:'Salut! Je m’appelle Yann. Et toi, comment tu t’appelles?',opts:['Salut, Yann! Je m’appelle Arjen.','Salut! Tu t’appelles Arjen.','Au revoir, Yann!'],why:'Yann fragt nach deinem Namen → <b>Je m’appelle</b> Arjen.'},
+ {them:'Tu es nouveau?',opts:['Oui, je suis nouveau.','Oui, je suis nouvelle.','Oui, tu es nouveau.'],why:'Du bist ein Junge → <b>nouveau</b>. Und über dich selbst: <b>je suis</b>.'},
+ {them:'Tu es de Paris?',opts:['Non, je suis de Kaiserslautern.','Non, je suis à la maison.','Oui, je suis de Kaiserslautern.'],why:'Paris? Nein → <b>Non</b>. Woher → <b>Je suis de</b> + Ort.'},
+ {them:'Moi, je suis en sixième A. Et toi?',opts:['Moi, je suis en sixième D.','Moi, tu es en sixième D.','Moi, je suis dans la sixième D.'],why:'Klasse → <b>je suis en</b> sixième D.'},
+ {them:'Regarde! C’est Clément. C’est mon ami.',opts:['Salut, Clément!','Au revoir, Clément!','C’est qui?'],why:'Du lernst Clément kennen → begrüßen: <b>Salut!</b>'},
+ {task:'Du zeigst auf ein Mädchen bei Clément und fragst, wer das ist.',opts:['Et la fille avec Clément, c’est qui?','Et le garçon avec Clément, c’est qui?','Et la fille avec Clément, ce sont qui?'],why:'Mädchen = <b>la fille</b> · Wer ist das? = <b>c’est qui?</b>'},
+ {them:'C’est Nora. C’est l’amie de Clément. Elle est nouvelle aussi.'},
+ {them:'Et voilà madame Leroc et madame Marty. Ce sont les surveillantes.',task:'Du sagst: „Sie sind auf dem Schulhof.“',opts:['Elles sont dans la cour.','Ils sont dans la cour.','Elle est dans la cour.'],why:'Zwei Frauen → <b>elles sont</b>.'},
+ {them:'Oh! C’est la récré. À plus, Arjen!',task:'Du verabschiedest dich bis später.',opts:['À plus, Yann!','Bonjour, Yann!','À la maison, Yann!'],why:'Bis später = <b>À plus!</b>'}]}});
+H.setIntro({
+_lesson:{t:'Sich vorstellen & kennenlernen',
+ was:'Du lernst jemanden an der französischen Schule kennen: Du <b>begrüßt</b>, sagst deinen <b>Namen</b>, fragst nach seinem, sagst, <b>woher</b> du kommst und in welcher <b>Klasse</b> du bist – und verabschiedest dich.',
+ warum:'Genau so eine Aufgabe kommt in der Arbeit: <b>Dialog Zeile für Zeile</b> nach deutschen Vorgaben. Wer die festen Sätze sicher kann, holt hier viele Punkte.',
+ schritte:['Begrüßen: Salut! / Bonjour!','Name: Je m’appelle … – Comment tu t’appelles?','Neu? Woher? Klasse? – Je suis nouveau · Je suis de … · Je suis en sixième D.','Zeigen: Voilà … · C’est … · Ce sont les …','Tschüss: À plus! · À demain! · Au revoir!'],
+ bsp:[['Salut! Je m’appelle Arjen. Comment tu t’appelles?','Hallo! Ich heiße Arjen. Wie heißt du?','Arjen'],['Tu es nouveau? – Oui, je suis nouveau.','Bist du neu? – Ja, ich bin neu.','Yann'],['Je suis de Kaiserslautern.','Ich komme aus Kaiserslautern.','Arjen'],['Ce sont les surveillants. C’est la récré!','Das sind die Aufsichtspersonen. Es ist Pause!','Yann']],
+ merk:'Woher? → je suis de … · Klasse → en sixième … · Junge → nouveau · Mädchen → nouvelle · mehrere → ce sont les …',
+ fallen:[['Comment tu t’appelle?','Comment tu t’appelles?','tu → <b>-es</b>.'],['Je suis à la maison.','Je suis de Kaiserslautern.','📍 Woher? → <b>Je suis de</b> + Ort.'],['Ils sont le surveillant.','Ce sont les surveillants.','👥 Das sind … → <b>Ce sont les</b> …']]},
+entdecken:{rule:'Die wichtigsten Kennenlern-Sätze: Salut! · Je m’appelle … · Comment tu t’appelles? · Tu es nouveau? · Je suis de … · À plus!',t:'Entdecken: Premier jour!',
+ was:'Clara lernt Karim kennen. Du hörst und liest den ganzen Dialog und findest die wichtigsten Sätze.',
+ warum:'Wenn du die Sätze einmal im Zusammenhang gehört hast, kannst du sie dir viel leichter merken.',
+ schritte:['Dialog einmal ganz anhören.','Satz für Satz mitlesen und laut nachsprechen.','Die Aufgaben lösen.'],
+ bsp:[['Tu es nouveau?','Bist du neu?','Clara'],['Je suis de Berlin.','Ich komme aus Berlin.','Karim'],['C’est la récré!','Es ist Pause!','Théo']],
+ merk:'Erst hören, dann nachsprechen, dann schreiben.',fallen:['<i>la cour</i> = der Schulhof · <i>la récré</i> = die Pause.']},
+begruessen:{rule:'Hallo = Salut (Freunde) / Bonjour (alle) · Ich heiße = je m’appelle · Wie heißt du? = Comment tu t’appelles? · Bis später = À plus · Bis morgen = À demain',t:'Begrüßen, vorstellen, verabschieden',
+ was:'Feste Sätze zum Begrüßen, Vorstellen und Verabschieden.',
+ warum:'Sie kommen in jedem Dialog vor – und in der Arbeit gibt es dafür sichere Punkte, wenn die Schreibweise stimmt.',
+ schritte:['Mit wem sprichst du? Freund → Salut · Erwachsene → Bonjour, Madame / Monsieur.','Name: je m’appelle (m’ + appelle).','Frage: Comment tu t’appelles? (t’ + appelles mit -s).','Tschüss: À plus! (später) · À demain! (morgen) · Au revoir!'],
+ bsp:[['Salut! Je m’appelle Arjen.','Hallo! Ich heiße Arjen.','Arjen'],['Comment tu t’appelles?','Wie heißt du?','Yann'],['Bonjour, Monsieur!','Guten Tag!','Arjen'],['À plus, Yann!','Bis später, Yann!','Arjen']],
+ merk:'je m’appelle · tu t’appelles · il / elle s’appelle',
+ fallen:[['Comment tu t’appelle?','Comment tu t’appelles?','tu → immer <b>-s</b>.'],['Je m’apelle Arjen.','Je m’appelle Arjen.','2 × p, 2 × l.']]},
+herkunft:{rule:'Woher? → être de + Ort (Je suis de Kaiserslautern.) · Klasse → en sixième D · Klasse von … → la classe de madame Martin',t:'Woher kommst du? In welcher Klasse bist du?',
+ was:'Du sagst, woher du kommst und in welcher Klasse du bist.',
+ warum:'In der Arbeit kam genau das dran: „Du teilst Yann mit, wo du herkommst.“ Die Antwort ist <b>Je suis de Kaiserslautern.</b>',
+ schritte:['Woher? → Je suis <b>de</b> + Stadt.','Klassenstufe → <b>en</b> sixième / cinquième + Buchstabe.','Klasse einer Lehrerin → <b>dans la classe de</b> madame …'],
+ bsp:[['Je suis de Kaiserslautern.','Ich komme aus Kaiserslautern.','Arjen'],['Je suis en sixième D.','Ich bin in der 6D.','Arjen'],['Je suis dans la classe de madame Martin.','Ich bin in der Klasse von Frau Martin.','Valentine']],
+ merk:'de = aus (Herkunft) · en = in (Klassenstufe)',
+ fallen:[['Je suis à la maison.','Je suis de Kaiserslautern.','<i>à la maison</i> = zu Hause.'],['Je suis dans la sixième D.','Je suis en sixième D.','Klassenstufe → <b>en</b>.']]},
+nouveau:{rule:'Junge → nouveau / l’ami · Mädchen → nouvelle / l’amie – es zählt die Person, um die es geht.',t:'nouveau · nouvelle · l’ami · l’amie',
+ was:'Manche Wörter haben eine Form für Jungen und eine für Mädchen.',
+ warum:'Hier hast du in der Arbeit Punkte verloren: Du bist ein Junge → <b>nouveau</b>. Flore ist ein Mädchen → <b>l’amie</b>.',
+ schritte:['Um wen geht es?','Junge → nouveau, l’ami, il.','Mädchen → nouvelle, l’amie, elle.'],
+ bsp:[['Tu es nouveau, Arjen?','Bist du neu, Arjen?','Yann'],['Tu es nouvelle, Nora?','Bist du neu, Nora?','Yann'],['C’est l’amie de Francine.','Das ist Francines Freundin.','Arjen']],
+ merk:'👦 nouveau · l’ami · il — 👧 nouvelle · l’amie · elle',
+ fallen:[['(Arjen) Je suis nouvelle.','Je suis nouveau.','👦 Junge → nouveau.'],['Flore, c’est l’ami de Francine.','Flore, c’est l’amie de Francine.','👧 Freundin → l’amie.']]},
+'cest-qui':{rule:'Wer ist das? → C’est + Name. Mehrere → Ce sont les … · la fille → l’amie · le garçon → l’ami',t:'Szenen: C’est qui?',
+ was:'Du zeigst jemanden und sagst, wer das ist – wie in den Dialogen aus dem Buch.',
+ warum:'Mit <b>c’est</b> und <b>ce sont</b> stellst du Personen vor. Das brauchst du in fast jedem Dialog.',
+ schritte:['Voilà … = Das ist / Da ist …','Wer ist das? → c’est qui?','Eine Person → C’est … · mehrere → Ce sont les …'],
+ bsp:[['Et la fille avec Clara, c’est qui?','Und das Mädchen bei Clara, wer ist das?','Théo'],['C’est Yasmine. C’est l’amie de Clara.','Das ist Yasmine. Das ist Claras Freundin.','Clara'],['Ce sont les surveillants.','Das sind die Aufsichtspersonen.','Yann']],
+ merk:'eine Person → C’est … · mehrere → Ce sont les …',
+ fallen:[['Ils sont le surveillant.','Ce sont les surveillants.','Das sind … → Ce sont les …'],['C’est la cour! (Pause)','C’est la récré!','Pause = la récré.']]},
+dialog:{rule:'Zeile für Zeile: jede Zeile 2 Punkte – Kernteile richtig: Name, nouveau/nouvelle, je suis de …, en sixième …, ce sont les …',t:'Dialoge schreiben',
+ was:'Du schreibst ganze Dialoge nach deutschen Vorgaben – genau wie in der Arbeit.',
+ warum:'So bekommst du Routine. Jede Zeile wird mit Punkten bewertet – wie beim Lehrer.',
+ schritte:['Deutsche Vorgabe lesen: Wer spricht? Mit wem?','Passenden festen Satz wählen.','Junge/Mädchen, einer/mehrere prüfen.','Akzente und Apostroph kontrollieren.'],
+ bsp:[['Salut! Je m’appelle Arjen. Comment tu t’appelles?','Du begrüßt Yann und fragst nach seinem Namen.','Arjen'],['Oui, je suis nouveau. Je suis de Kaiserslautern.','Du bejahst und sagst, woher du kommst.','Arjen']],
+ merk:'Keine Teilaufgabe auslassen – auch ein halber Satz bringt Punkte!',
+ fallen:['Teilaufgabe leer gelassen = 0 Punkte. Schreib immer etwas!']},
+spiel:{rule:'Im Chat: Name (je m’appelle) · nouveau · je suis de … · en sixième … · c’est qui? · elles sont · À plus!',t:'Spiel: Chat mit Yann',
+ was:'Ein Chat mit Yann – du wählst immer die passende Antwort.',schritte:['Lies, was Yann schreibt.','Wähle die passende Antwort.','Danach: Sätze selbst bauen (Jetzt üben).'],
+ merk:'Erst lesen, dann antworten.'},
+fehler:{rule:'Prüfe: tu t’appelles (-s) · Junge nouveau / Mädchen nouvelle · Woher → je suis de · mehrere → ce sont les · Freundin → l’amie · Akzente',t:'Fehlerdetektiv',
+ was:'Hier findest du die Fehler, die oft passieren.',schritte:['Satz zweimal lesen.','Junge / Mädchen? einer / mehrere?','Falsches Wort antippen.'],
+ merk:'Detektiv-Fragen: Wer? Wie viele? Woher?',fallen:[['Je suis à la maison.','Je suis de Kaiserslautern.','Herkunft → de.']]},
+hoeren:{rule:'Genau hinhören: nouveau [nuvo] / nouvelle [nuvɛl] · ce sont / ils sont · de (Herkunft) / en (Klasse)',t:'Hören & Aussprache',
+ was:'Du hörst kurze Sätze und verstehst, wer spricht, woher er kommt und in welche Klasse er geht.',schritte:['Erst anhören.','Auf Schlüsselwörter achten (de …, en …).','Antworten, dann Transkript lesen.'],
+ merk:'Hören → verstehen → schreiben',fallen:['l’ami und l’amie klingen gleich – beim Schreiben aufpassen!']}
+});
+(function(){const V=window.V;
+window.HERO=window.HERO||{};window.HERO.kennenlernen='<div class="aset" style="justify-content:center">'+V.who(['Arjen','Yann','Nora'])+'</div>';
+H.patchIntro({
+_lesson:{vis:'<div class="aset">'+V.who(['Arjen','Yann'])+'</div>'+V.train('Je/p|suis/v|de Kaiserslautern./r')},
+herkunft:{vis:V.train('Je/p|suis/v|de Kaiserslautern./r')+V.train('Je/p|suis/v|en sixième D./r')},
+nouveau:{vis:window.V.agree()},
+'cest-qui':{vis:V.vs('Ils/p|sont/v|le surveillant./r','Ce/p|sont/v|les surveillants./r')}
+});
+})();
+window.WO&&window.WO.fix();
+
+
+})();
+window.HUBCAP("kennenlernen");
+(function(){
+/* Lektion: être, Personalpronomen & c’est / ce sont (Wochenend-Training 28.11.2026) */
+const {F,G,conj,dlg,merk,attn,tip,hoer,card,reveal,grp,spk}=H;
+const {mc,gap,gapw,ord,wr,mt,dl,mul,seg,det,zl}=X;
+window.LESSON={slug:'etre-pronoms',title:'être, Pronomen & c’est / ce sont',kicker:'Wochenend-Training 28.–29.11.',fr:'je suis · tu es · il est … · c’est / ce sont',icon:'🙋',color:'#ea580c',testN:8,
+ intro:'Das wichtigste Verb überhaupt: <b>être</b> (sein). Dazu die <b>Personalpronomen</b> (je, tu, il, elle, nous, vous, ils, elles) – mit den Fallen <b>elle/elles</b> für Mädchen und Frauen und <b>vous</b> als ihr <i>und</i> Sie. Und du lernst, wann man <b>c’est / ce sont</b> sagt.'};
+const LS=window.LS,LC=LS.C,LE=LS.E;
+const ETRE=[['je','suis','ich bin'],['tu','es','du bist'],['il / elle / on','est','er / sie / man ist'],['nous','sommes','wir sind'],['vous','êtes','ihr seid / Sie sind'],['ils / elles','sont','sie sind']];
+const TAB_ETRE=`<table class="t"><tr><th>Pronomen</th><th>être</th><th>Deutsch</th></tr>${ETRE.map(r=>`<tr><td><b>${r[0]}</b></td><td>${F(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</table>`;
+const TAB_PRON=`<table class="t"><tr><th></th><th>Pronomen</th><th>Wann?</th></tr>
+<tr><td>👤</td><td>${F('je')} (j’ vor Vokal)</td><td>ich</td></tr>
+<tr><td>👉</td><td>${F('tu')}</td><td>du – zu einem Kind, Freund, Familie</td></tr>
+<tr><td>${grp('m')}</td><td>${F('il')}</td><td>er – ein Junge, ein Mann (auch: le prof, le collège …)</td></tr>
+<tr><td>${grp('f')}</td><td>${F('elle')}</td><td>sie – <b>ein</b> Mädchen, <b>eine</b> Frau (auch: la classe …)</td></tr>
+<tr><td>👥</td><td>${F('nous')}</td><td>wir</td></tr>
+<tr><td>🫵🫵 / 🎩</td><td>${F('vous')}</td><td>ihr (mehrere) <b>oder</b> Sie (höflich, zu einem Erwachsenen)</td></tr>
+<tr><td>${grp('mf')}</td><td>${F('ils')}</td><td>sie – mehrere Jungen <b>oder</b> gemischt (Jungen + Mädchen)</td></tr>
+<tr><td>${grp('ff')}</td><td>${F('elles')}</td><td>sie – <b>nur</b> Mädchen / Frauen</td></tr></table>`;
+window.CHAPTERS=[
+/* 1 */
+{id:'formen',kind:'Regel',icon:'🧩',title:'être – alle Formen',sub:'je suis · tu es · il/elle est · nous sommes · vous êtes · ils/elles sont',lv:1,
+html:card('être = sein','🧩',TAB_ETRE+'<p class="legend">Die Formen sind unregelmäßig – du musst sie auswendig lernen. Sprich sie laut wie einen Rap: <i>je suis, tu es, il est, elle est …</i></p>')
+ +merk('⭐ Schreib-Tipps',`<ul><li>${F('tu es')} – kein -t! · ${F('il est')} – mit -t (stumm)</li><li>${F('vous êtes')} – mit <b>ê</b> (Dach)</li><li>${F('nous sommes')} – 2 × m · ${F('ils sont')} – mit -t</li></ul>`),
+ex:[
+ mt('Was gehört zusammen?',[['je','suis'],['tu','es'],['il','est'],['nous','sommes'],['vous','êtes'],['elles','sont']],'je suis · tu es · il est · nous sommes · vous êtes · elles sont'),
+ gap('Ergänze être.','Je {0} Arjen.',[['suis','es','est']],'je → <b>suis</b>.'),
+ gap('Ergänze être.','Tu {0} de Paris?',[['es','est','êtes']],'tu → <b>es</b>.'),
+ gap('Ergänze être.','Nous {0} en sixième D.',[['sommes','sont','êtes']],'nous → <b>sommes</b>.'),
+ gap('Ergänze être.','Vous {0} madame Martin?',[['êtes','sommes','es']],'vous → <b>êtes</b>.'),
+ gap('Ergänze être.','Nora et Flore {0} en sixième B.',[['sont','est','sommes']],'zwei Personen (elles) → <b>sont</b>.'),
+ seg('Welche Form von être?',['suis','es','est','sommes','êtes','sont'],[['je …','suis'],['tu …','es'],['Clément …','est'],['Yann et moi, nous …','sommes'],['vous …','êtes'],['les surveillants …','sont']],'je suis · tu es · il est · nous sommes · vous êtes · ils sont'),
+ gapw('Schreibe die Form von être.','Je {0} · Tu {1} · Il {2} · Nous {3} · Vous {4} · Ils {5}',[['suis'],['es'],['est'],['sommes'],['êtes'],['sont']],'je suis, tu es, il est, nous sommes, vous êtes, ils sont – vous êtes mit ê!',{lv:2,must:true}),
+ wr('Übersetze: „Ihr seid in der 6D.“',['Vous êtes en sixième D.','Vous êtes en 6e D.','Vous êtes en 6D.'],'ihr → <b>vous êtes</b> (mit ê).',{lv:2}),
+]},
+/* 2 */
+{id:'pronomen',kind:'Regel',icon:'👥',title:'Personalpronomen: il, elle, ils, elles, vous',sub:'Wer ist gemeint? Junge, Mädchen, gemischt, nur Mädchen – oder höflich?',lv:1,
+html:card('Die Personalpronomen','👥',TAB_PRON)
+ +(window.V.pronouns?card('So entscheidest du','🧭',window.V.pronouns()):'')
+ +merk('⭐ Die zwei großen Fallen',`<ol><li><b>Nur Mädchen/Frauen → elles.</b> Sobald ein Junge dabei ist → ils.<br>${F('Nora et Flore? Elles sont nouvelles.')} · ${F('Nora et Yann? Ils sont en sixième B.')}</li><li><b>vous</b> = ihr (mehrere) <b>und</b> Sie (höflich zu einem Erwachsenen).<br>${F('Vous êtes le professeur de français?')} – Sind Sie der Französischlehrer?</li></ol>`),
+ex:[
+ seg('il, elle, ils oder elles?',['il','elle','ils','elles'],[[grp('m')+' Yann','il'],[grp('f')+' Nora','elle'],[grp('ff')+' Nora et Flore','elles'],[grp('mf')+' Clément et Valentine','ils'],[grp('mm')+' Yann et Clément','ils'],[grp('f')+' madame Martin','elle']],'Junge → il · Mädchen → elle · nur Mädchen → elles · gemischt / Jungen → ils.'),
+ seg('il, elle, ils oder elles?',['il','elle','ils','elles'],[['madame Leroc et madame Marty','elles'],['monsieur Lepage','il'],['les surveillants (Männer)','ils'],['la sœur de Yann','elle'],['mes parents','ils'],['les filles','elles']],'zwei Frauen → elles · Eltern (Mann + Frau) → ils · les filles → elles.'),
+ mc('Du sprichst mit Monsieur Lepage (höflich). Wie fragst du „Sind Sie …?“',['Vous êtes …?','Tu es …?','Il est …?','Ils sont …?'],'Höflich zu einem Erwachsenen → <b>vous</b> (Sie) + <b>êtes</b>.',{fr:true}),
+ mc('Du sprichst mit Yann und Clément: „Seid ihr in der 6A?“',['Vous êtes en sixième A?','Tu es en sixième A?','Ils sont en sixième A?','Nous sommes en sixième A?'],'Mehrere ansprechen → <b>vous</b> (ihr) + <b>êtes</b>.',{fr:true}),
+ mc('Nora und Flore sind neu. Welcher Satz ist richtig?',['Elles sont nouvelles.','Ils sont nouvelles.','Elle est nouvelles.','Elles est nouvelle.'],'Nur Mädchen → <b>elles sont</b>.',{fr:true,must:true}),
+ mc('Was bedeutet «vous»? Tippe die beste Antwort.',['ihr – oder höflich: Sie','nur: ihr','nur: Sie','sie (Plural)'],'<b>vous</b> = ihr (mehrere) <b>und</b> Sie (höflich).'),
+ gap('Ergänze das Pronomen.','Voilà Nora. {0} est nouvelle.',[['Elle','Il','Elles']],'Nora (Mädchen) → <b>Elle</b>.'),
+ gap('Ergänze das Pronomen.','Voilà madame Leroc et madame Marty. {0} sont dans la cour.',[['Elles','Ils','Elle']],'Zwei Frauen → <b>Elles</b>.'),
+ gap('Ergänze das Pronomen.','Voilà Valentine et Clément. {0} sont en sixième B.',[['Ils','Elles','Il']],'Junge + Mädchen gemischt → <b>Ils</b>.'),
+ wr('Übersetze: „Sie (Nora und Flore) sind aus Berlin.“',['Elles sont de Berlin.'],'Nur Mädchen → <b>Elles</b> sont de Berlin.',{lv:2}),
+ wr('Übersetze (höflich zu Herrn Lepage): „Sind Sie der Französischlehrer?“',['Vous êtes le professeur de français?','Est-ce que vous êtes le professeur de français?','Vous êtes le prof de français?'],'Höflich → <b>Vous êtes</b> le professeur de français?',{lv:2}),
+]},
+/* 3 */
+{id:'ersetzen',kind:'Training',icon:'🔁',title:'Namen durch Pronomen ersetzen',sub:'Nora → elle · Yann et Clément → ils · Nora et Flore → elles',lv:2,
+html:card('Ersetzen','🔁',`<p>Damit man nicht immer den Namen wiederholt, ersetzt man ihn durch ein Pronomen – und das Verb passt sich an:</p><ul><li>${F('Nora est nouvelle.')} → ${F('Elle est nouvelle.')}</li><li>${F('Yann et Clément sont en sixième A.')} → ${F('Ils sont en sixième A.')}</li><li>${F('Nora et Flore sont de Berlin.')} → ${F('Elles sont de Berlin.')}</li><li>${F('Yann et moi, nous sommes …')} – „Yann und ich“ = <b>nous</b></li><li>${F('Toi et Clément, vous êtes …')} – „du und Clément“ = <b>vous</b></li></ul>`),
+ex:[
+ seg('Ersetze durch ein Pronomen.',['il','elle','nous','vous','ils','elles'],[['Clément est de Paris. → … est de Paris.','il'],['Valentine et moi → …','nous'],['Toi et Yann → …','vous'],['Nora et Valentine → …','elles'],['Arjen et Nora → …','ils'],['la classe → …','elle']],'Arjen und ich → nous · du und Yann → vous · nur Mädchen → elles · gemischt → ils · la classe (weiblich) → elle.'),
+ wr('Ersetze den Namen: «Nora est nouvelle.»',['Elle est nouvelle.'],'Nora → <b>Elle</b> est nouvelle.',{lv:2}),
+ wr('Ersetze die Namen: «Yann et Clément sont en sixième A.»',['Ils sont en sixième A.'],'zwei Jungen → <b>Ils</b> sont …',{lv:2}),
+ wr('Ersetze die Namen: «Nora et Flore sont de Berlin.»',['Elles sont de Berlin.'],'nur Mädchen → <b>Elles</b> sont …',{lv:2,must:true}),
+ wr('Ersetze: «Madame Leroc et madame Marty sont dans la cour.»',['Elles sont dans la cour.'],'zwei Frauen → <b>Elles</b> sont dans la cour.',{lv:2}),
+ gap('Ergänze Pronomen und Verb.','Yann et moi, {0} {1} amis.',[['nous','vous','ils'],['sommes','sont','êtes']],'„Yann und ich“ = <b>nous sommes</b>.'),
+ gap('Ergänze Pronomen und Verb.','Toi et Clément, {0} {1} en sixième A?',[['vous','nous','ils'],['êtes','sommes','sont']],'„du und Clément“ = <b>vous êtes</b>.'),
+ ord('Bilde den Satz.',['Valentine','et moi,','nous','sommes','en sixième B.'],'Valentine et moi, nous sommes en sixième B.',[],{lv:2}),
+]},
+/* 4 */
+{id:'cest',kind:'Regel',icon:'👉',title:'c’est / ce sont – oder il est / ils sont?',sub:'Das ist … · Das sind … · Er ist … · Sie sind …',lv:2,
+html:card('Das ist … / Das sind …','👉',`<table class="t"><tr><th></th><th>eine Person / Sache</th><th>mehrere</th></tr>
+<tr><td><b>Das ist / Das sind</b><br><small>+ Name oder Artikel</small></td><td>${F('C’est Clément.')}<br>${F('C’est la récré.')}<br>${F('C’est l’amie de Nora.')}</td><td>${F('Ce sont les surveillants.')}<br>${F('Ce sont les amis de Yann.')}</td></tr>
+<tr><td><b>Er/Sie ist · Sie sind</b><br><small>+ Eigenschaft / Ort / Herkunft</small></td><td>${F('Il est nouveau.')}<br>${F('Elle est de Berlin.')}</td><td>${F('Ils sont dans la cour.')}<br>${F('Elles sont nouvelles.')}</td></tr></table>`)
+ +merk('⭐ So entscheidest du',`<ul><li>Danach kommt ein <b>Name</b> oder <b>le / la / l’ / les + Nomen</b>? → <b>c’est / ce sont</b></li><li>Danach kommt <b>nouveau, de Paris, en sixième, dans la cour</b> …? → <b>il est / elle est / ils sont / elles sont</b></li></ul>`)
+ +attn(`<table class="t"><tr><th>✗ falsch</th><th>✓ richtig</th></tr><tr><td><s>Ils sont le surveillant.</s></td><td>${F('Ce sont les surveillants.')}</td></tr><tr><td><s>C’est les surveillants.</s></td><td>${F('Ce sont les surveillants.')} (mehrere → ce sont)</td></tr><tr><td><s>Il est Clément.</s></td><td>${F('C’est Clément.')}</td></tr></table>`),
+ex:[
+ seg('c’est oder ce sont?',['c’est','ce sont'],[['… Clément.','c’est'],['… les surveillants.','ce sont'],['… la récré!','c’est'],['… les amis de Yann.','ce sont'],['… l’amie de Nora.','c’est'],['… madame Leroc et madame Marty.','ce sont']],'eine Person/Sache → c’est · mehrere → ce sont.'),
+ seg('c’est oder il/elle est?',['c’est','il est','elle est'],[['Voilà Yann. … nouveau.','il est'],['… Yann.','c’est'],['Voilà Nora. … de Berlin.','elle est'],['… l’ami de Clément.','c’est'],['Voilà madame Martin. … dans la cour.','elle est']],'Name / Artikel + Nomen → c’est · Eigenschaft, Ort, Herkunft → il est / elle est.'),
+ mc('„Das sind die Aufsichtspersonen.“',['Ce sont les surveillants.','Ils sont le surveillant.','C’est les surveillants.','Ils sont les surveillant.'],'Das sind (mehrere) → <b>Ce sont les</b> surveillant<b>s</b>.',{fr:true,must:true}),
+ mc('„Er ist neu.“ (Clément)',['Il est nouveau.','C’est nouveau.','Ce sont nouveau.','Il es nouveau.'],'Eigenschaft → <b>Il est</b> nouveau.',{fr:true}),
+ gap('Ergänze.','Regarde! {0} les professeurs de la sixième B.',[['Ce sont','C’est','Ils sont']],'mehrere + les … → <b>Ce sont</b>.'),
+ gap('Ergänze.','Voilà madame Leroc et madame Marty. {0} dans la cour.',[['Elles sont','Ce sont','Ils sont']],'Ort → Pronomen + être: <b>Elles sont</b> dans la cour.'),
+ wr('Übersetze: „Das sind die Freunde von Yann.“',['Ce sont les amis de Yann.'],'<b>Ce sont les</b> amis de Yann.',{lv:2}),
+ wr('Übersetze: „Das ist Nora. Sie ist neu.“',['C’est Nora. Elle est nouvelle.'],'C’est + Name · Elle est + Eigenschaft (nouvelle).',{lv:3}),
+ wr('Übersetze: „Das sind die Aufsichtspersonen. Sie sind im Hof.“',['Ce sont les surveillants. Ils sont dans la cour.','Ce sont les surveillantes. Elles sont dans la cour.'],'Ce sont les surveillants. Ils sont dans la cour.',{lv:3,must:true}),
+]},
+/* 5 */
+{id:'buch',kind:'Training',icon:'📗',title:'Wie im Buch: Formen von être einsetzen',sub:'Découvertes – Sätze aus der Rentrée',lv:2,
+html:tip('Wie im Buch (S. 14): Setze die richtige Form von <b>être</b> ein. Frage dich immer zuerst: <b>Wer</b> ist das Subjekt?','📗'),
+ex:[
+ gap('Welche Form passt?','C’{0} la rentrée.',[['est','es','sont']],'C’ + <b>est</b> = c’est.'),
+ gap('Welche Form passt?','Je {0} Stéphane Martel.',[['suis','es','est']],'je → <b>suis</b>.'),
+ gap('Welche Form passt?','Alors, toi, tu {0} Clara?',[['es','est','êtes']],'tu → <b>es</b>.'),
+ gap('Welche Form passt?','Il {0} de Berlin, monsieur.',[['est','es','sont']],'il → <b>est</b>.'),
+ gap('Welche Form passt?','Elle {0} là?',[['est','es','sont']],'elle → <b>est</b>.'),
+ gapw('Ergänze die Form von être.','– Toi, tu {0} Lara?<br>– Non! Moi, je {1} Clara.',[['es'],['suis']],'tu es · je suis.',{lv:2}),
+ gapw('Ergänze die Form von être.','– Lukas {0} de Leipzig?<br>– Non, il {1} de Berlin.',[['est'],['est']],'Lukas / il → est.',{lv:2}),
+ gapw('Ergänze die Form von être.','– Clara {0} de Paris?<br>– Non, elle {1} de Strasbourg.',[['est'],['est']],'Clara / elle → est.',{lv:2}),
+ gapw('Ergänze die Form von être.','– Vous {0} de Kaiserslautern, Arjen et Lukas?<br>– Oui, nous {1} de Kaiserslautern.',[['êtes'],['sommes']],'vous êtes · nous sommes.',{lv:2}),
+ gapw('Ergänze die Form von être.','– Nora et Flore {0} nouvelles?<br>– Oui, elles {1} en sixième B.',[['sont'],['sont']],'Nora et Flore / elles → sont.',{lv:2}),
+]},
+/* 6 */
+{id:'gespraech',kind:'Training ★★',icon:'🗣️',title:'Ergänze das Gespräch: Pronomen + être',sub:'Wie Aufgabe 2 in der Arbeit',lv:2,keepOrder:true,
+html:tip('Wie in der Arbeit: <b>1</b> = Personalpronomen · Verb = Form von <b>être</b>. Achte darauf, <b>mit wem</b> gesprochen wird: Erwachsener → <b>vous</b>!','🗣️'),
+ex:[
+ gapw('Du bist Austauschschüler in Straßburg und lernst Madame Dumas kennen. Ergänze.','Toi: Bonjour, Madame, {0} m’appelle Arjen. Et vous, {1} {2} le professeur d’allemand?<br>Mme Dumas: Oui, {3} {4} le professeur d’allemand de la cinquième A. Et toi, {5} {6} nouveau?<br>Toi: Oui, {7} {8} de Kaiserslautern.',
+  [['je'],['vous'],['êtes'],['je'],['suis'],['tu'],['es'],['je'],['suis']],'je m’appelle · vous êtes (höflich) · je suis · tu es · je suis de …',{box:[1,1,0,1,0,1,0,1,0],lv:2,must:true}),
+ gapw('Ergänze Pronomen und être.','Mme Dumas: Voilà Hugo. {0} {1} en cinquième A. Et voilà Inès et Manon. {2} {3} nouvelles aussi.<br>Toi: Ah, bonjour Hugo! {4} {5} en cinquième A et moi, {6} {7} en sixième D.',
+  [['Il'],['est'],['Elles'],['sont'],['Tu'],['es'],['je'],['suis']],'Hugo → il est · Inès et Manon → elles sont · tu es · je suis.',{box:[1,0,1,0,1,0,1,0],lv:2}),
+ gapw('Ergänze Pronomen und être.','Hugo: Inès et moi, {0} {1} amis. Regarde, ce {2} les surveillants. {3} {4} dans la cour.<br>Toi: Et vous, Inès et Manon, {5} {6} de Strasbourg?',
+  [['nous'],['sommes'],['sont'],['Ils'],['sont'],['vous'],['êtes']],'nous sommes · ce sont · ils sont · vous êtes.',{box:[1,0,0,1,0,1,0],lv:3}),
+ dl('Wähle die passende Form.',[['Arjen','Bonjour, monsieur Lepage! {0} êtes le professeur de français?'],['M. Lepage','Oui. Et toi, tu {1} nouveau?'],['Arjen','Oui. Clément et moi, {2} en sixième D.']],[['Vous','Tu','Ils'],['es','est','êtes'],['nous sommes','nous sont','vous êtes']],'Vous êtes (höflich) · tu es · nous sommes.'),
+]},
+/* 7 */
+{id:'spiel',kind:'Spiel',icon:'⏱️',title:'Spiel: être-Rennen',sub:'60 Sekunden – wie viele Formen schaffst du?',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="race-etre" style="--c:#ea580c"></div><div class="wg" data-wg="race-pron" style="--c:#ea580c"></div>'+tip('Spiele beide Rennen ruhig mehrmals und versuche, deinen Rekord zu knacken! 🏆','💡'),
+ex:[
+ seg('Schnell-Check: Welche Form?',['suis','es','est','sommes','êtes','sont'],[['Clément et moi, nous …','sommes'],['Nora et Flore …','sont'],['Monsieur, vous …','êtes'],['Moi, je …','suis'],['Toi, tu …','es']],'nous sommes · elles sont · vous êtes · je suis · tu es.'),
+ seg('Schnell-Check: Welches Pronomen?',['il','elle','ils','elles'],[['madame Martin','elle'],['Yann et Nora','ils'],['les filles','elles'],['le professeur','il']],'Frau → elle · gemischt → ils · nur Mädchen → elles · Mann → il.'),
+]},
+/* 8 */
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'il ↔ elle · ils ↔ elles · c’est ↔ ce sont · Formen',lv:2,
+html:attn(`<ul><li><s>Nora? Il est nouvelle.</s> → ${F('Elle est nouvelle.')}</li><li><s>Madame Leroc et madame Marty? Ils sont dans la cour.</s> → ${F('Elles sont dans la cour.')}</li><li><s>Ils sont le surveillant.</s> → ${F('Ce sont les surveillants.')}</li><li><s>Vous etes …</s> → ${F('Vous êtes …')}</li></ul>`,'Attention!'),
+ex:[
+ det('Finde die Fehler.','Voilà Nora. [Il|Elle] est nouvelle. Nora et Flore [est|sont] en sixième B.','Nora → elle · zwei Personen → sont.'),
+ det('Finde die Fehler.','Voilà madame Leroc et madame Marty. [Ils|Elles] sont dans la cour. [Ils sont le surveillant|Ce sont les surveillantes].','Zwei Frauen → elles · Das sind … → ce sont les surveillantes.'),
+ det('Finde die Fehler.','Bonjour, monsieur Lepage. [Tu es|Vous êtes] le professeur de français? – Oui, je [es|suis] le professeur de la sixième D.','Höflich → vous êtes · je suis.'),
+ det('Finde die Fehler.','Yann et moi, nous [sont|sommes] amis. Toi et Clément, vous [ête|êtes] en sixième A?','nous sommes · vous êtes.'),
+ det('Finde die Fehler.','[Il est|C’est] Clément. [C’est|Il est] nouveau. [C’est|Ce sont] les amis de Yann.','C’est + Name · il est + Eigenschaft · ce sont + mehrere.'),
+ wr('Verbessere: «Ils sont le surveillant.»',['Ce sont les surveillants.','Ce sont les surveillantes.'],'Das sind … → <b>Ce sont les surveillants.</b>',{lv:2,must:true}),
+ wr('Verbessere (Nora und Valentine): «Ils sont de Berlin.»',['Elles sont de Berlin.'],'nur Mädchen → <b>Elles</b>.',{lv:2}),
+]},
+];
+window.TEST_EX=[
+ gapw('Ergänze die Formen von être.','Je {0} de Kaiserslautern. Tu {1} de Paris? Nous {2} en sixième D. Vous {3} madame Martin?',[['suis'],['es'],['sommes'],['êtes']],'je suis · tu es · nous sommes · vous êtes.'),
+ gap('Wähle das Pronomen.','Nora et Flore? {0} sont nouvelles.',[['Elles','Ils','Elle']],'nur Mädchen → Elles.'),
+ gap('Wähle das Pronomen.','Voilà Nora. {0} est en sixième B.',[['Elle','Il','Elles']],'Mädchen → Elle.'),
+ wr('Übersetze: „Das sind die Aufsichtspersonen.“',['Ce sont les surveillants.','Ce sont les surveillantes.'],'Ce sont les surveillants.'),
+ wr('Übersetze (höflich): „Sind Sie die Französischlehrerin?“',['Vous êtes le professeur de français?','Vous êtes la professeure de français?','Vous êtes la prof de français?','Est-ce que vous êtes le professeur de français?'],'Höflich → vous êtes.'),
+ wr('Übersetze: „Yann und ich, wir sind Freunde.“',['Yann et moi, nous sommes amis.','Yann et moi, nous sommes des amis.'],'Yann et moi, nous sommes amis.'),
+ wr('Ersetze die Namen: «Madame Leroc et madame Marty sont dans la cour.»',['Elles sont dans la cour.'],'Elles sont dans la cour.'),
+ seg('c’est oder ce sont?',['c’est','ce sont'],[['… la récré.','c’est'],['… les professeurs.','ce sont'],['… l’amie de Nora.','c’est']],'eins → c’est · mehrere → ce sont.'),
+ mc('Welcher Satz ist richtig?',['Ils sont dans la cour.','Ils est dans la cour.','Ils sommes dans la cour.','Ils êtes dans la cour.'],'ils → sont.',{fr:true}),
+];
+H.setRun({formen:6,pronomen:6,ersetzen:5,cest:6,buch:6,gespraech:2,spiel:2,fehler:4},{gespraech:[0],test:[0,3]});
+const RE=(p,a,o,why,say)=>({p,a,o,why,say});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'race-etre':{type:'race',ic:'⏱️',t:'être-Rennen',secs:60,sub:'Tippe so schnell du kannst die richtige Form von <b>être</b> an.',opts:['suis','es','est','sommes','êtes','sont'],q:'Welche Form von être?',items:[
+ RE('je …','suis'),RE('tu …','es'),RE('il …','est'),RE('elle …','est'),RE('on …','est'),RE('nous …','sommes'),RE('vous …','êtes'),RE('ils …','sont'),RE('elles …','sont'),
+ RE('Yann …','est'),RE('Nora et Flore …','sont','','zwei Personen → sont'),RE('Clément et moi, nous …','sommes'),RE('Toi et Yann, vous …','êtes'),RE('Moi, je …','suis'),
+ RE('Toi, tu …','es'),RE('Monsieur, vous …','êtes','','höflich → vous êtes'),RE('Les surveillants …','sont'),RE('Madame Martin …','est'),RE('C’ …','est'),RE('Ce …','sont','','Ce sont les …')]},
+'race-pron':{type:'race',ic:'👥',t:'Pronomen-Rennen',secs:60,sub:'Welches Pronomen ersetzt die Personen? Achtung bei <b>elles</b>!',opts:['il','elle','ils','elles','nous','vous'],q:'Welches Pronomen?',items:[
+ RE('Yann','il'),RE('Nora','elle','','Mädchen → elle'),RE('Nora et Flore','elles','','nur Mädchen → elles'),RE('Yann et Clément','ils'),RE('Clément et Valentine','ils','','gemischt → ils'),
+ RE('madame Leroc et madame Marty','elles','','zwei Frauen → elles'),RE('monsieur Lepage','il'),RE('Clément et moi','nous'),RE('toi et Yann','vous'),RE('mes parents','ils','','Mutter + Vater → ils'),
+ RE('les filles','elles'),RE('les garçons','ils'),RE('la sœur de Yann','elle'),RE('le frère de Nora','il'),RE('ma mère et ma tante','elles'),RE('mon père et mon oncle','ils')]}});
+H.setIntro({
+_lesson:{t:'être, Pronomen & c’est / ce sont',
+ was:'<b>être</b> heißt „sein“. Du lernst alle Formen und die Pronomen, die davor stehen. Dazu: Wann sagt man <b>c’est / ce sont</b> und wann <b>il est / ils sont</b>?',
+ warum:'être steckt in fast jedem Satz: Je suis de …, Il est nouveau, Ce sont les … Und bei <b>il/elle</b> und <b>ils/elles</b> gab es in der Arbeit Punktabzug.',
+ schritte:['Formen lernen: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.','Pronomen wählen: Junge? Mädchen? gemischt? nur Mädchen? höflich?','c’est / ce sont + Name oder Artikel – il est / ils sont + Eigenschaft oder Ort.'],
+ bsp:[['Nora et Flore? Elles sont nouvelles.','Nora und Flore? Sie sind neu.','Nora'],['Vous êtes le professeur de français?','Sind Sie der Französischlehrer?','Arjen'],['Ce sont les surveillants. Ils sont dans la cour.','Das sind die Aufsichtspersonen. Sie sind im Hof.','Yann']],
+ merk:'nur Mädchen/Frauen → elles · vous = ihr / Sie · mehrere → ce sont',
+ fallen:[['Nora? Il est nouvelle.','Elle est nouvelle.','👧 → elle.'],['Madame Leroc et madame Marty? Ils sont …','Elles sont …','👩👩 → elles.'],['Ils sont le surveillant.','Ce sont les surveillants.','Das sind … → ce sont les …']]},
+formen:{rule:'je suis · tu es · il/elle/on est · nous sommes · vous êtes · ils/elles sont',t:'être – alle Formen',
+ was:'Die sechs Formen von être.',warum:'Ohne être kannst du dich nicht vorstellen: Je suis …, Tu es …?',
+ schritte:['Pronomen ansehen.','Passende Form wählen.','Schreibweise prüfen: êtes mit ê, sommes mit mm.'],
+ bsp:[['Je suis Arjen.','Ich bin Arjen.','Arjen'],['Vous êtes de Paris?','Seid ihr / Sind Sie aus Paris?','Arjen'],['Elles sont en sixième B.','Sie sind in der 6B.','Nora']],
+ merk:'suis · es · est · sommes · êtes · sont',fallen:[['tu est','tu es','tu → es (ohne t).'],['vous etes','vous êtes','mit ê!']]},
+pronomen:{rule:'Junge → il · Mädchen → elle · gemischt/Jungen → ils · nur Mädchen → elles · vous = ihr oder Sie (höflich)',t:'Personalpronomen',
+ was:'Wer ist gemeint? Danach wählst du il, elle, ils, elles – oder vous.',
+ warum:'Hier passieren die meisten Fehler: Für zwei Frauen sagt man <b>elles</b>, nicht ils. Und zu einem Lehrer sagt man <b>vous</b>.',
+ schritte:['Wie viele Personen?','Jungen/Männer dabei? → ils · nur Mädchen/Frauen → elles.','Sprichst du einen Erwachsenen an → vous.'],
+ bsp:[['Nora? Elle est nouvelle.','Nora? Sie ist neu.','Nora'],['Nora et Yann? Ils sont en sixième B.','Nora und Yann? Sie sind in der 6B.','Yann'],['Vous êtes le professeur?','Sind Sie der Lehrer?','Arjen']],
+ merk:'Ein Junge reicht für ils!',fallen:[['Nora et Flore? Ils sont …','Elles sont …','nur Mädchen → elles.']]},
+ersetzen:{rule:'Name → Pronomen: Nora → elle · Yann et Clément → ils · Nora et Flore → elles · X et moi → nous · toi et X → vous',t:'Namen ersetzen',
+ was:'Du ersetzt Namen durch Pronomen.',warum:'So klingen Texte natürlich – und genau das wird in der Arbeit geprüft.',
+ schritte:['Namen ansehen: wie viele, Junge/Mädchen?','Pronomen wählen.','Verb anpassen.'],
+ bsp:[['Nora est nouvelle. → Elle est nouvelle.','','Nora'],['Valentine et moi, nous sommes en sixième B.','Valentine und ich, wir sind in der 6B.','Valentine']],
+ merk:'… et moi → nous · toi et … → vous'},
+cest:{rule:'C’est / Ce sont + Name oder Artikel + Nomen · il est / elle est / ils sont / elles sont + Eigenschaft, Ort, Herkunft',t:'c’est / ce sont',
+ was:'Wann „Das ist / Das sind“ und wann „Er ist / Sie sind“?',warum:'In der Arbeit stand <s>Ils sont le surveillant</s> – richtig ist <b>Ce sont les surveillants</b>.',
+ schritte:['Was kommt danach? Name / le, la, les + Nomen → c’est / ce sont.','Eigenschaft, Ort, Herkunft → il est / ils sont …','Eins → c’est · mehrere → ce sont.'],
+ bsp:[['C’est Clément. Il est nouveau.','Das ist Clément. Er ist neu.','Yann'],['Ce sont les surveillants. Ils sont dans la cour.','Das sind die Aufsichtspersonen. Sie sind im Hof.','Yann']],
+ merk:'Das sind die … = Ce sont les …',fallen:[['Ils sont le surveillant.','Ce sont les surveillants.','Das sind → ce sont, Plural → les …s.']]},
+buch:{rule:'Subjekt suchen → passende Form von être einsetzen.',t:'Wie im Buch',was:'Sätze aus dem Buch mit être.',schritte:['Subjekt finden.','Form einsetzen.'],merk:'C’est la rentrée! · Je suis … · Tu es …? · Il est de …'},
+gespraech:{rule:'1 = Pronomen (je, tu, il/elle, nous, vous, ils/elles) + Form von être · Erwachsener → vous',t:'Ergänze das Gespräch',was:'Ein Gespräch wie in der Arbeit: Pronomen und être einsetzen.',
+ schritte:['Wer spricht mit wem?','Pronomen eintragen.','être anpassen.'],merk:'Zum Lehrer: vous êtes · zum Kind: tu es'},
+spiel:{rule:'Schnell und sicher: être-Formen und Pronomen.',t:'Spiel: être-Rennen',was:'Zwei Zeitrennen.',schritte:['Start drücken.','Schnell tippen.','Rekord knacken!'],merk:'Je öfter, desto schneller!'},
+fehler:{rule:'Prüfe: il/elle · ils/elles · c’est/ce sont · Form von être · ê bei êtes',t:'Fehlerdetektiv',was:'Finde die Fehler.',schritte:['Satz lesen.','Wer? Wie viele?','Fehler antippen.'],merk:'Detektiv-Fragen: Wer? Wie viele? Was folgt?'}
+});
+(function(){const V=window.V;
+window.HERO=window.HERO||{};window.HERO['etre-pronoms']=V.etreGrid?V.etreGrid():'';
+H.patchIntro({_lesson:{vis:V.etreGrid?V.etreGrid():''},formen:{vis:V.etreGrid?V.etreGrid():''},pronomen:{vis:V.pronouns?V.pronouns():''},cest:{vis:V.vs('Ils/p|sont/v|le surveillant./r','Ce/p|sont/v|les surveillants./r')}});
+})();
+window.WO&&window.WO.fix();
+
+
+})();
+window.HUBCAP("etre-pronoms");
+(function(){
+/* Lektion: Bestimmter Artikel le, la, l’, les & Singular / Plural (Wochenend-Training 28.11.2026) */
+const {F,G,dlg,merk,attn,tip,hoer,card,reveal,grp,spk}=H;
+const {mc,gap,gapw,ord,wr,mt,dl,mul,seg,det}=X;
+window.LESSON={slug:'artikel-plural',title:'le, la, l’, les & Singular/Plural',kicker:'Wochenend-Training 28.–29.11.',fr:'le garçon · la fille · l’élève · les amis',icon:'🏷️',color:'#0d9488',testN:8,
+ intro:'Im Französischen hat jedes Nomen einen <b>Artikel</b>: <b>le</b> (männlich), <b>la</b> (weiblich), <b>l’</b> (vor Vokal und stummem h) und <b>les</b> (Plural). Du lernst, wie man den <b>Plural</b> bildet – und umgekehrt aus dem Plural wieder den <b>Singular</b> macht, genau wie in Aufgabe 3 der Arbeit.'};
+const TAB_ART=`<table class="t"><tr><th></th><th>Singular</th><th>Plural</th></tr>
+<tr><td>${grp('m')} männlich</td><td>${F('le garçon')} · ${F('le professeur')} · ${F('le surveillant')}</td><td rowspan="3">${F('les garçons')}<br>${F('les filles')}<br>${F('les élèves')}<br>${F('les amis')}</td></tr>
+<tr><td>${grp('f')} weiblich</td><td>${F('la fille')} · ${F('la classe')} · ${F('la cour')}</td></tr>
+<tr><td>🅰️ vor Vokal / h</td><td>${F('l’élève')} · ${F('l’ami')} · ${F('l’amie')} · ${F('l’école')} · ${F('l’oncle')}</td></tr></table>`;
+window.CHAPTERS=[
+/* 1 */
+{id:'regel',kind:'Regel',icon:'🏷️',title:'Der bestimmte Artikel: le, la, l’, les',sub:'männlich · weiblich · vor Vokal · Plural',lv:1,
+html:card('Der, die, das – le, la, l’, les','🏷️',TAB_ART)
+ +merk('⭐ Die Regeln',`<ol><li>Männlich → <b>le</b> · weiblich → <b>la</b></li><li>Beginnt das Nomen mit <b>a, e, é, i, o, u</b> oder stummem <b>h</b> → <b>l’</b> (le/la verliert den Vokal)</li><li>Plural → immer <b>les</b> – egal ob männlich oder weiblich</li><li>Vor Vokal wird <b>les</b> gebunden: ${F('les‿élèves')} [lezelɛv], ${F('les‿amis')} [lezami]</li></ol>`)
+ +attn(`<ul><li><s>le ami</s> / <s>la amie</s> → ${F('l’ami')} / ${F('l’amie')}</li><li><s>la école</s> → ${F('l’école')}</li><li>Lerne jedes Nomen <b>mit</b> Artikel – ${F('la classe')}, nicht nur „classe“.</li></ul>`),
+ex:[
+ seg('le, la oder l’?',['le','la','l’'],[['… garçon','le'],['… fille','la'],['… élève','l’'],['… classe','la'],['… professeur','le'],['… école','l’'],['… cour','la'],['… ami','l’']],'Junge → le · Mädchen → la · Vokal am Anfang → l’.'),
+ seg('le, la oder l’?',['le','la','l’'],[['… surveillant','le'],['… récré','la'],['… amie','l’'],['… collège','le'],['… rentrée','la'],['… oncle','l’']],'le surveillant · la récré · l’amie · le collège · la rentrée · l’oncle.'),
+ mc('Warum heißt es «l’école» und nicht «la école»?',['Weil école mit einem Vokal beginnt.','Weil école männlich ist.','Weil école Plural ist.','Das ist eine Ausnahme.'],'Vor einem Vokal wird <b>la → l’</b>. Man spricht dann [lekɔl].'),
+ mc('Welcher Artikel gehört zu «surveillants»?',['les','le','la','l’'],'Plural → immer <b>les</b>.',{fr:true}),
+ gap('Ergänze den Artikel.','Voilà {0} professeur de français.',[['le','la','les']],'professeur → <b>le</b> professeur.'),
+ gap('Ergänze den Artikel.','Et voilà {0} cour de l’école.',[['la','le','l’']],'cour ist weiblich → <b>la</b> cour.'),
+ gap('Ergänze den Artikel.','C’est {0} amie de Nora.',[['l’','la','le']],'amie beginnt mit Vokal → <b>l’</b>amie.'),
+ gap('Ergänze den Artikel.','Ce sont {0} surveillants.',[['les','le','la']],'Plural → <b>les</b>.'),
+ gapw('Schreibe den Artikel.','{0} fille · {1} garçon · {2} élève · {3} amis · {4} récré',[['la'],['le'],['l’'],['les'],['la']],'la fille · le garçon · l’élève · les amis · la récré.',{lv:2}),
+]},
+/* 2 */
+{id:'plural',kind:'Regel',icon:'➕',title:'Den Plural bilden',sub:'le garçon → les garçons · la fille → les filles',lv:1,
+html:card('Singular → Plural','➕',`<p>Die meisten Nomen bekommen im Plural ein <b>-s</b> – und der Artikel wird <b>les</b>. Das -s hört man nicht, man <b>sieht</b> es nur!</p><table class="t"><tr><th>Singular</th><th>Plural</th></tr>
+<tr><td>${F('le garçon')}</td><td>${F('les garçons')}</td></tr><tr><td>${F('la fille')}</td><td>${F('les filles')}</td></tr><tr><td>${F('l’élève')}</td><td>${F('les élèves')}</td></tr><tr><td>${F('le surveillant')}</td><td>${F('les surveillants')}</td></tr><tr><td>${F('la surveillante')}</td><td>${F('les surveillantes')}</td></tr>
+<tr><td>${F('le fils')} ⚠️</td><td>${F('les fils')} – endet schon auf -s, bleibt gleich</td></tr><tr><td>${F('le grand-père')}</td><td>${F('les grands-pères')} – beide Teile bekommen -s</td></tr></table>`)
+ +merk('⭐ Im Plural ändert sich alles mit',`<p>${F('C’est le surveillant.')} → ${F('Ce sont les surveillants.')}</p><p>c’est → <b>ce sont</b> · le → <b>les</b> · surveillant → surveillant<b>s</b></p>`),
+ex:[
+ mt('Singular und Plural',[['le garçon','les garçons'],['la fille','les filles'],['l’élève','les élèves'],['l’ami','les amis'],['le professeur','les professeurs']],'Plural: les + Nomen mit -s.'),
+ wr('Setze in den Plural: «le surveillant»',['les surveillants'],'le → les · + s.',{lv:2,must:true}),
+ wr('Setze in den Plural: «la fille»',['les filles'],'la → les · + s.',{lv:2}),
+ wr('Setze in den Plural: «l’élève»',['les élèves'],'l’ → les · + s.',{lv:2}),
+ wr('Setze in den Plural: «l’amie»',['les amies'],'l’ → les · + s.',{lv:2}),
+ wr('Setze in den Plural: «le fils»',['les fils'],'fils endet schon auf -s → <b>les fils</b>.',{lv:2}),
+ wr('Setze in den Plural: «C’est le professeur.»',['Ce sont les professeurs.'],'c’est → ce sont · le → les · + s.',{lv:3}),
+ wr('Setze in den Plural: «C’est l’ami de Yann.»',['Ce sont les amis de Yann.'],'Ce sont les amis de Yann.',{lv:3}),
+ mc('Was hört man im Plural?',['Nur den Artikel: le → les (und die Bindung bei Vokal).','Das -s am Ende.','Gar nichts.','Ein -e am Ende.'],'Das Plural-s ist stumm. Man hört <b>les</b> [le] statt le [lə] – und bei Vokal die Bindung: les‿amis [lezami].'),
+]},
+/* 3 */
+{id:'singular',kind:'Training ★★',icon:'➖',title:'Wie in der Arbeit: Wie lautet der Singular?',sub:'Voilà les élèves … – Et là, c’est Nora. C’est l’élève …',lv:2,keepOrder:true,
+html:tip(`So sieht die Aufgabe aus:<br>– ${F('Voilà les surveillants.')}<br>– ${F('Oui, voilà monsieur Plessis, le surveillant de l’école.')}<br><b>Trick:</b> Erst den Artikel umbauen (les → le / la / l’), dann das -s weg. Und: Junge oder Mädchen? <b>Flore</b> → l’amie, <b>Marty</b> → le professeur.`,'➖'),
+ex:[
+ gapw('Wie lautet der Singular?','– Voilà les élèves de la cinquième A.<br>– Et là, c’est Nora. C’est {0} de la sixième B.',[['l’élève']],'les élèves → <b>l’élève</b> (Vokal → l’).',{lv:2}),
+ gapw('Wie lautet der Singular?','– Voilà les professeurs.<br>– Et là, c’est monsieur Marty, {0} de la cinquième A.',[['le professeur']],'les professeurs → <b>le professeur</b>.',{lv:2}),
+ gapw('Wie lautet der Singular?','– Voilà les amies dans la classe.<br>– Et voilà Flore dans la classe. C’est {0} de Francine.',[['l’amie']],'Flore ist ein Mädchen → <b>l’amie</b> (mit -e).',{lv:2,must:true}),
+ gapw('Wie lautet der Singular?','– Voilà les filles Marie et Barbara.<br>– {0} avec Marie, elle est dans la classe de Clara.',[['La fille']],'les filles → <b>la fille</b>.',{lv:2}),
+ gapw('Wie lautet der Singular?','– Voilà les garçons de la sixième D.<br>– Et là, c’est Clément. C’est {0} avec Arjen.',[['le garçon']],'les garçons → <b>le garçon</b>.',{lv:2}),
+ gapw('Wie lautet der Singular?','– Voilà les surveillantes.<br>– Oui, voilà madame Leroc, {0} de l’école.',[['la surveillante']],'les surveillantes → <b>la surveillante</b> (Frau).',{lv:2}),
+ gapw('Wie lautet der Singular?','– Voilà les amis de Yann.<br>– Et voilà Clément. C’est {0} de Yann.',[['l’ami']],'Clément ist ein Junge → <b>l’ami</b>.',{lv:2}),
+ gapw('Wie lautet der Singular?','– Voilà les élèves de la sixième B.<br>– Et là, c’est Valentine. C’est {0} de madame Martin.',[['l’élève']],'les élèves → <b>l’élève</b>.',{lv:2}),
+]},
+/* 4 */
+{id:'training',kind:'Training',icon:'🎯',title:'Gemischtes Training',sub:'Artikel, Plural und c’est / ce sont im Satz',lv:2,
+ex:[
+ dl('Wähle die richtigen Wörter.',[['Yann','Regarde, {0} les professeurs!'],['Arjen','Et la dame avec monsieur Lepage, c’est qui?'],['Yann','C’est madame Leroc, {1} surveillante de {2} école.']],[['ce sont','c’est','ils sont'],['la','le','les'],['l’','la','le']],'ce sont les … · la surveillante · l’école.'),
+ dl('Wähle die richtigen Wörter.',[['Nora','Voilà {0} filles de la sixième B.'],['Arjen','Et {1} garçon avec Flore?'],['Nora','C’est Clément, {2} ami de Flore.']],[['les','la','le'],['le','la','l’'],['l’','le','la']],'les filles · le garçon · l’ami.'),
+ gap('Ergänze Artikel.','{0} élèves sont dans {1} cour. C’est {2} récré!',[['Les','L’','La'],['la','le','l’'],['la','le','les']],'les élèves · la cour · la récré.'),
+ gap('Singular oder Plural?','Voilà les {0}.',[['surveillants','surveillant']],'nach les → Plural mit -s.'),
+ mul('Welche Wörter sind Plural? Tippe alle an.',[['les amis',1],['les fils',1],['les élèves',1],['le fils',0],['l’amie',0],['la classe',0]],'Plural erkennst du am Artikel <b>les</b>. Bei <i>fils</i> sieht man es nur am Artikel!'),
+ wr('Übersetze: „Das ist die Schule.“',['C’est l’école.'],'école → <b>l’école</b>.',{lv:2}),
+ wr('Übersetze: „Das sind die Mädchen der 6B.“',['Ce sont les filles de la sixième B.','Ce sont les filles de la 6e B.','Ce sont les filles de la 6B.'],'Ce sont les filles de la sixième B.',{lv:3}),
+ wr('Übersetze: „Die Schüler sind auf dem Hof.“',['Les élèves sont dans la cour.'],'Les élèves sont dans la cour. (auf dem Hof = dans la cour)',{lv:3}),
+ ord('Bilde den Satz.',['Voilà','les garçons','et','les filles','de la sixième D.'],'Voilà les garçons et les filles de la sixième D.',['Voilà les filles et les garçons de la sixième D.'],{lv:2}),
+]},
+/* 5 */
+{id:'spiel',kind:'Spiel',icon:'⏱️',title:'Spiel: Artikel-Rennen',sub:'le, la, l’ oder les? 60 Sekunden!',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="race-art" style="--c:#0d9488"></div><div class="wg" data-wg="race-plural" style="--c:#0d9488"></div>',
+ex:[
+ seg('Schnell-Check',['le','la','l’','les'],[['… élèves','les'],['… oncle','l’'],['… tante','la'],['… cousin','le'],['… parents','les']],'les élèves · l’oncle · la tante · le cousin · les parents.'),
+]},
+/* 6 */
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'le/la vor Vokal · vergessenes -s · c’est statt ce sont',lv:2,
+html:attn(`<ul><li><s>Ils sont le surveillant.</s> → ${F('Ce sont les surveillants.')}</li><li><s>la école</s> → ${F('l’école')}</li><li><s>les élève</s> → ${F('les élèves')}</li><li><s>C’est l’ami de Francine.</s> (Flore) → ${F('C’est l’amie de Francine.')}</li></ul>`,'Attention!'),
+ex:[
+ det('Finde die Fehler.','Voilà [la école|l’école] Voltaire. Ce sont [les élève|les élèves] de la cinquième B.','l’école (Vokal) · les élèves (Plural -s).'),
+ det('Finde die Fehler.','Regarde! [Ils sont le surveillant|Ce sont les surveillants]. Et voilà [le ami|l’ami] de Yann.','Ce sont les surveillants · l’ami.'),
+ det('Finde die Fehler.','Voilà Flore. C’est [l’ami|l’amie] de Francine. Elle est dans [le classe|la classe] de madame Martin.','Flore → l’amie · la classe.'),
+ det('Finde die Fehler.','Voilà [le professeurs|les professeurs]. Et là, c’est monsieur Marty, [les professeur|le professeur] de la cinquième A.','Plural: les professeurs · Singular: le professeur.'),
+ wr('Verbessere: «Voilà le surveillants.»',['Voilà les surveillants.','Voilà le surveillant.'],'Plural → <b>les</b> surveillants (oder Singular: le surveillant).',{lv:2}),
+ wr('Verbessere: «C’est la amie de Nora.»',['C’est l’amie de Nora.'],'Vor Vokal → <b>l’amie</b>.',{lv:2}),
+]},
+];
+window.TEST_EX=[
+ gapw('Wie lautet der Singular?','– Voilà les élèves de la cinquième A.<br>– Et là, c’est Nora. C’est {0} de la sixième B.',[['l’élève']],'l’élève'),
+ gapw('Wie lautet der Singular?','– Voilà les amies.<br>– Et voilà Flore. C’est {0} de Francine.',[['l’amie']],'Flore → l’amie'),
+ gapw('Wie lautet der Singular?','– Voilà les professeurs.<br>– Et là, c’est monsieur Marty, {0} de la cinquième A.',[['le professeur']],'le professeur'),
+ wr('Setze in den Plural: «C’est le surveillant.»',['Ce sont les surveillants.'],'Ce sont les surveillants.'),
+ gapw('Schreibe den Artikel.','{0} école · {1} cour · {2} garçon · {3} filles',[['l’'],['la'],['le'],['les']],'l’école · la cour · le garçon · les filles'),
+ seg('le, la, l’ oder les?',['le','la','l’','les'],[['… ami','l’'],['… récré','la'],['… surveillants','les'],['… professeur','le']],'l’ami · la récré · les surveillants · le professeur'),
+ wr('Übersetze: „Die Schüler sind auf dem Hof.“',['Les élèves sont dans la cour.'],'Les élèves sont dans la cour.'),
+];
+H.setRun({regel:6,plural:6,singular:5,training:6,spiel:1,fehler:4},{singular:[2],test:[3]});
+const RE=(p,a,why,say)=>({p,a,why,say});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'race-art':{type:'race',ic:'🏷️',t:'Artikel-Rennen',secs:60,sub:'Welcher Artikel passt? <b>le</b>, <b>la</b>, <b>l’</b> oder <b>les</b>?',opts:['le','la','l’','les'],q:'Welcher Artikel?',items:[
+ RE('… garçon','le',0,'le garçon'),RE('… fille','la',0,'la fille'),RE('… élève','l’','Vokal → l’','l’élève'),RE('… ami','l’','Vokal → l’','l’ami'),RE('… amie','l’','Vokal → l’','l’amie'),RE('… école','l’','Vokal → l’','l’école'),
+ RE('… classe','la',0,'la classe'),RE('… cour','la',0,'la cour'),RE('… récré','la',0,'la récré'),RE('… professeur','le',0,'le professeur'),RE('… surveillant','le',0,'le surveillant'),RE('… surveillants','les','Plural → les','les surveillants'),
+ RE('… élèves','les','Plural → les','les élèves'),RE('… oncle','l’','Vokal → l’','l’oncle'),RE('… tante','la',0,'la tante'),RE('… cousin','le',0,'le cousin'),RE('… parents','les','Plural → les','les parents'),RE('… sœur','la',0,'la sœur'),
+ RE('… frère','le',0,'le frère'),RE('… arrière-grand-mère','l’','Vokal → l’','l’arrière-grand-mère'),RE('… collège','le',0,'le collège'),RE('… rentrée','la',0,'la rentrée'),RE('… fils (Plural)','les','Plural → les fils','les fils')]},
+'race-plural':{type:'race',ic:'➕',t:'Plural-Rennen',secs:60,sub:'Tippe die richtige <b>Pluralform</b> an.',q:'Wie heißt der Plural?',items:[
+ {p:'le garçon',a:'les garçons',o:['les garçon','le garçons']},{p:'la fille',a:'les filles',o:['les fille','la filles']},{p:'l’élève',a:'les élèves',o:['les élève','l’élèves']},
+ {p:'le surveillant',a:'les surveillants',o:['les surveillant','le surveillants']},{p:'l’amie',a:'les amies',o:['les amie','l’amies']},{p:'le fils',a:'les fils',o:['les fil','les fille'],why:'fils endet schon auf -s'},
+ {p:'C’est le professeur.',a:'Ce sont les professeurs.',o:['Ils sont le professeur.','C’est les professeurs.'],why:'c’est → ce sont'},{p:'C’est l’ami de Yann.',a:'Ce sont les amis de Yann.',o:['C’est les amis de Yann.','Ils sont l’ami de Yann.']},
+ {p:'la cousine',a:'les cousines',o:['les cousine','la cousines']},{p:'le grand-père',a:'les grands-pères',o:['les grand-père','les grand-pères'],why:'beide Teile + s'}]}});
+H.setIntro({
+_lesson:{t:'le, la, l’, les & Singular/Plural',
+ was:'Jedes Nomen hat einen Artikel: <b>le</b> (männlich), <b>la</b> (weiblich), <b>l’</b> (vor Vokal), <b>les</b> (Plural). Im Plural bekommt das Nomen meist ein <b>-s</b>.',
+ warum:'In Aufgabe 3 der Arbeit musstest du aus dem Plural den Singular machen – mit dem richtigen Artikel. Und im Gespräch (Kästchen 2) musst du den Artikel einsetzen.',
+ schritte:['Männlich oder weiblich? → le / la','Beginnt mit Vokal? → l’','Mehrere? → les + Nomen mit -s','Umgekehrt: les → le/la/l’ und -s weg.'],
+ bsp:[['le garçon · la fille · l’élève','der Junge · das Mädchen · der/die Schüler/in',''],['Ce sont les surveillants.','Das sind die Aufsichtspersonen.','Yann'],['C’est l’amie de Francine.','Das ist Francines Freundin.','']],
+ merk:'le · la · l’ (vor Vokal) · les (Plural)',
+ fallen:[['la école','l’école','Vokal → l’.'],['les élève','les élèves','Plural → -s.'],['Ils sont le surveillant.','Ce sont les surveillants.','alles in den Plural.']]},
+regel:{rule:'männlich → le · weiblich → la · Vokal/h → l’ · Plural → les',t:'Der bestimmte Artikel',was:'Welcher Artikel passt?',warum:'Ohne Artikel kein Nomen – in der Arbeit ist das Kästchen 2.',
+ schritte:['Anfangsbuchstabe: Vokal? → l’','Sonst: männlich le / weiblich la.','Plural → les.'],bsp:[['l’école','die Schule',''],['la cour','der Schulhof',''],['le surveillant','die Aufsichtsperson','']],merk:'Nomen immer mit Artikel lernen!',fallen:[['le ami','l’ami','Vokal → l’.']]},
+plural:{rule:'Plural: les + Nomen + s (stumm) · fils bleibt fils · c’est → ce sont',t:'Den Plural bilden',was:'Aus einem Nomen mehrere machen.',warum:'Im Plural ändern sich Artikel, Nomen und c’est.',
+ schritte:['le/la/l’ → les','Nomen + s','c’est → ce sont'],bsp:[['le surveillant → les surveillants','',''],['C’est l’ami. → Ce sont les amis.','','']],merk:'les … s',fallen:[['C’est les surveillants.','Ce sont les surveillants.','mehrere → ce sont.']]},
+singular:{rule:'Singular: les → le / la / l’ · -s weg · Junge/Mädchen beachten (l’ami / l’amie)',t:'Wie lautet der Singular?',was:'Genau die Aufgabe aus der Arbeit.',warum:'Hier gab es 3 Punkte. Achte bei Flore auf <b>l’amie</b>.',
+ schritte:['Plural im ersten Satz finden.','Wer ist im zweiten Satz gemeint – Junge oder Mädchen?','Artikel + Nomen im Singular schreiben.'],bsp:[['Voilà les élèves. – C’est l’élève de la sixième B.','','']],merk:'Flore → l’amie · Marty → le professeur'},
+training:{rule:'Artikel + Plural + c’est/ce sont im Zusammenhang.',t:'Gemischtes Training',was:'Alles zusammen im Satz.',schritte:['Satz lesen.','Artikel wählen.','Plural prüfen.'],merk:'les + -s · ce sont'},
+spiel:{rule:'Schnell den Artikel und den Plural erkennen.',t:'Spiel: Artikel-Rennen',was:'Zwei Rennen gegen die Uhr.',schritte:['Start!','Schnell tippen.'],merk:'Vokal → l’'},
+fehler:{rule:'Prüfe: l’ vor Vokal · les + -s · ce sont · l’amie für Mädchen',t:'Fehlerdetektiv',was:'Finde die Fehler.',schritte:['Lesen.','Fehler antippen.'],merk:'Vokal? Plural? Mädchen?'}
+});
+(function(){const V=window.V;
+window.HERO=window.HERO||{};window.HERO['artikel-plural']='<div class="aset" style="justify-content:center">'+V.who(['Clément','Nora','Yann'])+'</div>';
+H.patchIntro({_lesson:{vis:V.vs('Ils/p|sont/v|le surveillant./r','Ce/p|sont/v|les surveillants./r')}});
+})();
+window.WO&&window.WO.fix();
+
+
+})();
+window.HUBCAP("artikel-plural");
+(function(){
+/* Lektion: Wortschatz Famille & École (Wochenend-Training 28.11.2026 · Unité 1–3) */
+const {F,G,dlg,merk,attn,tip,hoer,card,reveal,grp,spk}=H;
+const {mc,gap,gapw,ord,wr,mt,dl,mul,seg,det}=X;
+window.LESSON={slug:'famille',title:'Wortschatz: Famille & École',kicker:'Wochenend-Training 28.–29.11.',fr:'la mère · le père · la sœur · l’école · la cour',icon:'🌳',color:'#16a34a',testN:8,
+ intro:'Alle Wörter für die <b>Familie</b> (Unité 3) und die <b>Schule</b> (Unité 1) – immer <b>mit Artikel</b>. Mit Memory, einem <b>Stammbaum</b> zum Beschriften und den Buchstabensalaten aus dem Buch.'};
+const FAM=[['la mère','die Mutter','f'],['le père','der Vater','m'],['les parents','die Eltern','p'],['le frère','der Bruder','m'],['la sœur','die Schwester','f'],['le fils','der Sohn','m'],['la fille','die Tochter / das Mädchen','f'],['l’oncle','der Onkel','m'],['la tante','die Tante','f'],['le cousin','der Cousin','m'],['la cousine','die Cousine','f'],['le grand-père','der Großvater / Opa','m'],['la grand-mère','die Großmutter / Oma','f'],['les grands-parents','die Großeltern','p'],['l’arrière-grand-mère','die Urgroßmutter / Uroma','f'],['la famille','die Familie','f']];
+const ECO=[['l’école','die Schule'],['le collège','die Gesamtschule (Kl. 6–9)'],['la classe','die Klasse'],['la cour','der Schulhof'],['la récréation / la récré','die Pause'],['le professeur / le prof','der Lehrer / die Lehrerin'],['le surveillant / la surveillante','die Aufsichtsperson'],['l’élève','der Schüler / die Schülerin'],['l’ami / l’amie','der Freund / die Freundin'],['la rentrée','der erste Schultag nach den Ferien'],['le garçon','der Junge'],['la sixième','die 6. Klasse']];
+const tab=(L)=>`<table class="t">${L.map(r=>`<tr><td>${F(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+/* Buchstabensalat: deterministisch gemischt, nie das Originalwort */
+function scr(w,seed){const base=w.replace(/^(le |la |l’|les )/,'');let s=seed||7;
+ const mix=p=>{const a=[...p];for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.join('');};
+ let r=base.split('-').map(mix).join('-');if(r===base)r=base.split('-').map(p=>[...p].reverse().join('')).join('-');return r;}
+window.CHAPTERS=[
+/* 1 */
+{id:'familie',kind:'Wortschatz',icon:'👪',title:'Die Familie – la famille',sub:'la mère · le père · le frère · la sœur · l’oncle · la tante …',lv:1,
+html:card('Ma famille','👪',tab(FAM))
+ +merk('⭐ Wörter mit Tücken',`<ul><li>${F('la fille')} = die <b>Tochter</b> <i>und</i> das <b>Mädchen</b> – aber <b>nicht</b> die Schwester! Schwester = ${F('la sœur')}</li><li>${F('le fils')} [fis] – das s spricht man!</li><li>${F('la sœur')} – mit <b>œ</b> (wenn du keine Taste hast: oe)</li><li>${F('les grands-parents')} – grand<b>s</b> mit s</li><li>${F('l’oncle')}, ${F('l’arrière-grand-mère')} – vor Vokal <b>l’</b></li></ul>`),
+ex:[
+ mt('Was gehört zusammen?',[['la mère','die Mutter'],['le père','der Vater'],['la sœur','die Schwester'],['le frère','der Bruder'],['la tante','die Tante'],['l’oncle','der Onkel']],'Familienwörter immer mit Artikel lernen.'),
+ mt('Was gehört zusammen?',[['le fils','der Sohn'],['la fille','die Tochter'],['le cousin','der Cousin'],['la cousine','die Cousine'],['les grands-parents','die Großeltern']],'le fils · la fille · le cousin · la cousine · les grands-parents.'),
+ mc('Was heißt «la sœur»?',['die Schwester','die Tochter','die Tante','die Mutter'],'la sœur = die Schwester.',{say:'la sœur'}),
+ mc('Was heißt «la fille»?',['die Tochter / das Mädchen','die Schwester','die Freundin','die Cousine'],'la fille = die Tochter <b>oder</b> das Mädchen.',{say:'la fille'}),
+ mc('Wie sagt man „die Urgroßmutter“?',['l’arrière-grand-mère','la grand-mère','la arrière-grand-mère','l’arrière-mère'],'<b>l’arrière-grand-mère</b> – vor Vokal l’.',{fr:true}),
+ seg('le, la, l’ oder les?',['le','la','l’','les'],[['… oncle','l’'],['… tante','la'],['… fils','le'],['… grands-parents','les'],['… cousine','la'],['… frère','le']],'l’oncle · la tante · le fils · les grands-parents · la cousine · le frère.'),
+ wr('Übersetze mit Artikel: „die Schwester“',['la sœur'],'<b>la sœur</b> – mit œ.',{lv:2,must:true}),
+ wr('Übersetze mit Artikel: „der Onkel“',['l’oncle'],'<b>l’oncle</b> – vor Vokal l’.',{lv:2}),
+ wr('Übersetze mit Artikel: „die Großeltern“',['les grands-parents'],'<b>les grands-parents</b>.',{lv:2}),
+ wr('Übersetze mit Artikel: „der Sohn“',['le fils'],'<b>le fils</b> [fis].',{lv:2}),
+ wr('Übersetze mit Artikel: „die Cousine“',['la cousine'],'<b>la cousine</b>.',{lv:2}),
+]},
+/* 2 */
+{id:'schule',kind:'Wortschatz',icon:'🏫',title:'Die Schule – l’école',sub:'la classe · la cour · la récré · le professeur · l’élève …',lv:1,
+html:card('À l’école','🏫',tab(ECO))+tip('In Frankreich geht man nach der Grundschule ins <b>collège</b>. Die Klassen heißen <b>sixième</b> (6.), <b>cinquième</b> (7.), <b>quatrième</b> (8.), <b>troisième</b> (9.).','🇫🇷'),
+ex:[
+ mt('Was gehört zusammen?',[['la cour','der Schulhof'],['la récré','die Pause'],['l’élève','der Schüler'],['la classe','die Klasse'],['la rentrée','der erste Schultag']],'la cour · la récré · l’élève · la classe · la rentrée.'),
+ mc('Was heißt «la cour»?',['der Schulhof','die Pause','die Klasse','der Kurs'],'la cour = der Schulhof · la récré = die Pause.',{say:'la cour'}),
+ mc('Was heißt «le surveillant»?',['die Aufsichtsperson','der Schüler','der Direktor','der Hausmeister'],'Le surveillant / la surveillante passt in der Pause und auf dem Hof auf.',{say:'le surveillant'}),
+ mc('Was heißt «la rentrée»?',['der erste Schultag nach den Ferien','die Pause','der Heimweg','das Klassenzimmer'],'C’est la rentrée! = Die Schule fängt wieder an!',{say:'C’est la rentrée!'}),
+ wr('Übersetze mit Artikel: „die Schule“',['l’école'],'<b>l’école</b>.',{lv:2}),
+ wr('Übersetze mit Artikel: „der Schulhof“',['la cour'],'<b>la cour</b>.',{lv:2}),
+ wr('Übersetze mit Artikel: „die Pause“',['la récré','la récréation'],'<b>la récré</b> (la récréation).',{lv:2}),
+ wr('Übersetze mit Artikel: „der Schüler“',['l’élève'],'<b>l’élève</b>.',{lv:2}),
+ wr('Übersetze mit Artikel: „die Aufsichtspersonen“',['les surveillants','les surveillantes'],'<b>les surveillants</b>.',{lv:2,must:true}),
+]},
+/* 3 */
+{id:'beziehungen',kind:'Training ★★',icon:'🔗',title:'Wer ist wer? Familienrätsel',sub:'Le père de mon père, c’est mon grand-père.',lv:2,
+html:card('Familienrätsel','🔗',`<p>Mit <b>de</b> sagst du, zu wem jemand gehört:</p><ul><li>${F('Le père de mon père, c’est mon grand-père.')}</li><li>${F('La sœur de ma mère, c’est ma tante.')}</li><li>${F('Le fils de mon oncle, c’est mon cousin.')}</li><li>${F('La mère de ma grand-mère, c’est mon arrière-grand-mère.')}</li></ul>`),
+ex:[
+ mc('Le père de mon père, c’est …',['mon grand-père','mon oncle','mon frère','mon cousin'],'Der Vater meines Vaters = mein Großvater.',{fr:true}),
+ mc('La sœur de ma mère, c’est …',['ma tante','ma cousine','ma sœur','ma grand-mère'],'Die Schwester meiner Mutter = meine Tante.',{fr:true}),
+ mc('Le fils de mon oncle, c’est …',['mon cousin','mon frère','mon fils','mon grand-père'],'Der Sohn meines Onkels = mein Cousin.',{fr:true}),
+ mc('La fille de ma tante, c’est …',['ma cousine','ma sœur','ma fille','ma tante'],'Die Tochter meiner Tante = meine Cousine.',{fr:true}),
+ mc('La mère de ma grand-mère, c’est …',['mon arrière-grand-mère','ma arrière-grand-mère','ma mère','ma tante'],'… = <b>mon</b> arrière-grand-mère (Vokal → mon).',{fr:true}),
+ mc('Le frère de ma mère, c’est …',['mon oncle','mon cousin','mon père','mon grand-père'],'Der Bruder meiner Mutter = mein Onkel.',{fr:true}),
+ gapw('Schreibe das Familienwort mit mon, ma oder mes.','La fille de mes parents, c’est {0}.',[['ma sœur']],'= meine Schwester → <b>ma sœur</b>.',{lv:2}),
+ gapw('Schreibe das Familienwort mit mon, ma oder mes.','Le père et la mère de ma mère, ce sont {0}.',[['mes grands-parents']],'= meine Großeltern → <b>mes grands-parents</b>.',{lv:3}),
+ gapw('Schreibe das Familienwort mit mon, ma oder mes.','Le mari (= der Ehemann) de ma tante, c’est {0}.',[['mon oncle']],'le mari = der Ehemann → <b>mon oncle</b>.',{lv:3}),
+]},
+/* 4 */
+{id:'buchstaben',kind:'Training',icon:'🔤',title:'Buchstabensalat – wie im Buch',sub:'Bringe die Buchstaben in die richtige Reihenfolge und schreibe le, la oder l’ dazu',lv:2,keepOrder:true,
+html:tip('Wie im Buch (Unité 3, Volet 1, Aufgabe 1): Ordne die Buchstaben und schreibe das Wort <b>mit</b> bestimmtem Artikel. Die Akzente zählen mit!','🔤'),
+ex:[
+ ...[['èrme','la mère'],['rèep','le père'],['osinuc','le cousin'],['drang-erèp','le grand-père'],['lifle','la fille'],['sifl','le fils'],['rusœ','la sœur'],['conle','l’oncle'],['grnad-emrè','la grand-mère'],['netat','la tante'],['isonuce','la cousine'],['rèref','le frère']].map(([s,a],i)=>
+   wr(`Buchstabensalat ${i+1}: <b class="fr">${s}</b>`,[a],`${s} → <b>${a}</b>.`,{lv:2,ph:'mit le, la oder l’ …',strict:true})),
+ ...[['la classe',3],['l’école',5],['la cour',11],['l’élève',4],['la récré',2],['le collège',9],['la rentrée',6],['les parents',8]].map(([a,seed],i)=>
+   wr(`Neuer Buchstabensalat ${i+1}: <b class="fr">${scr(a,seed)}</b> (Schule & Familie)`,[a],`→ <b>${a}</b>.`,{lv:3,ph:'mit Artikel …',strict:true})),
+]},
+/* 5 */
+{id:'memory',kind:'Spiel',icon:'🃏',title:'Spiel: Memory',sub:'Finde die Paare Französisch ↔ Deutsch',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="mem-fam" style="--c:#16a34a"></div><div class="wg" data-wg="mem-eco" style="--c:#16a34a"></div>',
+ex:[
+ mt('Nach dem Memory: Was gehört zusammen?',[['le grand-père','der Opa'],['la grand-mère','die Oma'],['la récré','die Pause'],['la cour','der Schulhof']],'le grand-père · la grand-mère · la récré · la cour.'),
+]},
+/* 6 */
+{id:'stammbaum',kind:'Spiel',icon:'🌳',title:'Spiel: Mein Stammbaum',sub:'Beschrifte den Stammbaum mit mon, ma – aus Arjens Sicht',lv:2,openHtml:true,
+html:'<div class="wg" data-wg="tree-arjen" style="--c:#16a34a"></div><div class="wg" data-wg="tree-lea" style="--c:#16a34a"></div>',
+ex:[
+ gapw('Arjen erzählt. Ergänze mon, ma oder mes.','Voilà {0} famille. {1} père s’appelle Thomas et {2} mère s’appelle Anna. {3} grands-parents sont de Kaiserslautern. Et voilà {4} arrière-grand-mère!',[['ma'],['Mon'],['ma'],['Mes'],['mon']],'la famille → ma · le père → mon · la mère → ma · les grands-parents → mes · Vokal → mon.',{lv:2}),
+ gapw('Léa erzählt von Arjen. Ergänze son, sa oder ses.','Voilà Arjen et {0} famille. {1} père s’appelle Thomas. Et voilà {2} sœur Mia et {3} cousins.',[['sa'],['Son'],['sa'],['ses']],'la famille → sa · le père → son · la sœur → sa · les cousins → ses.',{lv:2}),
+]},
+/* 7 */
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv: Wörter verwechselt',sub:'sœur ≠ fille · cour ≠ récré · fils ≠ fille',lv:2,
+html:attn(`<ul><li>${F('la sœur')} = Schwester · ${F('la fille')} = Tochter / Mädchen</li><li>${F('le fils')} = Sohn · ${F('la fille')} = Tochter</li><li>${F('la cour')} = Schulhof · ${F('la récré')} = Pause</li><li>${F('le cousin')} = Cousin · ${F('la cousine')} = Cousine</li></ul>`,'Nicht verwechseln!'),
+ex:[
+ det('Finde die Fehler. (Arjen zeigt Fotos.)','Voilà ma [fille|sœur] Mia. Et voilà mon [cousine|cousin] Tim.','Schwester = la sœur · Tim (Junge) = le cousin.'),
+ det('Finde die Fehler.','Oh, c’est la [cour|récré]! Les élèves sont dans la [récré|cour].','Pause = la récré · im Hof = dans la cour.'),
+ det('Finde die Fehler.','Le frère de ma mère, c’est mon [cousin|oncle]. Et la mère de mon père, c’est ma [tante|grand-mère].','Bruder der Mutter = Onkel · Mutter des Vaters = Oma.'),
+ mc('„Meine Schwester heißt Mia.“',['Ma sœur s’appelle Mia.','Ma fille s’appelle Mia.','Mon sœur s’appelle Mia.','Ma sœur t’appelles Mia.'],'Schwester = <b>la sœur</b> → ma sœur · sie heißt = s’appelle.',{fr:true}),
+ wr('Übersetze: „Das ist mein Onkel und das ist meine Tante.“',['C’est mon oncle et c’est ma tante.','Voilà mon oncle et voilà ma tante.','C’est mon oncle et ça, c’est ma tante.'],'mon oncle · ma tante.',{lv:3}),
+]},
+];
+window.TEST_EX=[
+ wr('Übersetze mit Artikel: „die Schwester“',['la sœur'],'la sœur'),
+ wr('Übersetze mit Artikel: „der Schulhof“',['la cour'],'la cour'),
+ wr('Übersetze mit Artikel: „die Urgroßmutter“',['l’arrière-grand-mère'],'l’arrière-grand-mère'),
+ wr('Buchstabensalat: <b class="fr">isonuce</b>',['la cousine'],'la cousine',{strict:true}),
+ wr('Buchstabensalat: <b class="fr">drang-erèp</b>',['le grand-père'],'le grand-père',{strict:true}),
+ mc('La sœur de ma mère, c’est …',['ma tante','ma cousine','ma sœur','ma fille'],'ma tante',{fr:true}),
+ mc('Le fils de mon oncle, c’est …',['mon cousin','mon frère','mon fils','mon oncle'],'mon cousin',{fr:true}),
+ mt('Was gehört zusammen?',[['le fils','der Sohn'],['la fille','die Tochter'],['la récré','die Pause'],['l’élève','der Schüler']],'le fils · la fille · la récré · l’élève'),
+];
+H.setRun({familie:6,schule:5,beziehungen:5,buchstaben:6,memory:1,stammbaum:1,fehler:3},{familie:[6],test:[0,2]});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'mem-fam':{type:'memory',ic:'🃏',t:'Memory: la famille',n:6,sub:'Finde die Paare: Familienwort ↔ Deutsch. Jede Runde andere Wörter!',pairs:FAM.map(r=>[r[0],r[1].split(' / ')[0]])},
+'mem-eco':{type:'memory',ic:'🏫',t:'Memory: l’école',n:6,sub:'Schulwörter ↔ Deutsch.',pairs:ECO.filter(r=>!/sixième/.test(r[0])).map(r=>[r[0].split(' / ')[0],r[1].split(' / ')[0]])},
+'tree-arjen':{type:'tree',ic:'🌳',t:'Mein Stammbaum (Arjen)',ratio:72,sub:'Das ist Arjens Familie. Arjen spricht: Lege die richtigen Wörter mit <b>mon / ma</b> an die Personen. Achtung, es gibt zwei Wörter zu viel!',
+ nodes:[
+  {id:'agm',x:50,y:7,av:'👵',name:'Hélène',ans:'mon arrière-grand-mère',de:'Uroma',why:'Vokal → mon'},
+  {id:'gp',x:36,y:24,av:'👴',name:'Paul',ans:'mon grand-père',de:'Opa'},{id:'gm',x:64,y:24,av:'👵',name:'Marie',ans:'ma grand-mère',de:'Oma'},
+  {id:'mere',x:10,y:42,av:'👩',name:'Anna',ans:'ma mère',de:'Mutter'},{id:'pere',x:32,y:42,av:'👨',name:'Thomas',ans:'mon père',de:'Vater'},
+  {id:'oncle',x:68,y:42,av:'🧔',name:'Mario',ans:'mon oncle',de:'Onkel'},{id:'tante',x:90,y:42,av:'👩‍🦰',name:'Charlotte',ans:'ma tante',de:'Tante'},
+  {id:'frere',x:9,y:62,av:'👦',name:'Lukas',ans:'mon frère',de:'Bruder'},{id:'moi',x:25,y:62,av:'🧒',name:'Arjen',me:true,lbl:'moi'},{id:'soeur',x:41,y:62,av:'👧',name:'Mia',ans:'ma sœur',de:'Schwester'},
+  {id:'cousin',x:70,y:62,av:'👦',name:'Tim',ans:'mon cousin',de:'Cousin'},{id:'cousine',x:88,y:62,av:'👧',name:'Lorette',ans:'ma cousine',de:'Cousine'}],
+ links:[['gp','gm','='],['agm','gp'],['gp','pere'],['gm','oncle'],['mere','pere','='],['oncle','tante','='],['pere','frere'],['pere','moi'],['pere','soeur'],['oncle','cousin'],['oncle','cousine']],
+ extra:['ma arrière-grand-mère','ma fille'],after:'Merke: <b>mon</b> arrière-grand-mère (Vokal!) · <b>ma</b> sœur (nicht ma fille – das wäre deine Tochter).'},
+'tree-lea':{type:'tree',ic:'🌳',t:'Léa erzählt: der Stammbaum von Arjen',ratio:56,sub:'Léa zeigt Arjens Familie. Sie sagt <b>son / sa / ses</b> (sein / seine). Lege die Wörter richtig an.',
+ nodes:[
+  {id:'gp',x:36,y:8,av:'👴',name:'Paul',ans:'son grand-père',de:'sein Opa'},{id:'gm',x:64,y:8,av:'👵',name:'Marie',ans:'sa grand-mère',de:'seine Oma'},
+  {id:'mere',x:14,y:28,av:'👩',name:'Anna',ans:'sa mère',de:'seine Mutter'},{id:'pere',x:36,y:28,av:'👨',name:'Thomas',ans:'son père',de:'sein Vater'},{id:'oncle',x:72,y:28,av:'🧔',name:'Mario',ans:'son oncle',de:'sein Onkel'},
+  {id:'moi',x:24,y:48,av:'🧒',name:'Arjen',me:true,lbl:'Arjen'},{id:'soeur',x:44,y:48,av:'👧',name:'Mia',ans:'sa sœur',de:'seine Schwester'},{id:'cousine',x:76,y:48,av:'👧',name:'Lorette',ans:'sa cousine',de:'seine Cousine'}],
+ links:[['gp','gm','='],['gp','pere'],['gm','oncle'],['mere','pere','='],['pere','moi'],['pere','soeur'],['oncle','cousine']],
+ extra:['son mère','sa grand-père'],after:'Merke: Es zählt das Nomen: <b>son</b> père, <b>sa</b> mère – auch wenn Léa über einen Jungen spricht.'}});
+H.setIntro({
+_lesson:{t:'Wortschatz: Famille & École',
+ was:'Die Wörter für <b>Familie</b> und <b>Schule</b> – immer mit Artikel.',
+ warum:'Ohne Wörter keine Sätze! In der Arbeit wurden <i>sœur</i> und <i>fille</i> verwechselt – hier übst du die Wörter so, dass sie sitzen.',
+ schritte:['Wörter mit Artikel lesen und anhören.','Memory spielen.','Stammbaum beschriften.','Buchstabensalate lösen und Wörter schreiben.'],
+ bsp:[['la sœur · le frère','die Schwester · der Bruder',''],['la fille · le fils','die Tochter · der Sohn',''],['la cour · la récré','der Schulhof · die Pause','']],
+ merk:'la sœur = Schwester · la fille = Tochter/Mädchen · la cour = Hof · la récré = Pause',
+ fallen:[['deine Schwester = ta fille','ta sœur','Schwester = la sœur.']]},
+familie:{rule:'Familienwörter mit Artikel: la mère, le père, les parents, le frère, la sœur, le fils, la fille, l’oncle, la tante, le cousin, la cousine, le grand-père, la grand-mère, l’arrière-grand-mère',t:'Die Familie',was:'Alle Familienwörter.',schritte:['Anhören.','Mit Artikel lernen.','Schreiben.'],merk:'la sœur ≠ la fille'},
+schule:{rule:'Schulwörter: l’école, la classe, la cour, la récré, le professeur, le surveillant, l’élève, l’ami(e), la rentrée',t:'Die Schule',was:'Die Wörter aus Unité 1.',schritte:['Anhören.','Mit Artikel lernen.'],merk:'la cour = Hof · la récré = Pause'},
+beziehungen:{rule:'X de mon/ma … = … : Le père de mon père, c’est mon grand-père.',t:'Familienrätsel',was:'Wer ist wer in der Familie?',schritte:['Rätsel lesen.','Im Kopf den Stammbaum malen.','Antwort mit mon/ma/mes.'],merk:'de = von'},
+buchstaben:{rule:'Buchstaben ordnen + Artikel: èrme → la mère',t:'Buchstabensalat',was:'Wie im Buch.',schritte:['Buchstaben ordnen.','Artikel dazu.','Akzente prüfen.'],merk:'Akzente zählen!'},
+memory:{rule:'Paare finden: Französisch ↔ Deutsch',t:'Memory',was:'Memory mit Familien- und Schulwörtern.',schritte:['Karten aufdecken.','Paare finden.'],merk:'Wenige Züge = viele Punkte.'},
+stammbaum:{rule:'Stammbaum: mon/ma (Arjen spricht) · son/sa (Léa spricht über Arjen)',t:'Stammbaum',was:'Beschrifte die Stammbäume.',schritte:['Wort antippen.','Person antippen.','Prüfen.'],merk:'mon arrière-grand-mère'},
+fehler:{rule:'Nicht verwechseln: sœur/fille · fils/fille · cour/récré · cousin/cousine',t:'Fehlerdetektiv',was:'Verwechselte Wörter finden.',schritte:['Lesen.','Fehler antippen.'],merk:'Schwester = la sœur'}
+});
+(function(){const V=window.V;
+window.HERO=window.HERO||{};window.HERO.famille='<div style="font-size:2.4rem;text-align:center">👵👴 👨👩 🧒👧</div>';
+})();
+window.WO&&window.WO.fix();
+
+
+})();
+window.HUBCAP("famille");
+(function(){
+/* Lektion: Possessivbegleiter mon/ma/mes · ton/ta/tes · son/sa/ses (Wochenend-Training 28.11.2026 · Unité 3) */
+const {F,G,dlg,merk,attn,tip,hoer,card,reveal,grp,spk}=H;
+const {mc,gap,gapw,ord,wr,mt,dl,mul,seg,det}=X;
+window.LESSON={slug:'possessifs',title:'mon/ma/mes · ton/ta/tes · son/sa/ses',kicker:'Wochenend-Training 28.–29.11.',fr:'mon père · ma mère · mes parents',icon:'👨‍👩‍👧',color:'#7c3aed',testN:8,
+ intro:'Mit <b>mon, ma, mes</b> sagst du „mein/meine“, mit <b>ton, ta, tes</b> „dein/deine“ und mit <b>son, sa, ses</b> „sein/seine“ <i>und</i> „ihr/ihre“. Du lernst die zwei wichtigsten Regeln: Der Begleiter richtet sich nach dem <b>Nomen</b> – und vor einem <b>Vokal</b> steht immer <b>mon / ton / son</b>.'};
+const TAB_POSS=`<table class="t poss"><tr><th></th><th>${grp('m')} männlich<br><small>le père</small></th><th>${grp('f')} weiblich<br><small>la mère</small></th><th>👥 Plural<br><small>les parents</small></th></tr>
+<tr><td><b>mein</b></td><td>${F('mon père')}</td><td>${F('ma mère')}</td><td>${F('mes parents')}</td></tr>
+<tr><td><b>dein</b></td><td>${F('ton père')}</td><td>${F('ta mère')}</td><td>${F('tes parents')}</td></tr>
+<tr><td><b>sein / ihr</b></td><td>${F('son père')}</td><td>${F('sa mère')}</td><td>${F('ses parents')}</td></tr></table>`;
+const LIST=[['mein Cousin','mon cousin'],['deine Schwester','ta sœur'],['ihre Uroma','son arrière-grand-mère'],['seine Oma','sa grand-mère'],['ihr Opa','son grand-père'],['sein Onkel','son oncle'],['deine Tante','ta tante'],['ihre Mutter','sa mère'],['deine Cousine','ta cousine'],['meine Eltern','mes parents'],['seine Brüder','ses frères'],['dein Vater','ton père']];
+window.CHAPTERS=[
+/* 1 */
+{id:'mon-ma-mes',kind:'Regel',icon:'👨‍👩‍👧',title:'mon, ma, mes – mein, meine',sub:'Der Begleiter passt sich an das Nomen an',lv:1,
+html:card('mein / meine','👨‍👩‍👧',`<p>Statt dem Artikel (le, la, les) steht ein <b>Possessivbegleiter</b>. Er richtet sich nach dem Nomen:</p><ul><li>${F('le père')} → ${F('mon père')} (mein Vater)</li><li>${F('la mère')} → ${F('ma mère')} (meine Mutter)</li><li>${F('les parents')} → ${F('mes parents')} (meine Eltern)</li></ul><p class="legend">Trick: Ersetze den Artikel! <b>le → mon · la → ma · les → mes</b></p>`)
+ +card('Alle Formen auf einen Blick','📋',TAB_POSS),
+ex:[
+ seg('mon, ma oder mes?',['mon','ma','mes'],[['… père (le père)','mon'],['… mère (la mère)','ma'],['… parents (les parents)','mes'],['… sœur (la sœur)','ma'],['… frère (le frère)','mon'],['… cousines (les cousines)','mes']],'le → mon · la → ma · les → mes.'),
+ seg('mon, ma oder mes?',['mon','ma','mes'],[['… tante','ma'],['… cousin','mon'],['… grands-parents','mes'],['… grand-mère','ma'],['… grand-père','mon'],['… frères','mes']],'la tante → ma · le cousin → mon · les grands-parents → mes · la grand-mère → ma · le grand-père → mon.'),
+ gap('Ergänze.','Voilà {0} père et {1} mère.',[['mon','ma','mes'],['ma','mon','mes']],'le père → mon · la mère → ma.'),
+ gap('Ergänze.','Et voilà {0} grands-parents.',[['mes','mon','ma']],'Plural → mes.'),
+ mt('Was gehört zusammen?',[['mon frère','mein Bruder'],['ma sœur','meine Schwester'],['mes cousins','meine Cousins'],['ma tante','meine Tante'],['mon oncle','mein Onkel']],'mon (m) · ma (f) · mes (Plural).'),
+ wr('Übersetze: „meine Mutter“',['ma mère'],'la mère → <b>ma</b> mère.',{lv:2}),
+ wr('Übersetze: „mein Großvater“',['mon grand-père'],'le grand-père → <b>mon</b> grand-père.',{lv:2,must:true}),
+ wr('Übersetze: „meine Eltern“',['mes parents'],'les parents → <b>mes</b> parents.',{lv:2}),
+ wr('Übersetze: „meine Schwester“',['ma sœur'],'la sœur → <b>ma</b> sœur (œ: oder oe tippen).',{lv:2}),
+]},
+/* 2 */
+{id:'ton-son',kind:'Regel',icon:'👉',title:'ton, ta, tes – son, sa, ses',sub:'dein/deine · sein/seine · ihr/ihre',lv:1,
+html:card('dein – sein – ihr','👉',`<p>Genauso funktionieren <b>dein</b> und <b>sein/ihr</b>:</p>${TAB_POSS}<ul><li>${F('Comment s’appelle ta sœur?')} – Wie heißt deine Schwester?</li><li>${F('Voilà Yann et son frère.')} – Da ist Yann mit seinem Bruder.</li><li>${F('Voilà Nora et ses parents.')} – Da ist Nora mit ihren Eltern.</li></ul>`)
+ +merk('⭐ Das m-t-s-Prinzip',`<p><b>m</b> = mein · <b>t</b> = dein · <b>s</b> = sein / ihr</p><p>Dahinter immer das gleiche Muster: <b>-on</b> (männlich) · <b>-a</b> (weiblich) · <b>-es</b> (Plural).</p>`),
+ex:[
+ seg('ton, ta oder tes?',['ton','ta','tes'],[['… frère','ton'],['… sœur','ta'],['… parents','tes'],['… tante','ta'],['… cousins','tes'],['… père','ton']],'le → ton · la → ta · les → tes.'),
+ seg('son, sa oder ses?',['son','sa','ses'],[['Yann et … père','son'],['Yann et … mère','sa'],['Nora et … parents','ses'],['Nora et … frère','son'],['Clément et … sœurs','ses'],['Valentine et … tante','sa']],'Es zählt das Nomen: le père → son · la mère → sa · les parents → ses.'),
+ gap('Ergänze (dein).','Comment s’appelle {0} sœur?',[['ta','ton','tes']],'la sœur → <b>ta</b> sœur.'),
+ gap('Ergänze (dein).','Ils sont où, {0} parents?',[['tes','ton','ta']],'les parents → <b>tes</b> parents.'),
+ gap('Ergänze (sein).','Voilà Yann et {0} grand-père.',[['son','sa','ses']],'le grand-père → <b>son</b> grand-père.'),
+ gap('Ergänze (ihr).','Voilà Nora et {0} mère.',[['sa','son','ses']],'la mère → <b>sa</b> mère.'),
+ wr('Übersetze: „deine Tante“',['ta tante'],'la tante → <b>ta</b> tante.',{lv:2}),
+ wr('Übersetze: „dein Bruder“',['ton frère'],'le frère → <b>ton</b> frère.',{lv:2}),
+ wr('Übersetze: „seine Eltern“',['ses parents'],'les parents → <b>ses</b> parents.',{lv:2}),
+ wr('Übersetze: „Wie heißt deine Schwester?“',['Comment s’appelle ta sœur?','Ta sœur s’appelle comment?'],'Comment s’appelle <b>ta</b> sœur?',{lv:3}),
+]},
+/* 3 */
+{id:'sein-ihr',kind:'Regel ★★',icon:'⚖️',title:'Die große Falle: sein oder ihr? → son / sa / ses',sub:'Nicht der Besitzer zählt, sondern das Nomen!',lv:2,
+html:card('son / sa / ses = sein UND ihr','⚖️',`<p>Im Deutschen fragst du: Gehört es einem <b>Jungen</b> (sein) oder einem <b>Mädchen</b> (ihr)? <b>Im Französischen ist das egal!</b> Nur das Nomen zählt:</p>
+<table class="t"><tr><th>Deutsch</th><th>Französisch</th><th>Warum?</th></tr>
+<tr><td>sein Vater (Yanns)</td><td>${F('son père')}</td><td>le père</td></tr><tr><td><b>ihr</b> Vater (Noras)</td><td>${F('son père')}</td><td>le père → auch <b>son</b>!</td></tr>
+<tr><td><b>seine</b> Mutter (Yanns)</td><td>${F('sa mère')}</td><td>la mère → auch <b>sa</b>!</td></tr><tr><td>ihre Mutter (Noras)</td><td>${F('sa mère')}</td><td>la mère</td></tr>
+<tr><td>seine / ihre Eltern</td><td>${F('ses parents')}</td><td>les parents</td></tr></table>`)
+ +merk('⭐ So gehst du vor',`<ol><li>Welches Nomen? → ${F('le grand-père')}</li><li>Artikel austauschen: le → <b>son</b> · la → <b>sa</b> · les → <b>ses</b></li><li>Fertig: <b>ihr</b> Opa = ${F('son grand-père')} · <b>sein</b> Opa = ${F('son grand-père')}</li></ol>`)
+ +attn(`<ul><li><s>ihr Opa = sa grand-père</s> → ${F('son grand-père')} (le grand-père!)</li><li><s>ihre Mutter = mère</s> → ${F('sa mère')} – der Begleiter darf nicht fehlen!</li></ul>`),
+ex:[
+ mc('Nora zeigt ein Foto: „Das ist ihr Opa.“',['C’est son grand-père.','C’est sa grand-père.','C’est ses grand-père.','C’est grand-père.'],'le grand-père → <b>son</b> grand-père – egal ob sein oder ihr!',{fr:true,must:true}),
+ mc('Yann zeigt ein Foto: „Das ist seine Mutter.“',['C’est sa mère.','C’est son mère.','C’est ses mère.','C’est mère.'],'la mère → <b>sa</b> mère – auch wenn es „seine“ heißt.',{fr:true}),
+ mc('„ihre Mutter“ (Noras Mutter)',['sa mère','son mère','mère','ta mère'],'la mère → <b>sa</b> mère. Der Begleiter muss da stehen!',{fr:true,must:true}),
+ mc('„ihr Onkel“ (Noras Onkel)',['son oncle','sa oncle','ses oncle','oncle'],'l’oncle (männlich) → <b>son</b> oncle.',{fr:true}),
+ seg('son, sa oder ses?',['son','sa','ses'],[['ihr Vater','son'],['seine Schwester','sa'],['ihr Bruder','son'],['seine Oma','sa'],['ihre Eltern','ses'],['sein Cousin','son']],'Nur das Nomen zählt: le père → son · la sœur → sa · le frère → son · la grand-mère → sa · les parents → ses · le cousin → son.'),
+ wr('Übersetze: „ihr Opa“',['son grand-père'],'le grand-père → <b>son</b> grand-père.',{lv:2,must:true}),
+ wr('Übersetze: „seine Oma“',['sa grand-mère'],'la grand-mère → <b>sa</b> grand-mère.',{lv:2}),
+ wr('Übersetze: „ihre Mutter“',['sa mère'],'la mère → <b>sa</b> mère.',{lv:2}),
+ wr('Übersetze: „sein Onkel“',['son oncle'],'l’oncle → <b>son</b> oncle.',{lv:2}),
+ wr('Übersetze: „Nora ist mit ihrem Bruder im Hof.“',['Nora est dans la cour avec son frère.','Nora est avec son frère dans la cour.'],'le frère → <b>son</b> frère.',{lv:3}),
+]},
+/* 4 */
+{id:'vokal',kind:'Regel ★★',icon:'🅰️',title:'Vor Vokal: mon amie, mon arrière-grand-mère',sub:'ma / ta / sa werden vor Vokal zu mon / ton / son',lv:2,
+html:card('Vor einem Vokal','🅰️',`<p>Vor einem weiblichen Nomen, das mit einem <b>Vokal</b> (a, e, é, i, o, u) oder stummem <b>h</b> beginnt, sagt man <b>mon / ton / son</b> – sonst würden zwei Vokale zusammenstoßen (<s>ma amie</s>):</p>
+<table class="t"><tr><th>weiblich + Vokal</th><th>✓</th></tr><tr><td>l’amie</td><td>${F('mon amie')} · ${F('ton amie')} · ${F('son amie')}</td></tr><tr><td>l’arrière-grand-mère</td><td>${F('mon arrière-grand-mère')} · ${F('son arrière-grand-mère')}</td></tr><tr><td>l’école</td><td>${F('mon école')} · ${F('ton école')}</td></tr></table>
+<p class="legend">Man bindet: ${F('mon‿amie')} [mɔ̃nami], ${F('son‿arrière-grand-mère')}.</p>`)
+ +attn(`<ul><li><s>ma arrière-grand-mère</s> → ${F('mon arrière-grand-mère')}</li><li><s>ma amie</s> → ${F('mon amie')}</li><li>Aber: ${F('ma grand-mère')} – „grand“ beginnt mit g, kein Vokal!</li></ul>`),
+ex:[
+ seg('ma oder mon?',['ma','mon'],[['… amie (Nora)','mon'],['… arrière-grand-mère','mon'],['… grand-mère','ma'],['… école','mon'],['… cousine','ma'],['… tante','ma']],'Vokal am Anfang → mon (auch bei weiblichen Nomen) · sonst la → ma.'),
+ seg('sa oder son?',['sa','son'],[['… amie','son'],['… sœur','sa'],['… arrière-grand-mère','son'],['… mère','sa'],['… école','son']],'Vor Vokal → son · sonst sa.'),
+ gap('Ergänze.','Ils sont chez {0} arrière-grand-mère à Nice.',[['mon','ma','mes']],'arrière beginnt mit Vokal → <b>mon</b> arrière-grand-mère.'),
+ gap('Ergänze.','Voilà Nora. C’est {0} amie.',[['mon','ma','mes']],'amie beginnt mit Vokal → <b>mon</b> amie.'),
+ mc('„meine Uroma“ – welche Form ist richtig?',['mon arrière-grand-mère','ma arrière-grand-mère','mes arrière-grand-mère','mon arrière-grand-père'],'Vokal → <b>mon</b> arrière-grand-mère.',{fr:true,must:true}),
+ wr('Übersetze: „meine Uroma“',['mon arrière-grand-mère'],'Vokal → <b>mon</b> arrière-grand-mère.',{lv:2,must:true}),
+ wr('Übersetze: „ihre Uroma“',['son arrière-grand-mère'],'Vokal → <b>son</b> arrière-grand-mère.',{lv:2}),
+ wr('Übersetze: „deine Freundin“',['ton amie'],'Vokal → <b>ton</b> amie.',{lv:2}),
+]},
+/* 5 */
+{id:'uebersetzen',kind:'Training ★★',icon:'📓',title:'Übersetzen wie im Heft',sub:'mein Cousin · deine Schwester · ihre Uroma …',lv:2,
+html:tip('Wie im Heft: Übersetze jede Zeile. Denke an die drei Schritte: <b>1.</b> Nomen mit Artikel (le / la / l’ / les) · <b>2.</b> Person (m / t / s) · <b>3.</b> Vokal? → mon / ton / son.','📓')
+ +reveal('📋 Die Liste aus dem Heft mit Lösung',`<table class="t">${LIST.map(r=>`<tr><td>${r[0]}</td><td>${F(r[1])}</td></tr>`).join('')}</table>`),
+ex:LIST.map(([de,fr],i)=>wr(`Übersetze: „${de}“`,[fr],`${de} = <b>${fr}</b>.`,{lv:2,must:i<9&&i%3===2})).concat([
+ mt('Was gehört zusammen?',[['ta sœur','deine Schwester'],['son oncle','sein Onkel'],['sa mère','ihre Mutter'],['son grand-père','ihr Opa'],['mon cousin','mein Cousin']],'Der Begleiter richtet sich nach dem Nomen.')]),
+},
+/* 6 */
+{id:'text',kind:'Training ★★',icon:'🖼️',title:'Wie im Buch: Dans ma chambre, il y a un coin photos',sub:'Complète. Utilise mon, ma ou mes.',lv:2,keepOrder:true,
+html:tip('Ein Mädchen erzählt von den Fotos in ihrem Zimmer. Ergänze <b>mon, ma oder mes</b>. Tipp: Denk dir den Artikel dazu (la chambre → ma chambre).','🖼️'),
+ex:[
+ gap('Complète avec mon, ma ou mes (1).','Dans {0} chambre, il y a un coin photos. Sur une photo, il y a {1} parents. Ils sont à Paris avec {2} sœur. Il y a aussi une photo avec {3} père et {4} tante Charlotte.',[['ma','mon','mes'],['mes','mon','ma'],['ma','mon','mes'],['mon','ma','mes'],['ma','mon','mes']],'la chambre → ma · les parents → mes · la sœur → ma · le père → mon · la tante → ma.'),
+ gap('Complète avec mon, ma ou mes (2).','Ils sont chez {0} grands-parents. Il y a une photo avec {1} oncle Mario, {2} mère, {3} cousine Lorette et {4} grand-père.',[['mes','mon','ma'],['mon','ma','mes'],['ma','mon','mes'],['ma','mon','mes'],['mon','ma','mes']],'les grands-parents → mes · l’oncle → mon · la mère → ma · la cousine → ma · le grand-père → mon.'),
+ gap('Complète avec mon, ma ou mes (3).','Ils sont chez {0} arrière-grand-mère à Nice. Il y a aussi une photo de {1} cousines Germaine et Léonie. Elles sont dans {2} chambre, devant {3} coin photos.',[['mon','ma','mes'],['mes','ma','mon'],['ma','mon','mes'],['mon','ma','mes']],'arrière-grand-mère (Vokal) → mon · les cousines → mes · la chambre → ma · le coin photos → mon.'),
+ gapw('Schreibe mon, ma oder mes (neuer Text).','Voilà {0} famille! Ici, c’est {1} frère Lukas et {2} sœur Mia. Et là, ce sont {3} grands-parents de Kaiserslautern. Le monsieur avec {4} mère, c’est {5} oncle Mario. Et la dame, c’est {6} arrière-grand-mère.',[['ma'],['mon'],['ma'],['mes'],['ma'],['mon'],['mon']],'la famille → ma · le frère → mon · la sœur → ma · les grands-parents → mes · la mère → ma · l’oncle → mon · l’arrière-grand-mère → mon.',{lv:3,must:true}),
+ gapw('Nora erzählt von Yann. Schreibe son, sa oder ses.','Voilà Yann avec {0} père et {1} mère. Et là, ce sont {2} grands-parents. La fille, c’est {3} sœur. Et le garçon, c’est {4} cousin.',[['son'],['sa'],['ses'],['sa'],['son']],'le père → son · la mère → sa · les grands-parents → ses · la sœur → sa · le cousin → son.',{lv:3}),
+]},
+/* 7 */
+{id:'spiel',kind:'Spiel',icon:'⏱️',title:'Spiel: Begleiter-Rennen',sub:'mon/ma/mes · ton/ta/tes · son/sa/ses gegen die Uhr',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="race-poss" style="--c:#7c3aed"></div><div class="wg" data-wg="race-sein" style="--c:#7c3aed"></div>',
+ex:[
+ seg('Schnell-Check',['son','sa','ses'],[['ihr Vater','son'],['seine Mutter','sa'],['ihre Uroma','son'],['seine Cousinen','ses']],'le père → son · la mère → sa · Vokal → son · Plural → ses.'),
+]},
+/* 8 */
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'Begleiter fehlt · falsche Person · ma vor Vokal · sein/ihr',lv:2,
+html:attn(`<ul><li><s>deine Schwester = ta fille</s> → ${F('ta sœur')} (la fille = Tochter / Mädchen)</li><li><s>ihre Mutter = mère</s> → ${F('sa mère')}</li><li><s>ma arrière-grand-mère</s> → ${F('mon arrière-grand-mère')}</li><li><s>ihr Opa = sa grand-père</s> → ${F('son grand-père')}</li></ul>`,'Attention! Diese Fehler passieren oft'),
+ex:[
+ det('Finde die Fehler.','Voilà [ma|mon] arrière-grand-mère et [mon|ma] grand-mère.','Vokal → mon arrière-grand-mère · la grand-mère → ma.'),
+ det('Finde die Fehler. (Nora zeigt ein Foto von Yanns Familie: „Das ist sein Opa und seine Mutter.“)','C’est [sa|son] grand-père et [son|sa] mère.','le grand-père → son · la mère → sa – egal, wem sie gehören.'),
+ det('Finde die Fehler.','Comment s’appelle [ta fille|ta sœur]? Et [ton|tes] parents, ils sont de Paris?','Schwester = la sœur → ta sœur · les parents → tes.'),
+ det('Finde die Fehler.','Voilà [mon|mes] cousines et [ma|mon] oncle Mario.','les cousines → mes · l’oncle → mon.'),
+ wr('Verbessere: «ihre Mutter» = «mère»',['sa mère'],'Der Begleiter muss da stehen: <b>sa</b> mère.',{lv:2}),
+ wr('Verbessere: «deine Schwester» = «ta fille»',['ta sœur'],'Schwester = <b>la sœur</b> → ta sœur.',{lv:2,must:true}),
+ wr('Verbessere: «meine Uroma» = «ma arrière-grand-mère»',['mon arrière-grand-mère'],'Vokal → <b>mon</b>.',{lv:2}),
+]},
+];
+window.TEST_EX=[
+ wr('Übersetze: „deine Schwester“',['ta sœur'],'ta sœur'),
+ wr('Übersetze: „ihre Uroma“',['son arrière-grand-mère'],'Vokal → son arrière-grand-mère'),
+ wr('Übersetze: „ihr Opa“',['son grand-père'],'le grand-père → son'),
+ wr('Übersetze: „seine Oma“',['sa grand-mère'],'la grand-mère → sa'),
+ wr('Übersetze: „ihre Mutter“',['sa mère'],'sa mère'),
+ wr('Übersetze: „sein Onkel“',['son oncle'],'son oncle'),
+ gap('Complète avec mon, ma ou mes.','Sur la photo, il y a {0} parents, {1} sœur et {2} oncle Mario. Ils sont chez {3} arrière-grand-mère.',[['mes','mon','ma'],['ma','mon','mes'],['mon','ma','mes'],['mon','ma','mes']],'mes parents · ma sœur · mon oncle · mon arrière-grand-mère'),
+ gapw('Schreibe ton, ta oder tes.','Comment s’appelle {0} sœur? Et {1} parents? Et {2} frère?',[['ta'],['tes'],['ton']],'ta sœur · tes parents · ton frère'),
+ seg('son, sa oder ses?',['son','sa','ses'],[['ihr Vater','son'],['seine Mutter','sa'],['ihre Eltern','ses']],'le père → son · la mère → sa · les parents → ses'),
+];
+H.setRun({'mon-ma-mes':6,'ton-son':6,'sein-ihr':6,vokal:5,uebersetzen:8,text:3,spiel:1,fehler:4},{'sein-ihr':[0,5],uebersetzen:[2],text:[3],test:[1,2,4]});
+const RP=(p,a,why)=>({p,a,why});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'race-poss':{type:'race',ic:'👨‍👩‍👧',t:'Begleiter-Rennen',secs:75,sub:'Wähle den passenden Begleiter. Achtung: Vor Vokal → <b>mon / ton / son</b>!',q:'Welcher Begleiter passt?',items:[
+ {p:'mein Vater',a:'mon père',o:['ma père','mes père']},{p:'meine Mutter',a:'ma mère',o:['mon mère','mes mère']},{p:'meine Eltern',a:'mes parents',o:['mon parents','ma parents']},
+ {p:'meine Uroma',a:'mon arrière-grand-mère',o:['ma arrière-grand-mère','mes arrière-grand-mère'],why:'Vokal → mon'},{p:'meine Freundin',a:'mon amie',o:['ma amie','mon ami'],why:'Vokal → mon · Freundin → amie'},
+ {p:'deine Schwester',a:'ta sœur',o:['ta fille','ton sœur'],why:'Schwester = la sœur'},{p:'dein Bruder',a:'ton frère',o:['ta frère','tes frère']},{p:'deine Eltern',a:'tes parents',o:['ton parents','ta parents']},
+ {p:'deine Tante',a:'ta tante',o:['ton tante','tes tante']},{p:'deine Cousine',a:'ta cousine',o:['ton cousine','ta cousin']},{p:'mein Cousin',a:'mon cousin',o:['ma cousin','mon cousine']},
+ {p:'meine Oma',a:'ma grand-mère',o:['mon grand-mère','ma grand-père'],why:'grand beginnt mit g → ma'},{p:'meine Großeltern',a:'mes grands-parents',o:['mon grands-parents','ma grands-parents']},{p:'dein Onkel',a:'ton oncle',o:['ta oncle','tes oncle']}]},
+'race-sein':{type:'race',ic:'⚖️',t:'sein-oder-ihr-Rennen',secs:60,sub:'son, sa oder ses? Denk dran: <b>Nur das Nomen zählt!</b>',opts:['son','sa','ses'],q:'son, sa oder ses?',items:[
+ RP('ihr Vater (le père)','son','le père → son'),RP('sein Vater (le père)','son'),RP('ihre Mutter (la mère)','sa'),RP('seine Mutter (la mère)','sa','la mère → sa'),RP('ihr Opa (le grand-père)','son','le grand-père → son'),
+ RP('seine Oma (la grand-mère)','sa','la grand-mère → sa'),RP('ihre Uroma (l’arrière-grand-mère)','son','Vokal → son'),RP('sein Onkel (l’oncle)','son'),RP('ihre Tante (la tante)','sa'),RP('seine Eltern (les parents)','ses'),
+ RP('ihre Cousinen (les cousines)','ses'),RP('ihr Bruder (le frère)','son','le frère → son'),RP('seine Schwester (la sœur)','sa','la sœur → sa'),RP('ihre Freundin (l’amie)','son','Vokal → son'),RP('sein Sohn (le fils)','son'),RP('ihre Tochter (la fille)','sa')]}});
+H.setIntro({
+_lesson:{t:'mon/ma/mes · ton/ta/tes · son/sa/ses',
+ was:'Mit den <b>Possessivbegleitern</b> sagst du, wem etwas gehört: mein, dein, sein/ihr.',
+ warum:'Für Unité 3 (Ma famille) brauchst du sie in jedem Satz. In der Übersetzung „mein Cousin, deine Schwester, ihre Uroma …“ gab es viele Fehler – hier lernst du, wie es sicher klappt.',
+ schritte:['Nomen mit Artikel denken: la mère.','Person wählen: m (mein) · t (dein) · s (sein/ihr).','Artikel tauschen: le → mon · la → ma · les → mes.','Vokal am Anfang? → mon / ton / son.'],
+ bsp:[['mon père · ma mère · mes parents','mein Vater · meine Mutter · meine Eltern','Arjen'],['Comment s’appelle ta sœur?','Wie heißt deine Schwester?','Yann'],['C’est son grand-père.','Das ist ihr Opa.','Nora'],['mon arrière-grand-mère','meine Uroma','Arjen']],
+ merk:'le → mon/ton/son · la → ma/ta/sa · les → mes/tes/ses · Vokal → mon/ton/son',
+ fallen:[['ihr Opa = sa grand-père','son grand-père','Nur das Nomen zählt.'],['ma arrière-grand-mère','mon arrière-grand-mère','Vokal → mon.'],['ihre Mutter = mère','sa mère','Begleiter nie weglassen.']]},
+'mon-ma-mes':{rule:'mein: le → mon · la → ma · les → mes',t:'mon, ma, mes',was:'„mein / meine“ auf Französisch.',warum:'Damit stellst du deine Familie vor.',
+ schritte:['Artikel des Nomens?','le → mon · la → ma · les → mes'],bsp:[['mon père','mein Vater','Arjen'],['ma mère','meine Mutter','Arjen'],['mes parents','meine Eltern','Arjen']],merk:'Artikel tauschen!'},
+'ton-son':{rule:'dein: ton/ta/tes · sein/ihr: son/sa/ses – gleiches Muster wie mon/ma/mes',t:'ton, ta, tes – son, sa, ses',was:'„dein“ und „sein/ihr“.',warum:'Damit fragst du nach der Familie anderer.',
+ schritte:['m = mein · t = dein · s = sein/ihr','-on (m) · -a (f) · -es (Plural)'],bsp:[['Comment s’appelle ta sœur?','Wie heißt deine Schwester?','Yann'],['Voilà Yann et son frère.','Da ist Yann mit seinem Bruder.','']],merk:'m – t – s'},
+'sein-ihr':{rule:'son/sa/ses = sein UND ihr. Es zählt nur das Nomen: le père → son père (sein/ihr Vater) · la mère → sa mère (seine/ihre Mutter)',t:'sein oder ihr?',
+ was:'Im Französischen gibt es keinen Unterschied zwischen „sein“ und „ihr“.',warum:'Hier passieren die meisten Fehler: ihr Opa = <b>son</b> grand-père, nicht sa!',
+ schritte:['Den Besitzer vergessen!','Nur aufs Nomen schauen: le / la / les?','le → son · la → sa · les → ses'],bsp:[['C’est son grand-père.','Das ist ihr/sein Opa.','Nora'],['C’est sa mère.','Das ist seine/ihre Mutter.','Yann']],
+ merk:'Der Begleiter richtet sich nach dem Nomen, nicht nach dem Besitzer.',fallen:[['sa grand-père (ihr Opa)','son grand-père','le grand-père → son.']]},
+vokal:{rule:'Vor Vokal/h: ma, ta, sa → mon, ton, son (mon amie, mon arrière-grand-mère)',t:'Vor Vokal',was:'Vor Vokal sagt man mon/ton/son – auch bei weiblichen Nomen.',warum:'<s>ma arrière-grand-mère</s> war ein Fehler in der Arbeit.',
+ schritte:['Beginnt das Nomen mit a, e, é, i, o, u, h?','Dann mon / ton / son.'],bsp:[['mon arrière-grand-mère','meine Uroma','Arjen'],['mon amie Nora','meine Freundin Nora','Arjen']],merk:'Vokal → mon',fallen:[['ma amie','mon amie','Vokal → mon.']]},
+uebersetzen:{rule:'1. Nomen + Artikel · 2. Person (m/t/s) · 3. Vokal → mon/ton/son',t:'Übersetzen wie im Heft',was:'Die Liste aus dem Heft – Wort für Wort.',schritte:['Nomen mit Artikel.','Person.','Vokal-Check.'],merk:'deine Schwester = ta sœur (la fille = die Tochter!)'},
+text:{rule:'Artikel dazudenken: la chambre → ma chambre · le père → mon père · les parents → mes parents',t:'Wie im Buch',was:'Der Text aus dem Buch – und neue Texte.',schritte:['Nomen finden.','Artikel denken.','Begleiter einsetzen.'],merk:'l’oncle → mon oncle'},
+spiel:{rule:'Schnell den passenden Begleiter finden.',t:'Spiel: Begleiter-Rennen',was:'Zwei Rennen.',schritte:['Start!','Tippen!'],merk:'Nur das Nomen zählt.'},
+fehler:{rule:'Prüfe: Begleiter da? · richtige Person? · Vokal → mon? · sein/ihr → Nomen?',t:'Fehlerdetektiv',was:'Finde die Fehler.',schritte:['Lesen.','Nomen prüfen.','Fehler antippen.'],merk:'la sœur = Schwester · la fille = Tochter'}
+});
+(function(){const V=window.V;
+window.HERO=window.HERO||{};window.HERO.possessifs='<div class="aset" style="justify-content:center">'+V.who(['Arjen','Nora','Yann'])+'</div>';
+H.patchIntro({_lesson:{vis:TAB_POSS},'sein-ihr':{vis:V.vs('ihr Opa →/p|sa/v|grand-père/r','ihr Opa →/p|son/v|grand-père/r')}});
+})();
+window.WO&&window.WO.fix();
+
+
+})();
+window.HUBCAP("possessifs");
+(function(){
+/* Lektion: Wie in der Arbeit – gemischte Aufgaben im Klassenarbeits-Format (Wochenend-Training 28.11.2026) */
+const {F,G,dlg,merk,attn,tip,hoer,card,reveal,grp,spk}=H;
+const {mc,gap,gapw,ord,wr,mt,dl,mul,seg,det,zl}=X;
+window.LESSON={slug:'ka-format',title:'Wie in der Arbeit',kicker:'Wochenend-Training 28.–29.11.',fr:'Ergänze das Gespräch · Écris le dialogue · Grammaire',icon:'📝',color:'#dc2626',testN:8,
+ intro:'Hier kommen <b>alle Themen gemischt</b> – genau in den Aufgabenformen der Arbeit: das <b>Gespräch mit Kästchen</b> (1 Pronomen · 2 Artikel · 3 Info), der <b>Dialog Zeile für Zeile</b>, <b>Singular</b>, <b>être</b>, <b>mon/ma/mes</b> und <b>Buchstabensalat</b>. Mach diese Lektion zum Schluss – sie zeigt dir, ob alles sitzt.'};
+const LS=window.LS,LC=LS.C,LE=LS.E;
+function scr(w,seed){const base=w.replace(/^(le |la |l’|les )/,'');let s=seed||7;
+ const mix=p=>{const a=[...p];for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.join('');};
+ let r=base.split('-').map(mix).join('-');if(r===base)r=base.split('-').map(p=>[...p].reverse().join('')).join('-');return r;}
+window.CHAPTERS=[
+/* 1 */
+{id:'gespraech',kind:'Arbeit · Aufgabe 1',icon:'🧩',title:'Ergänze das Gespräch (Kästchen 1 · 2 · 3)',sub:'Pronomen · bestimmter Artikel · Information',lv:3,keepOrder:true,
+html:tip(`Genau wie in der Arbeit:<br><span class="kb kb1">1</span> Personalpronomen (je, tu, il / elle, nous, vous, ils / elles)<br><span class="kb kb2">2</span> bestimmter Artikel (le, la, l’, les)<br><span class="kb kb3">3</span> passende Information (Name, Wohnort, nouveau / nouvelle …)<br><b>Achtung:</b> zum Lehrer → <b>vous</b> · zwei Frauen → <b>elles</b> · du bist ein Junge → <b>nouveau</b> · Wohnort → dein Ort, nicht „à la maison“!`,'🧩'),
+ex:[
+ gapw('Du bist Austauschschüler an der Schule „Victor Hugo“ in Paris und lernst die Klassenlehrerin der sixième C, madame Dumas, kennen.',
+  'Toi: Bonjour, Madame, {0} m’appelle {1} (dein Vorname). Et vous, {2} êtes le professeur de français de {3} sixième C?<br>Mme Dumas: Oui, {4} suis le professeur de {5} sixième C. {6} es {7} (nouveau – passende Form) dans {8} classe?<br>Toi: Oui, {9} suis de {10} (dein Wohnort).',
+  [['je'],['Arjen'],['vous'],['la'],['je'],['la'],['Tu'],['nouveau'],['la'],['je'],['Kaiserslautern']],
+  'je m’appelle · vous êtes (höflich!) · la sixième · Tu es nouveau (du bist ein Junge) · la classe · je suis de Kaiserslautern.',{box:[1,3,1,2,1,2,1,3,2,1,3],lv:3,must:true}),
+ gapw('Madame Dumas stellt dir die Klasse vor. Ergänze.',
+  'Mme Dumas: Voilà {0} filles et {1} garçons de {2} sixième C. Là, c’est Inès. {3} est aussi nouvelle à {4} école. Et voilà Hugo. {5} est en sixième A.<br>Toi: Ah, bonjour Hugo! {6} es en sixième A, et moi, {7} suis en sixième C. {8} sommes ensemble à {9} récréation.',
+  [['les'],['les'],['la'],['Elle'],['l’'],['Il'],['Tu'],['je'],['Nous'],['la']],
+  'les filles · les garçons · la sixième · Inès → Elle · l’école · Hugo → Il · tu es · je suis · nous sommes · la récréation.',{box:[2,2,2,1,2,1,1,1,1,2],lv:3}),
+ gapw('Zum Schluss zeigt Madame Dumas auf den Hof. Ergänze.',
+  'Mme Dumas: Et voilà {0} professeurs. C’est madame Blanc avec madame Roux. {1} sont dans {2} cour avec {3} surveillantes.<br>Toi: Et {4} garçon avec Hugo, c’est qui?<br>Mme Dumas: C’est Malik. C’est {5} ami de Hugo.',
+  [['les'],['Elles'],['la'],['les'],['le'],['l’']],
+  'les professeurs · zwei Frauen → Elles · la cour · les surveillantes · le garçon · l’ami (Malik ist ein Junge).',{box:[2,1,2,2,2,2],lv:3,must:true}),
+ gapw('Neue Szene: Du stellst Nora deinem Lehrer vor. Ergänze.',
+  'Toi: Bonjour, monsieur Lepage! Voilà Nora. {0} est {1} (nouveau – passende Form) dans {2} classe.<br>M. Lepage: Bonjour, Nora! {3} es de Strasbourg?<br>Nora: Non, {4} suis de Berlin. Et voilà Flore, {5} amie de Francine. {6} sommes en sixième D.',
+  [['Elle'],['nouvelle'],['la'],['Tu'],['je'],['l’'],['Nous']],
+  'Nora → Elle est nouvelle · la classe · tu es · je suis · l’amie (Flore!) · nous sommes.',{box:[1,3,2,1,1,2,1],lv:3}),
+]},
+/* 2 */
+{id:'dialog',kind:'Arbeit · Aufgabe 2',icon:'💬',title:'Écris le dialogue – Zeile für Zeile',sub:'Nach deutschen Vorgaben, 2 Punkte pro Zeile',lv:3,keepOrder:true,
+html:tip('Lass <b>keine Zeile leer</b> – auch ein halber Satz bringt einen Punkt. Lies die Vorgabe genau: <b>Wer</b> spricht? <b>Was</b> soll gesagt werden (begrüßen, fragen, verneinen, verabschieden …)?','💬'),
+ex:[
+ zl('Deine französische Austauschpartnerin Léa besucht deine Klasse. Écris le dialogue.',[
+  {de:'1. Du begrüßt Léa, stellst dich vor und fragst nach ihrem Namen.',voice:'Arjen',sol:['Salut! Je m’appelle Arjen. Comment tu t’appelles?','Bonjour! Je m’appelle Arjen. Et toi, tu t’appelles comment?'],core:[LC.GREET,LC.NAME,LC.ASK]},
+  {de:'2. Sie stellt sich vor und sagt, dass sie aus Lyon kommt.',who:'Léa',voice:'Léa',sol:['Je m’appelle Léa. Je suis de Lyon.','Moi, c’est Léa. Je suis de Lyon.'],core:[['Je m’appelle Léa',/je m'?\s?appelle lea|moi c'?\s?est lea/],['Je suis de Lyon',/je suis de lyon/]],errs:[LE.DEMAISON]},
+  {de:'3. Du fragst, ob sie neu in der Klasse ist.',voice:'Arjen',sol:['Tu es nouvelle dans la classe?','Est-ce que tu es nouvelle dans la classe?'],core:[['Tu es …?',/\btu es\b/],['nouvelle',/\bnouvelle\b/]],errs:[[/\bnouveau\b/,'👧 Léa ist ein Mädchen → <b>nouvelle</b>.']]},
+  {de:'4. Sie bejaht und fragt, ob du in der Klasse von Frau Martin bist.',who:'Léa',voice:'Léa',sol:['Oui. Tu es dans la classe de madame Martin?'],core:[LC.OUI,['dans la classe de madame Martin',/dans la classe de (madame|mme) martin/]]},
+  {de:'5. Du verneinst und sagst, dass du in der 6D bist, der Klasse von Herrn Lepage.',voice:'Arjen',sol:['Non. Je suis en sixième D, la classe de monsieur Lepage.'],core:[LC.NON,LC.EN6D,['la classe de monsieur Lepage',/classe de (monsieur|m) lepage/]],errs:[LE.DANSCLASSE]},
+  {de:'6. Du zeigst auf zwei Mädchen und sagst: Das sind Nora und Flore. Sie sind Freundinnen.',voice:'Arjen',sol:['Ce sont Nora et Flore. Elles sont amies.','Voilà Nora et Flore. Elles sont amies.'],core:[['Ce sont / Voilà Nora et Flore',/(ce sont|voila) nora et flore/],['Elles sont amies',/\belles sont (des )?amies\b/]],errs:[LE.ILS_F,[/\bamis\b/,'👧👧 Zwei Mädchen → ami<b>es</b>.']]},
+  {de:'7. Léa sagt, dass Pause ist, und verabschiedet sich bis später.',who:'Léa',voice:'Léa',sol:['C’est la récré! À plus!'],core:[LC.RECRE,['À plus',/\ba plus\b/]],errs:[LE.COUR]}],'Musterdialog: siehe Lösung.',{must:true}),
+ zl('Am ersten Schultag in Straßburg triffst du Valentine. Écris le dialogue.',[
+  {de:'1. Valentine begrüßt dich und fragt, wie du heißt.',who:'Valentine',voice:'Valentine',sol:['Salut! Comment tu t’appelles?','Bonjour! Tu t’appelles comment?'],core:[LC.GREET,LC.ASK]},
+  {de:'2. Du stellst dich vor und sagst, dass du neu bist.',voice:'Arjen',sol:['Je m’appelle Arjen. Je suis nouveau.'],core:[LC.NAME,['Je suis nouveau',/je suis nouveau\b/]],errs:[LE.NOUVELLE_M]},
+  {de:'3. Sie fragt, ob du aus Paris kommst.',who:'Valentine',voice:'Valentine',sol:['Tu es de Paris?'],core:[['Tu es de Paris?',/tu es de paris/]]},
+  {de:'4. Du verneinst und sagst, woher du kommst.',voice:'Arjen',sol:['Non, je suis de Kaiserslautern.'],core:[LC.NON,['Je suis de + Ort',/je suis de (?!a\b|la\b|le\b|l')[a-z]+/]],errs:[LE.DEMAISON]},
+  {de:'5. Sie zeigt auf zwei Erwachsene und sagt: Das sind die Lehrer. Sie sind auf dem Hof.',who:'Valentine',voice:'Valentine',sol:['Ce sont les professeurs. Ils sont dans la cour.'],core:[['Ce sont les professeurs',/ce sont les (professeurs|profs)\b/],['Ils sont dans la cour',/\b(ils|elles) sont dans la cour\b/]],errs:[LE.ILSSONTLE]},
+  {de:'6. Du verabschiedest dich bis morgen.',voice:'Arjen',sol:['À demain, Valentine!','Au revoir, Valentine! À demain!'],core:[['À demain',/\ba demain\b/]]}],'Musterdialog: siehe Lösung.'),
+]},
+/* 3 */
+{id:'grammatik',kind:'Arbeit · Grammaire',icon:'🧠',title:'Grammaire: Singular, être, mon/ma/mes',sub:'Die Grammatik-Aufgaben aus der Arbeit – neu gemischt',lv:3,keepOrder:true,
+ex:[
+ gapw('Wie lautet der Singular?','– Voilà les surveillantes.<br>– Oui, voilà madame Leroc, {0} de l’école.<br>– Voilà les amies de Nora.<br>– Et voilà Flore. C’est {1} de Nora.<br>– Voilà les garçons de la sixième D.<br>– Et là, c’est Clément, {2} avec Arjen.',[['la surveillante'],['l’amie'],['le garçon']],'la surveillante · l’amie (Flore!) · le garçon.',{lv:3,must:true}),
+ gapw('Ergänze die Formen von être.','– Toi, tu {0} Hugo?<br>– Non! Moi, je {1} Malik. Hugo {2} là, avec Inès.<br>– Inès et Hugo {3} en sixième A?<br>– Oui. Et vous, Arjen et Lukas, vous {4} de Kaiserslautern?<br>– Oui, nous {5} de Kaiserslautern.',[['es'],['suis'],['est'],['sont'],['êtes'],['sommes']],'tu es · je suis · il est · ils sont · vous êtes · nous sommes.',{lv:3,must:true}),
+ gapw('Complète avec mon, ma ou mes.','Sur la photo, il y a {0} famille: {1} parents, {2} frère Lukas et {3} sœur Mia. Et voilà {4} oncle Mario avec {5} tante Charlotte. La dame, c’est {6} arrière-grand-mère.',[['ma'],['mes'],['mon'],['ma'],['mon'],['ma'],['mon']],'ma famille · mes parents · mon frère · ma sœur · mon oncle · ma tante · mon arrière-grand-mère (Vokal!).',{lv:3,must:true}),
+ gapw('Übersetze mit dem richtigen Begleiter.','mein Cousin = {0} · deine Schwester = {1} · ihre Uroma = {2} · seine Oma = {3} · ihr Opa = {4} · ihre Mutter = {5}',[['mon cousin'],['ta sœur'],['son arrière-grand-mère'],['sa grand-mère'],['son grand-père'],['sa mère']],'mon cousin · ta sœur · son arrière-grand-mère · sa grand-mère · son grand-père · sa mère.',{lv:3}),
+ det('Finde die 5 Fehler im Text.','Voilà Nora. [Il|Elle] est [nouveau|nouvelle] dans la classe. Nora et Flore, [ils|elles] sont en sixième B. [Ils sont le surveillant|Ce sont les surveillants]. Et voilà [ma|mon] arrière-grand-mère.','Elle · nouvelle · elles · Ce sont les surveillants · mon arrière-grand-mère.'),
+]},
+/* 4 */
+{id:'vokabeln',kind:'Arbeit · Vocabulaire',icon:'🔤',title:'Vocabulaire: neue Buchstabensalate',sub:'Ordne die Buchstaben und schreibe le, la, l’ oder les dazu',lv:2,keepOrder:true,
+ex:[...[['la grand-mère',4],['le cousin',13],['les parents',3],['la tante',8],['l’oncle',6],['le fils',2],['la cousine',10],['le frère',5],['l’arrière-grand-mère',12],['les grands-parents',9],['la surveillante',7],['le professeur',11]].map(([a,seed],i)=>
+ wr(`Buchstabensalat ${i+1}: <b class="fr">${scr(a,seed)}</b>`,[a],`→ <b>${a}</b>.`,{lv:i<6?2:3,ph:'mit le, la, l’ oder les …',strict:true}))]},
+];
+window.TEST_EX=[
+ gapw('Ergänze das Gespräch.','Toi: Bonjour, Madame! {0} êtes le professeur de {1} sixième C?<br>Mme Dumas: Oui. Et toi, {2} es {3} (nouveau – passende Form)?',[['Vous'],['la'],['tu'],['nouveau']],'Vous (höflich) · la sixième · tu es nouveau.',{box:[1,2,1,3]}),
+ gapw('Ergänze.','Voilà madame Blanc et madame Roux. {0} sont dans {1} cour avec {2} élèves.',[['Elles'],['la'],['les']],'Elles · la cour · les élèves.',{box:[1,2,2]}),
+ gapw('Wie lautet der Singular?','– Voilà les amies de Nora.<br>– Et voilà Flore. C’est {0} de Nora.',[['l’amie']],'l’amie'),
+ gapw('Complète avec mon, ma ou mes.','Voilà {0} parents, {1} sœur et {2} arrière-grand-mère.',[['mes'],['ma'],['mon']],'mes · ma · mon (Vokal)'),
+ wr('Übersetze: „Ich bin neu. Ich komme aus Kaiserslautern.“ (Arjen)',['Je suis nouveau. Je suis de Kaiserslautern.'],'Je suis nouveau. Je suis de Kaiserslautern.'),
+ wr('Übersetze: „Das sind die Aufsichtspersonen.“',['Ce sont les surveillants.','Ce sont les surveillantes.'],'Ce sont les surveillants.'),
+ wr('Übersetze: „Bist du neu, Léa?“',['Tu es nouvelle, Léa?','Léa, tu es nouvelle?','Est-ce que tu es nouvelle, Léa?'],'Léa → nouvelle.'),
+ wr('Übersetze: „ihr Opa“',['son grand-père'],'son grand-père'),
+];
+H.setRun({gespraech:2,dialog:1,grammatik:3,vokabeln:5},{gespraech:[0],dialog:[0],grammatik:[0,1,2],test:[0,4]});
+H.setIntro({
+_lesson:{t:'Wie in der Arbeit',
+ was:'Alle Themen gemischt in den Aufgabenformen der Arbeit.',
+ warum:'So merkst du, ob du alles kannst – und du kennst die Aufgaben schon, wenn die nächste Arbeit kommt.',
+ schritte:['Aufgabe genau lesen (Kästchen 1 / 2 / 3).','Junge oder Mädchen? Einer oder mehrere? Höflich?','Akzente und Apostroph kontrollieren.','Nie etwas leer lassen.'],
+ bsp:[['Vous êtes le professeur de français?','Sind Sie der Französischlehrer?','Arjen'],['Tu es nouvelle, Léa?','Bist du neu, Léa?','Arjen'],['Ce sont les surveillants.','Das sind die Aufsichtspersonen.','Yann']],
+ merk:'vous (höflich) · elles (nur Frauen) · nouveau/nouvelle · je suis de … · ce sont les … · mon + Vokal',
+ fallen:[['Je suis à la maison.','Je suis de Kaiserslautern.','Wohnort!'],['Ils sont le surveillant.','Ce sont les surveillants.','Plural!'],['ma arrière-grand-mère','mon arrière-grand-mère','Vokal!']]},
+gespraech:{rule:'Kästchen 1 = Pronomen · 2 = Artikel · 3 = Information',t:'Ergänze das Gespräch',was:'Das Gespräch mit Kästchen – wie Aufgabe 1 der Arbeit.',warum:'Hier gab es 12 Punkte.',
+ schritte:['Kästchen-Nummer ansehen.','1: Wer? → Pronomen · 2: Nomen → Artikel · 3: Info (Name, Ort, nouveau …)','Lehrer → vous · zwei Frauen → elles.'],merk:'Wohnort = dein Ort (Kaiserslautern)',fallen:[['à la maison (Wohnort)','Kaiserslautern','Ort einsetzen.']]},
+dialog:{rule:'Zeile für Zeile: Kernteile richtig = 2 Punkte · nie leer lassen',t:'Écris le dialogue',was:'Zwei neue Dialoge.',schritte:['Vorgabe lesen.','Feste Sätze nutzen.','Prüfen: nouveau/nouvelle, il/elle.'],merk:'Léa (Mädchen) → nouvelle'},
+grammatik:{rule:'Singular · être · mon/ma/mes · son/sa/ses',t:'Grammaire',was:'Die Grammatik-Aufgaben neu gemischt.',schritte:['Regel erinnern.','Einsetzen.','Kontrollieren.'],merk:'Nur das Nomen zählt bei son/sa/ses.'},
+vokabeln:{rule:'Buchstaben ordnen + Artikel (le, la, l’, les)',t:'Vocabulaire',was:'Neue Buchstabensalate.',schritte:['Ordnen.','Artikel dazu.','Akzente!'],merk:'l’ vor Vokal'}
+});
+(function(){const V=window.V;window.HERO=window.HERO||{};window.HERO['ka-format']='<div class="aset" style="justify-content:center">'+V.who(['Arjen','Lepage','Nora'])+'</div>';})();
+window.WO&&window.WO.fix();
+
+
+})();
+window.HUBCAP("ka-format");
+/* <<< Wochenend-Training */
 (function(){var W=window,ALL=[],TR={};W.HUB_WRITERS={};W.HUB_ORDER.forEach(function(slug){var h=W.HUBL[slug];Object.assign(TR,h.TR);Object.assign(W.HUB_WRITERS,h.WR);
  var tag=function(e){e._slug=slug;e._L=h.L;if(e.ref)e.ref=slug+':'+e.ref;};
  h.C.forEach(function(c){c.lid=c.id;c.id=slug+':'+c.id;c.slug=slug;c.c=c.c||h.L.color;c.ex.forEach(tag);ALL.push(c);});

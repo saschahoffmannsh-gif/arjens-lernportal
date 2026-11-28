@@ -1,0 +1,64 @@
+/* Wochenend-Training (28.11.2026): Mini-Spiele + Stammbaum – ergänzt app.css, gleiche Farben/Schriften */
+.wg{background:#fff;border-radius:var(--radius,18px);box-shadow:var(--shadow);margin-top:16px;overflow:hidden;border:3px solid color-mix(in srgb,var(--c,#2563eb) 30%,#fff)}
+.wg-h{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,var(--c,#2563eb),color-mix(in srgb,var(--c,#2563eb) 60%,#fff));color:#fff}
+.wg-ic{font-size:30px;line-height:1}.wg-ht{display:flex;flex-direction:column;flex:1;min-width:0}.wg-ht b{font-family:FredokaApp,sans-serif;font-size:21px;line-height:1.15}
+.wg-k{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.9}
+.wg-rec{background:#ffffff30;border-radius:99px;padding:5px 12px;font-weight:800;white-space:nowrap}
+.wg-body{padding:16px}.wg-p{margin:0 0 10px;font-size:17px}
+.wg-rules{margin:6px 0 12px;padding-left:20px}.wg-rules li{margin:3px 0}
+.wg-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.wg-btns .btn{flex:0 1 auto}
+.wg-bar{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden}.wg-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#16a34a,#f59e0b,#dc2626);transition:width .2s linear}
+.wg-stat{display:flex;gap:16px;justify-content:space-between;align-items:center;margin:10px 0;font-weight:800;color:var(--navy,#1e3a8a);flex-wrap:wrap}
+.wg-streak{color:#ea580c;min-width:70px;text-align:right}
+.wg-q{font-size:15px;color:#475569;text-align:center;min-height:1.2em}
+.wg-prompt{font-family:FredokaApp,sans-serif;font-size:clamp(22px,4.5vw,30px);text-align:center;margin:6px 0 14px;color:var(--navy,#1e3a8a);min-height:1.3em}
+.wg-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.wg-o,.wg-co{border:2px solid #cbd5e1;background:#fff;border-radius:14px;padding:12px 10px;font-weight:800;font-size:19px;color:var(--navy,#1e3a8a);box-shadow:0 3px 0 #e2e8f0;min-height:52px;cursor:pointer;transition:transform .06s}
+.wg-o:hover,.wg-co:hover{border-color:var(--c,#2563eb)}.wg-o:active,.wg-co:active{transform:translateY(2px)}
+.wg-o.ok{background:#dcfce7;border-color:#16a34a;color:#166534}.wg-o.bad,.wg-co.bad{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+.wg-fb{margin-top:12px;min-height:1.4em;font-size:16px}.wg-fb.bad{color:#991b1b}.wg-fb.ok{color:#166534;font-weight:800}
+.wg-end{text-align:center}.wg-score{font-family:FredokaApp,sans-serif;font-size:56px;color:var(--c,#2563eb);line-height:1}.wg-score small{font-size:24px;color:#64748b}
+.wg-msg{font-size:20px;font-weight:800;margin:6px 0 10px}.wg-new{display:inline-block;background:#fef3c7;color:#92400e;border-radius:99px;padding:2px 10px;font-size:15px;margin-left:6px}
+.wg-miss{text-align:left;background:#f8fafc;border-radius:14px;padding:10px 14px;margin-top:10px}.wg-mh{font-weight:800;margin-bottom:6px}
+.wg-ml{padding:5px 0;border-bottom:1px dashed #e2e8f0}.wg-ml:last-child{border-bottom:0}.wg-ml small{display:block;color:#64748b;font-size:14px}
+/* Memory */
+.wg-mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:560px){.wg-mem{grid-template-columns:repeat(3,1fr)}}
+.wg-card{position:relative;aspect-ratio:4/3;border:0;border-radius:14px;background:linear-gradient(135deg,var(--c,#2563eb),color-mix(in srgb,var(--c,#2563eb) 55%,#fff));color:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--c,#2563eb) 70%,#000);padding:6px}
+.wg-back{font-family:FredokaApp,sans-serif;font-size:34px}.wg-face{display:none;font-size:clamp(14px,2.2vw,18px);line-height:1.2}
+.wg-card.up,.wg-card.done{background:#fff;color:var(--navy,#1e3a8a);box-shadow:0 0 0 3px var(--c,#2563eb) inset}.wg-card.fr.up .wg-face,.wg-card.fr.done .wg-face{color:#1d4ed8}
+.wg-card.up .wg-back,.wg-card.done .wg-back{display:none}.wg-card.up .wg-face,.wg-card.done .wg-face{display:block}
+.wg-card.done{box-shadow:0 0 0 3px #16a34a inset;background:#f0fdf4}.wg-card.no{box-shadow:0 0 0 3px #dc2626 inset;background:#fef2f2}
+/* Stammbaum */
+.wg-tree{position:relative;width:100%;height:0;margin:8px 0 6px;background:linear-gradient(#f0f9ff,#fefce8);border-radius:16px}
+.wg-tree svg{position:absolute;inset:0;width:100%;height:100%}
+.wg-l1{fill:none;stroke:#94a3b8;stroke-width:.45}.wg-l2{stroke:#f59e0b;stroke-width:.7;stroke-dasharray:1.2 .8}
+.wg-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;width:clamp(68px,17%,128px);text-align:center}
+.wg-av{font-size:clamp(20px,3.6vw,32px);line-height:1}.wg-nm{font-size:clamp(11px,1.6vw,14px);font-weight:800;color:#334155}
+.wg-lbl{display:block;min-height:30px;width:100%;border:2px dashed #94a3b8;border-radius:10px;background:#fff;font-weight:800;font-size:clamp(11px,1.6vw,14px);color:var(--navy,#1e3a8a);padding:4px 3px;line-height:1.15}
+.wg-lbl:empty::before{content:attr(data-ph);color:#94a3b8;font-weight:700}
+.wg-node.slot{cursor:pointer}.wg-node.slot:hover .wg-lbl,.wg-node.over .wg-lbl{border-color:var(--c,#2563eb);background:#eff6ff}
+.wg-node.filled .wg-lbl{border-style:solid;border-color:var(--c,#2563eb)}
+.wg-node.me .wg-lbl{border:0;background:var(--c,#2563eb);color:#fff}
+.wg-node.ok .wg-lbl{border-color:#16a34a;background:#dcfce7;color:#166534}.wg-node.bad .wg-lbl{border-color:#dc2626;background:#fee2e2;color:#991b1b}
+.wg-node.bad .wg-lbl s{opacity:.6;display:block;font-weight:600}
+.wg-pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+.wg-chip{border:2px solid #cbd5e1;background:#fff;border-radius:99px;padding:7px 14px;font-weight:800;font-size:16px;color:var(--navy,#1e3a8a);cursor:grab;box-shadow:0 2px 0 #e2e8f0;min-height:42px}
+.wg-chip.sel{border-color:var(--c,#2563eb);background:#eff6ff;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#2563eb) 35%,transparent)}
+.wg-after{margin-top:10px;padding:10px 12px;background:#eff6ff;border-radius:12px;color:#1e3a8a}
+/* Chat */
+.wg-chat{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow:auto;padding:10px;background:#f1f5f9;border-radius:14px;min-height:120px}
+.wg-msg2{display:flex;align-items:flex-end;gap:8px;max-width:88%}.wg-msg2.me{align-self:flex-end;flex-direction:row-reverse}
+.wg-cav{width:40px;flex:0 0 40px}.wg-cav svg{width:40px;height:auto}
+.wg-bt{background:#fff;border-radius:16px 16px 16px 4px;padding:9px 12px;font-weight:700;color:#1e293b;box-shadow:0 1px 2px #0001;display:inline-flex;align-items:center;gap:6px}
+.wg-msg2.me .wg-bt{background:var(--c,#2563eb);color:#fff;border-radius:16px 16px 4px 16px}.wg-msg2.me .speak{color:#fff}
+.wg-copts{display:grid;gap:8px;margin-top:10px}.wg-ch{font-weight:800;color:#475569}
+.wg-co{text-align:left;font-size:17px}
+/* Familien-Grafik in den Erklärungen */
+.ftree{display:grid;gap:8px;margin:8px 0}.ft-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ft-p{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:6px 10px;text-align:center;min-width:92px}.ft-p .ft-e{font-size:26px;display:block}
+.ft-p.m{border-color:#93c5fd}.ft-p.f{border-color:#fca5a5}.ft-p.me{border-color:var(--c,#16a34a);background:#f0fdf4}
+.ft-p b{display:block;font-size:15px}.ft-p small{color:#64748b}
+.wo-de{color:#64748b;font-size:14px}
+.poss{width:100%;border-collapse:collapse;margin:6px 0}.poss th,.poss td{border:1px solid #e2e8f0;padding:7px 8px;text-align:center}.poss th{background:#f1f5f9}
+.poss td.m{background:#eff6ff}.poss td.f{background:#fef2f2}.poss td.p{background:#f5f3ff}.poss td.v{background:#ecfeff}

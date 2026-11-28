@@ -26,7 +26,7 @@ function trainHTML(){if(!TRN)return '';if(PKG&&PKG.probe&&PKG.probe.typ==='mini'
  <p class="legend">Spiele sind zum Üben zwischendurch – sie ersetzen die Lektionen nicht.</p>`}`;}
 function miniHTML(){const r=PK.probe(PKG);const n=PKG.probe.n||10;const p=r&&r.n?r.last.pct:null;
  return `<div class="section-title"><div class="bar"></div><h2>🧪 Mini-Probearbeit</h2></div>
- <a class="ov-probe ov-mini tap" href="${R}training/#mini-${PKG.id}"><span class="pk-ring" style="--p:${p||0};--rc:#0d9488"><b>${p==null?'?':p+'<small>%</small>'}</b></span><span class="op-b"><b>Mini-Probearbeit · ${n} Aufgaben · ca. 10 Min.</b><small>${PKG.probe.lbl?esc0(PKG.probe.lbl):'Gemischte Aufgaben aus allen Lektionen dieses Pakets'} – mit Prozent und Note (Orientierung).</small>
+ <a class="ov-probe ov-mini tap" href="${R}training/#mini-${PKG.id}"><span class="pk-ring" style="--p:${p||0};--rc:#0d9488"><b>${p==null?'?':p+'<small>%</small>'}</b></span><span class="op-b"><b>Mini-Probearbeit · ${n} Aufgaben · ca. ${PKG.fach==='francais'?Math.max(10,Math.round(n*0.9/5)*5):10} Min.</b><small>${PKG.probe.lbl?esc0(PKG.probe.lbl):'Gemischte Aufgaben aus allen Lektionen dieses Pakets'} – mit Prozent und Note (Orientierung).</small>
  <small class="op-last">${r&&r.n?`Zuletzt: ${r.last.pct} % · Note ${r.last.grade}${r.n>1?` · bestes: ${r.best.pct} %`:''}`:'Noch nicht geschrieben – am besten, wenn alle Lektionen ✓ sind.'}</small></span></a>`;}
 const esc0=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function nhHTML(){const L=PR.nh(LS);if(!L.length)return '';const open=L.filter(x=>x.key!=='fertig').length;
