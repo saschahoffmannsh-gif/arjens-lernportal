@@ -6,7 +6,7 @@ const TYP={klassenarbeit:{t:'Klassenarbeiten',one:'Klassenarbeit',ic:'🎯',dir:
 const now=()=>{const f=+(localStorage.getItem('fr_fake_now')||0);return f||Date.now();};
 const dateOf=p=>{const [y,m,d]=String(p.datum||'').split('-').map(Number);return y?new Date(y,m-1,d,8,0,0):null;};
 /* Abgabe: Hausaufgaben mit Abgabedatum gelten erst NACH der Abgabe als erledigt */
-const dueOf=p=>{const [y,m,d]=String(p.abgabe||p.datum||'').split('-').map(Number);return y?new Date(y,m-1,d,8,0,0):null;};
+const dueOf=p=>{if(p.offen)return null;/* offen: Fälligkeit noch offen (z. B. 'bis zur Class Test 2') → nie automatisch erledigt */const [y,m,d]=String(p.abgabe||p.datum||'').split('-').map(Number);return y?new Date(y,m-1,d,8,0,0):null;};
 const days=p=>{const d=dueOf(p);if(!d)return null;const t=new Date(now());t.setHours(0,0,0,0);const x=new Date(d);x.setHours(0,0,0,0);return Math.round((x-t)/864e5);};
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const fmtDate=(p,due)=>{const d=due?dueOf(p):dateOf(p);return d?`${WD[d.getDay()]} ${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`:'';};

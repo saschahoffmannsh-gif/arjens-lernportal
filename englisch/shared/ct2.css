@@ -1,0 +1,25 @@
+/* Englisch · Class Test 2 (29.11.2026) – Ergänzungen zu app.css / gram.css / wo.css */
+.writer .acc{display:none}
+.ct2-text{background:#fffbeb;border:2px solid #fde68a;border-radius:18px;padding:14px 18px;margin:12px 0;line-height:1.6;font-size:17px}
+.ct2-text h4{margin:0 0 6px;font-family:FredokaApp,sans-serif;font-size:19px;color:#92400e}
+.ct2-text p{margin:6px 0}
+.ct2-text .ln{display:inline-block;min-width:1.6em;color:#b45309;font-size:12px;font-weight:800}
+.ex-q .ct2-text{font-size:16px}
+.ct2-tab{width:100%;border-collapse:collapse;margin:8px 0;font-size:16px}
+.ct2-tab th,.ct2-tab td{border:1px solid #e2e8f0;padding:6px 8px;text-align:left;vertical-align:top}
+.ct2-tab th{background:#f1f5f9}
+.ct2-tab td.k{font-weight:800;color:#0f766e}
+.ct2-tl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ct2-tl span{flex:1 1 140px;border-radius:14px;padding:10px 12px;font-weight:700;line-height:1.35;background:#f8fafc;border:2px solid #e2e8f0}
+.ct2-tl span b{display:block;font-family:FredokaApp,sans-serif;font-size:17px}
+.ct2-tl .past{border-color:#fca5a5;background:#fef2f2}.ct2-tl .pres{border-color:#93c5fd;background:#eff6ff}.ct2-tl .prog{border-color:#86efac;background:#f0fdf4}.ct2-tl .fut{border-color:#c4b5fd;background:#f5f3ff}
+.ct2-plan{border-left:6px solid #0f766e;background:#f0fdfa;border-radius:12px;padding:10px 14px;margin:10px 0}
+.ct2-plan li{margin:3px 0}
+.wg-q{font-weight:800;color:#334155;margin-bottom:6px}
+.wg-prompt{overflow-wrap:anywhere}
+@media (max-width:560px){.ct2-text{font-size:16px;padding:12px 14px}}
+
+.ct2-det{margin:4px 0 10px}.ct2-det>summary{cursor:pointer;font-size:14px;font-weight:700;color:#92400e;padding:4px 0}.ct2-det .ct2-text{max-height:46vh;overflow:auto;margin-top:6px}.ct2-qq{margin-top:6px}
+.ct2-warn{margin:8px 0 4px}.ct2-warn .ct2-wt{font-weight:800;font-size:15px;color:#9a3412;margin:4px 0}.ct2-warn .ct2-wt.ok{color:#15803d}.ct2-warn ul{margin:4px 0 0 18px;padding:0}.ct2-warn li{margin:3px 0;font-size:15px;line-height:1.45}
+/* Class Test 2: Satzbausteine nebeneinander (kurze Bausteine statt ganzer Sätze) */
+.wr-frame .wr-b{flex:0 1 auto}

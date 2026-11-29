@@ -19,7 +19,7 @@ function card(p){const T=PK.TYP[p.typ];const d=PK.days(p),dn=PK.done(p),pg=PK.pr
  const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
  const pl=p.probe?(p.probe.typ==='mini'?'Mini-Probearbeit':'Probe-Klassenarbeit'):'';
  return `<a class="pkcard tap${dn?' pk-done':''}" href="../${p.id}/" style="--c:${T.c}" data-pkg="${p.id}">
- <span class="pk-top"><span class="pk-date">${dt?`<b>${dt.getDate()}</b><small>${MON[dt.getMonth()]}</small>`:'–'}</span><span class="pk-tb"><span class="pk-t">${esc(p.titel)}</span><span class="pk-d">${PK.fmtDate(p)}${p.typ==='hausaufgabe'?' · Hausaufgabe':''}${p.abgabe?` · Abgabe ${PK.fmtDate(p,1)}`:''}</span></span>
+ <span class="pk-top"><span class="pk-date">${dt?`<b>${dt.getDate()}</b><small>${MON[dt.getMonth()]}</small>`:'–'}</span><span class="pk-tb"><span class="pk-t">${esc(p.titel)}</span><span class="pk-d">${PK.fmtDate(p)}${p.typ==='hausaufgabe'?' · Hausaufgabe':''}${p.abgabe?` · Abgabe ${PK.fmtDate(p,1)}`:''}${p.offen?` · ${esc(p.offen)}`:''}</span></span>
  <span class="pk-st ${dn?'pk-st-done':'pk-st-up'}">${dn?'✓ erledigt':p.typ==='klassenarbeit'?'⏳ '+cdTxt(d):'aktuell'}</span></span>
  ${pg.nhOpen?`<span class="pk-nh">🔁 Nachholbedarf: ${pg.nhOpen} noch zu tun</span>`:''}
  <span class="pk-chips">${(p.schwerpunkte||[]).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</span>
