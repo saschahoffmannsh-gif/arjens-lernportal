@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Check: going to &amp; Steigerung – Englisch · Arjens Lernportal</title>
+<meta name="theme-color" content="#0f766e"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><link rel="manifest" href="../../manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Lernportal"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="../../francais/shared/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../francais/shared/app.css?v=839e5cb8">
+<link rel="stylesheet" href="../shared/gram.css?v=ca3d4f4e">
+<link rel="stylesheet" href="../../francais/shared/wo.css?v=e675d400">
+<link rel="stylesheet" href="../shared/ct2.css?v=401218d0">
+<style>
+/* Kurzer Check: kein Abschlusstest, kompakter Einstieg */
+.pstep.test,.howlearn,.legend.runinfo{display:none!important}
+.lhero .lh-btns button[data-test]{display:none!important}
+</style>
+</head><body>
+<header class="topbar"><div class="in"><a class="back back-l" href="../hausaufgaben/" aria-label="Zurück zu Hausaufgaben">‹<span>Hausaufgaben</span></a><button class="logo" id="logo" style="--lc:#0f766e" aria-label="Zur Übersicht"><span class="badge">✅</span><span><span class="t1">Check: going to &amp; Steigerung</span><span class="t2">Englisch · Heft 1.12.</span></span></button><div class="prog" id="topProg"></div></div></header>
+<main id="main" class="fade"></main>
+<noscript><p style="padding:20px">Bitte JavaScript aktivieren.</p></noscript>
+<script src="../../francais/shared/reset.js?v=fb8dca97"></script>
+<script src="../shared/gaudio-index.js?v=7ba9a1d8"></script>
+<script src="../shared/ct2-audio-index.js?v=c1eb2121"></script>
+<script src="../../francais/shared/assets.js?v=22dc1482"></script>
+<script src="../../francais/shared/kit.js?v=281a6789"></script>
+<script src="../../francais/shared/vis.js?v=eb5dffda"></script>
+<script src="../shared/gram.js?v=c9d7671c"></script>
+<script src="../shared/ct2.js?v=f2bdb4ee"></script>
+<script src="../shared/gram-lessons.js?v=b13cd5e0"></script>
+<script src="data.js?v=3743f10d"></script>
+<script>window.PKG_BACK="../hausaufgaben/";</script>
+<script src="../../francais/shared/log.js?v=8904420a"></script>
+<script src="../../francais/shared/sync.js?v=466ffcd0"></script>
+<script src="../../francais/shared/engine.js?v=2e882f1a"></script>
+<script>
+/* Wenn das Kapitel schon geschafft ist, wird der große Button sonst zum versteckten Abschlusstest – hier: noch einmal üben. */
+(function(){
+ const fix=()=>{document.querySelectorAll('button[data-test]').forEach(b=>{
+  if(b.closest('.pstep'))return;
+  b.removeAttribute('data-test');b.setAttribute('data-practice','check');
+  b.classList.remove('red');b.textContent='↻ Noch einmal üben';
+ });};
+ const m=document.getElementById('main');
+ if(m&&window.MutationObserver)new MutationObserver(fix).observe(m,{childList:true,subtree:true});
+ fix();
+})();
+</script>
+</body></html>
