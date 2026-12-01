@@ -38,7 +38,9 @@ function sheetStat(n){const l=(store().s||{})[n]||null,r=(remote().s||{})[n]||nu
  const a=l||{},b=r||{};return {best:Math.max(a.best||0,b.best||0),runs:Math.max(a.runs||0,b.runs||0),last:(a.ts||'')>=(b.ts||'')?a.last:b.last,grade:(a.ts||'')>=(b.ts||'')?a.grade:b.grade,ts:(a.ts||'')>(b.ts||'')?a.ts:b.ts};}
 const gameBest=n=>Math.max(((store().g||{})[n])||0,((remote().g||{})[n])||0);
 const doneCount=()=>SH.filter(s=>sheetStat(s.n)).length;
-const curAll=()=>get(CK,{});const curOf=n=>curAll()[n]||null;
+const curAll=()=>get(CK,{});
+/* laufendes Blatt nur behalten, wenn es zur aktuellen Fassung gehört (v1 = erste Fassung ohne Kennung) */
+const curOf=n=>{const c=curAll()[n]||null;const s=SH.find(x=>x.n===n);if(c&&s&&(c.ver||'v1')!==(s.ver||'v1'))return null;return c;};
 function saveCur(n,c){const A=curAll();if(c)A[n]=c;else delete A[n];set(CK,A);}
 const SCALE=[[92,1],[81,2],[67,3],[50,4],[30,5],[0,6]];const grade=p=>{for(const [x,g] of SCALE)if(p>=x)return g;return 6;};
 function logEv(e){try{if(W.LOG)W.LOG.event(DOC,e);}catch(x){}}
@@ -55,29 +57,31 @@ const RULES=[
  ['🔁','Gemischte Zahlen','Gemischt → unecht: Ganze · Nenner + Zähler. Unecht → gemischt: Zähler durch Nenner teilen, der Rest bleibt im Zähler.','{2 3/4} = {11/4} (2 · 4 + 3);;{17/5} = {3 2/5} (17 : 5 = 3 Rest 2)'],
  ['➕','Gleicher Nenner','Nur die Zähler addieren bzw. subtrahieren – der Nenner bleibt gleich.','{3/8} + {7/8} = {10/8} = {5/4} = {1 1/4}'],
  ['🧩','Verschiedene Nenner','Hauptnenner suchen (kleinstes gemeinsames Vielfaches, kgV), beide Brüche erweitern, dann wie oben rechnen.','{5/6} − {3/8} = {20/24} − {9/24} = {11/24}'],
- ['➖','Vorzeichen','Zwei negative Teile: Die Zähler werden zusammengezählt, das Ergebnis bleibt negativ. Beim Mal/Geteilt: Minus · Minus = Plus, Minus · Plus = Minus.','−{2/9} − {4/9} = −{6/9} = −{2/3};;−{1/2} · (−{4/5}) = {2/5}'],
+ ['➖','Plus & Minus mit Vorzeichen','<b>Zahlenstrahl:</b> Plus heißt nach rechts, Minus nach links. Gleiche Vorzeichen → Beträge addieren, Vorzeichen bleibt. Verschiedene Vorzeichen → größeren Betrag minus kleineren, Vorzeichen der Zahl mit dem größeren Betrag.','−{2/9} − {4/9} = −{6/9} = −{2/3};;−{3/4} + {1/2} = −{3/4} + {2/4} = −{1/4}'],
+ ['🔀','Klammer auflösen: Zeichen zusammenfassen','<table class="vz-tab"><tr><td>+ (+)</td><td>→ +</td><td>− (−)</td><td>→ <b>+</b></td></tr><tr><td>+ (−)</td><td>→ −</td><td>− (+)</td><td>→ −</td></tr></table>Gleiche Zeichen → plus, verschiedene → minus.','{1/2} − (−{1/4}) = {1/2} + {1/4} = {3/4};;−0,8 + (−1,2) = −0,8 − 1,2 = −2'],
+ ['✳️','Mal & Geteilt mit Vorzeichen','Erst das Vorzeichen, dann rechnen: <b>gleiche Zeichen → plus</b>, verschiedene → minus. Mehrere Faktoren: Minuszeichen zählen – gerade Anzahl → plus, ungerade → minus. Klammern zuerst!','(−{2/3}) · (−{3/4}) = {1/2};;(−{1/2}) · {2/3} · (−{3/5}) = {1/5} (2 Minus);;−0,4 · (−1,5 + 0,5) = −0,4 · (−1) = 0,4'],
  ['✖️','Multiplizieren','Zähler mal Zähler, Nenner mal Nenner. <b>Vorher über Kreuz kürzen!</b> Ganze Zahl: nur den Zähler malnehmen. Gemischte Zahlen erst umwandeln.','{4/9} · {3/8} = {1 · 1/3 · 2} = {1/6};;{3/10} · 4 = {12/10} = {6/5}'],
  ['➗','Dividieren','Mit dem <b>Kehrwert</b> des zweiten Bruchs malnehmen. Durch eine ganze Zahl teilen: mit dem Kehrwert der Zahl malnehmen (3 → {1/3}).','{3/4} : {9/8} = {3/4} · {8/9} = {2/3};;{6/7} : 3 = {6/7} · {1/3} = {2/7}'],
  ['🔢','Dezimalzahlen mal','Ohne Komma rechnen, dann die Kommastellen beider Zahlen zusammenzählen und das Komma setzen. Überschlag machen!','0,2 · 1,7 → 2 · 17 = 34 → 1 + 1 = 2 Stellen → 0,34'],
  ['↔️','Bruch ↔ Dezimalzahl','Auf Zehntel, Hundertstel, Tausendstel erweitern – oder umgekehrt: Stellen nach dem Komma = Nullen im Nenner, dann kürzen.','{3/4} = {75/100} = 0,75;;0,35 = {35/100} = {7/20}'],
  ['🏁','Reihenfolge','Klammern zuerst, dann Punkt vor Strich. Ein Doppelbruch ist eine Division: oben : unten.','{1/2} + {1/3} · {3/4} = {1/2} + {1/4} = {3/4};;[{2/3}|{4/9}] = {2/3} · {9/4} = {3/2}']];
 const merk=open=>`<details class="ma-merk"${open?' open':''}><summary><span>📌</span><b>Merkhilfe – Spickzettel</b><small>Regeln mit je einem Beispiel · zum Auf- und Zuklappen</small></summary>
- <div class="ma-rules">${RULES.map(r=>`<div class="ma-rule"><div class="mr-h"><span>${r[0]}</span><b>${r[1]}</b></div><p>${RH(r[2])}</p>${r[3].split(';;').map(x=>`<div class="mr-ex">${R(x)}</div>`).join('')}</div>`).join('')}</div></details>`;
+ <div class="ma-rules">${RULES.map(r=>`<div class="ma-rule"><div class="mr-h"><span>${r[0]}</span><b>${r[1]}</b></div><div class="mr-t">${RH(r[2])}</div>${r[3].split(';;').map(x=>`<div class="mr-ex">${R(x)}</div>`).join('')}</div>`).join('')}</div></details>`;
 /* ---------- Eingabe ---------- */
 function inputHTML(t,key){const a=t.ans;const k=esc(key);
- if(a.t==='dec')return `<span class="ma-in ma-dec"><input class="in-dec" data-k="${k}" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 0,34" aria-label="Dezimalzahl">${t.unit?`<span class="ma-unit">${esc(t.unit)}</span>`:''}</span>`;
+ if(a.t==='dec')return `<span class="ma-in ma-dec"><button type="button" class="pm" data-k="${k}" aria-label="Vorzeichen umschalten" title="Minus ein/aus">±</button><span class="sg" aria-hidden="true"></span><input class="in-dec" data-k="${k}" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 0,34" aria-label="Dezimalzahl">${t.unit?`<span class="ma-unit">${esc(t.unit)}</span>`:''}</span>`;
  const whole=a.form!=='improper';
  return `<span class="ma-in ma-frac"><button type="button" class="pm" data-k="${k}" aria-label="Vorzeichen umschalten" title="Minus ein/aus">±</button><span class="sg" aria-hidden="true"></span>${whole?`<input class="in-w" data-k="${k}" inputmode="numeric" autocomplete="off" placeholder="Ganze" aria-label="Ganze Zahl (nur bei gemischter Zahl oder ganzer Zahl)">`:''}<span class="fstack"><input class="in-z" data-k="${k}" inputmode="numeric" autocomplete="off" placeholder="Zähler" aria-label="Zähler"><i></i><input class="in-n" data-k="${k}" inputmode="numeric" autocomplete="off" placeholder="Nenner" aria-label="Nenner"></span>${t.unit?`<span class="ma-unit">${esc(t.unit)}</span>`:''}</span>`;}
 function readInput(box){const g=c=>{const e=box.querySelector(c);return e?e.value.trim():'';};
- if(box.querySelector('.in-dec'))return {v:g('.in-dec')};return {w:g('.in-w'),z:g('.in-z'),n:g('.in-n'),neg:box.classList.contains('neg')};}
+ if(box.querySelector('.in-dec'))return {v:g('.in-dec'),neg:box.classList.contains('neg')};return {w:g('.in-w'),z:g('.in-z'),n:g('.in-n'),neg:box.classList.contains('neg')};}
 function fillInput(box,v){if(!v)return;const s=(c,x)=>{const e=box.querySelector(c);if(e)e.value=x||'';};
- if('v' in v){s('.in-dec',v.v);return;}s('.in-w',v.w);s('.in-z',v.z);s('.in-n',v.n);box.classList.toggle('neg',!!v.neg);}
+ if('v' in v){s('.in-dec',v.v);box.classList.toggle('neg',!!v.neg);return;}s('.in-w',v.w);s('.in-z',v.z);s('.in-n',v.n);box.classList.toggle('neg',!!v.neg);}
 /* ---------- Bewertung ---------- */
 const clean=x=>String(x||'').replace(MINUS,'-').replace(/\s/g,'');
 function grade1(t,inp){const a=t.ans,A=ansVal(a);
  if(a.t==='dec'){const raw=clean(inp.v);if(!raw)return {empty:true,msg:'Trage zuerst eine Zahl ein.'};
   if(/\//.test(raw))return {empty:true,msg:'Bitte als Dezimalzahl mit Komma schreiben, z. B. 0,75.'};
-  const v=decFrac(raw);if(!v)return {empty:true,msg:'Das ist keine Zahl. Schreibe z. B. 2,04 oder 2.04.'};
+  let v=decFrac(raw);if(!v)return {empty:true,msg:'Das ist keine Zahl. Schreibe z. B. 2,04 oder 2.04.'};if(inp.neg)v=[-v[0],v[1]];
   if(eq(v,A))return {res:'ok',msg:'Richtig! ✓'};
   return wrong(t,v);}
  let w=clean(inp.w),z=clean(inp.z),n=clean(inp.n);let neg=!!inp.neg;
@@ -118,8 +122,8 @@ const hero=(ic,k,t)=>`<section class="list-hero" style="--c:${C1}"><span class="
 function pkCard(rel){const dc=doneCount(),pct=Math.round(dc/SH.length*100);const all=dc===SH.length;
  const nxt=SH.find(s=>!sheetStat(s.n));
  return `<a class="pkcard tap" href="${rel}brueche-tagesblaetter/" style="--c:${C1}" data-pkg="brueche-tagesblaetter">
- <span class="pk-top"><span class="pk-date"><b>10</b><small>Blätter</small></span><span class="pk-tb"><span class="pk-t">Brüche – 10 Tagesblätter</span><span class="pk-d">Tägliches Üben · je ca. 25 Minuten</span></span><span class="pk-st ${all?'pk-st-done':'pk-st-up'}">${all?'✓ alle geschafft':'aktuell'}</span></span>
- <span class="pk-chips"><span class="chip">Kürzen</span><span class="chip">Gemischte Zahlen</span><span class="chip">+ / − gleicher & verschiedener Nenner</span><span class="chip">Vorzeichen</span><span class="chip">· und : (Kehrwert)</span><span class="chip">Dezimalzahlen mal</span><span class="chip">Punkt vor Strich</span><span class="chip">Textaufgaben</span><span class="chip">Bruch-Blitz</span></span>
+ <span class="pk-top"><span class="pk-date"><b>10</b><small>Blätter</small></span><span class="pk-tb"><span class="pk-t">Brüche – 10 Tagesblätter</span><span class="pk-d">Tägliches Üben · je ca. 25–30 Minuten</span></span><span class="pk-st ${all?'pk-st-done':'pk-st-up'}">${all?'✓ alle geschafft':'aktuell'}</span></span>
+ <span class="pk-chips"><span class="chip">Kürzen</span><span class="chip">Gemischte Zahlen</span><span class="chip">+ / − gleicher & verschiedener Nenner</span><span class="chip">Vorzeichen & Klammern</span><span class="chip">· und : (Kehrwert)</span><span class="chip">Dezimalzahlen mal</span><span class="chip">Punkt vor Strich</span><span class="chip">Textaufgaben</span><span class="chip">Bruch-Blitz</span></span>
  <span class="pk-stats"><span class="pk-stat">${ring(pct,C1)}<span class="pk-sl"><b>${dc}/${SH.length} Blätter geschafft</b><small>${nxt?`Als Nächstes: Tag ${nxt.n}`:'Alles erledigt – Wiederholen lohnt sich!'}</small></span></span></span>
  <span class="pk-go">Öffnen ›</span></a>`;}
 function fachPage(){const tile=(href,ic,t,c,c2,typ)=>`<a class="ft2 tap" href="${href}" style="--c:${c};--c2:${c2}" data-typ="${typ}"><span class="ft2-ic">${ic}</span><span class="ft2-t">${t}</span></a>`;
@@ -136,7 +140,7 @@ function pkgPage(){const dc=doneCount();const nxt=SH.find(s=>!sheetStat(s.n));
   const badge=st?`<span class="dt-ok">✓ ${st.best} %</span>`:started?`<span class="dt-go">▶ weiter (${Object.keys(cur.a).length}/${s.tasks.length})</span>`:(nxt&&nxt.n===s.n?'<span class="dt-new">Heute dran</span>':'<span class="dt-open">offen</span>');
   return `<a class="ma-day tap${st?' done':''}${nxt&&nxt.n===s.n?' next':''}" href="#blatt-${s.n}" data-sheet="${s.n}"><span class="dt-n"><small>Tag</small><b>${s.n}</b></span><span class="dt-b"><b>Blatt ${s.n}</b><small>${esc(s.thema)}</small>${badge}</span>${st?'<span class="dt-check">✓</span>':''}</a>`;}).join('');
  $('#main').innerHTML=`${hero('🍰','Mathematik · Klasse 6','Brüche – 10 Tagesblätter')}
- <div class="card ma-intro"><div class="mi-top">${ring(Math.round(dc/SH.length*100),C1)}<div><b>${dc} von ${SH.length} Blättern geschafft</b><p>Jeden Tag ein Blatt (ca. 25 Minuten). Auf jedem Blatt kommt <b>alles</b> dran: Kürzen, gemischte Zahlen, Plus und Minus mit gleichem und verschiedenem Nenner, Vorzeichen, Mal und Geteilt, Dezimalzahlen, Punkt vor Strich und eine Textaufgabe. Von Tag 1 bis Tag 10 wird es langsam schwerer.</p></div></div>
+ <div class="card ma-intro"><div class="mi-top">${ring(Math.round(dc/SH.length*100),C1)}<div><b>${dc} von ${SH.length} Blättern geschafft</b><p>Jeden Tag ein Blatt (ca. 25–30 Minuten). Auf jedem Blatt kommt <b>alles</b> dran: Kürzen, gemischte Zahlen, Plus und Minus mit gleichem und verschiedenem Nenner, Mal und Geteilt, Dezimalzahlen, Punkt vor Strich und eine Textaufgabe. Ab Tag 2 gibt es zusätzlich den Teil <b>Vorzeichen &amp; Klammern</b> (minus minus ist plus, negative Brüche und Dezimalzahlen, Klammern). Von Tag 1 bis Tag 10 wird es langsam schwerer.</p></div></div>
  ${nxt?`<a class="btn big" href="#blatt-${nxt.n}">▶ Tag ${nxt.n} starten</a>`:'<p><b>Super – alle 10 Blätter geschafft!</b> Wiederhole die Blätter mit den wenigsten Prozent.</p>'}</div>
  <div class="section-title"><div class="bar"></div><h2>Tag 1 – 10</h2></div><div class="ma-days">${tiles}</div>
  <div class="section-title"><div class="bar"></div><h2>Spickzettel</h2></div>${merk(false)}
@@ -152,13 +156,13 @@ function taskCard(t,i,key,state,practice){const done=state&&state.r;
  <div class="mt-a">${inputHTML(t,key)}<button type="button" class="btn small chk" data-k="${esc(key)}">Prüfen</button></div>
  <div class="mt-fb" aria-live="polite"></div></div>`;}
 function sheetPage(n){const s=SH.find(x=>x.n===n);if(!s){location.hash='';return;}
- let cur=curOf(n);if(!cur){cur={start:Date.now(),a:{}};}
+ let cur=curOf(n);if(!cur){cur={start:Date.now(),a:{},ver:s.ver||'v1'};}
  S={n,s,cur,mode:'main'};
- const secs=DATA.sec||{};let i=0,last='';let body='';
- s.tasks.forEach(t=>{if(t.sec!==last){if(last)body+='</div>';body+=`<div class="ma-sec"><h3><span>${t.sec}</span>${esc(secs[t.sec]||'')}</h3>`;last=t.sec;}i++;body+=taskCard(t,i,t.id,cur.a[t.id]);});
+ const secs=DATA.sec||{};let i=0,last='',k=0;let body='';
+ s.tasks.forEach(t=>{if(t.sec!==last){if(last)body+='</div>';body+=`<div class="ma-sec${t.sec==='V'?' sec-v':''}"><h3><span>${String.fromCharCode(65+k++)}</span>${esc(secs[t.sec]||'')}</h3>`;last=t.sec;}i++;body+=taskCard(t,i,t.id,cur.a[t.id]);});
  body+='</div>';
  const gb=gameBest(n);
- $('#main').innerHTML=`<section class="list-hero ma-sh" style="--c:${C1}"><span class="fh-ic">📄</span><div><div class="ov-k">Tag ${n} von 10 · ca. 25 Minuten</div><h1>Blatt ${n}</h1><div class="ma-th">${esc(s.thema)}</div></div></section>
+ $('#main').innerHTML=`<section class="list-hero ma-sh" style="--c:${C1}"><span class="fh-ic">📄</span><div><div class="ov-k">Tag ${n} von 10 · ${s.tasks.length} Aufgaben · ca. ${s.min||25} Minuten</div><h1>Blatt ${n}</h1><div class="ma-th">${esc(s.thema)}</div></div></section>
  ${merk(false)}
  <div class="ma-bar" id="mabar"><div class="mb-p"><i style="width:0"></i></div><span class="mb-t"></span><a class="mb-back" href="#">Übersicht</a></div>
  <div id="tasks">${body}</div>
@@ -182,7 +186,7 @@ function wire(root,find,cb){
   const ag=e.target.closest('.again');if(ag){const el=ag.closest('.ma-task');el.querySelectorAll('input,.pm,.chk').forEach(x=>x.disabled=false);el.querySelector('.mt-fb').innerHTML='';el.classList.remove('st-bad','st-half');const f=el.querySelector('input');if(f){f.focus();f.select&&f.select();}}});
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();const el=e.target.closest('.ma-task');const ins=[...el.querySelectorAll('input')];const ix=ins.indexOf(e.target);
   if(ix<ins.length-1&&!ins[ix+1].value)ins[ix+1].focus();else el.querySelector('.chk').click();}});
- root.addEventListener('input',e=>{if(e.target.matches('.in-w,.in-z,.in-n')){const v=e.target.value;if(/^[-−]/.test(v)){e.target.value=v.replace(/^[-−]+/,'');const box=e.target.closest('.ma-in');box.classList.toggle('neg');}}});}
+ root.addEventListener('input',e=>{if(e.target.matches('.in-w,.in-z,.in-n,.in-dec')){const v=e.target.value;if(/^[-−]/.test(v)){e.target.value=v.replace(/^[-−]+/,'');const box=e.target.closest('.ma-in');box.classList.toggle('neg');}}});}
 function onCheck(k,t){const el=$('#t-'+k);const box=el.querySelector('.ma-in');const inp=readInput(box);const g=grade1(t,inp);
  if(g.empty){el.querySelector('.mt-fb').innerHTML=`<div class="fb-m fb-info">ℹ️ ${g.msg}</div>`;return;}
  const cur=S.cur;const prev=cur.a[k];const first=prev?prev.first:g.res;
@@ -225,8 +229,13 @@ function repeatWrong(){const cur=S.cur,s=S.s;const wr=s.tasks.filter(t=>cur.a[t.
  $('#mabar').style.display='none';window.scrollTo(0,0);}
 /* ---------- Bruch-Blitz ---------- */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pick=L=>L[Math.floor(Math.random()*L.length)];
-function genQ(lvl){const types=['kuerzen','gleich','mal','kehr','dez','ungleich','geteilt'];const ty=pick(lvl<=3?types.slice(0,5):types);let q,A,wr=[];
- if(ty==='kuerzen'){let n,d,g;do{d=rnd(2,lvl<=4?9:12);n=rnd(1,d-1);}while(gcd(n,d)!==1);g=rnd(2,lvl<=4?5:9);q=`Kürze vollständig: {${n*g}/${d*g}}`;A=[n,d];
+function genQ(lvl){const types=['kuerzen','gleich','mal','kehr','dez','ungleich','geteilt'];let ty=pick(lvl<=3?types.slice(0,5):types);if(lvl>=2&&Math.random()<.35)ty=pick(['vzadd','vzmal']);let q,A,wr=[];
+ const sg=x=>x<0?MINUS:'';const brk=(n,d)=>n<0?`(${MINUS}{${-n}/${d}})`:`{${n}/${d}}`;
+ if(ty==='vzadd'){const d=rnd(2,lvl<=5?8:12);let a=rnd(1,d+2),b=rnd(1,d+2);if(a===b)b++;const inner=Math.random()<.5?-1:1,op=Math.random()<.5?'+':'−';const B=b*inner;const v=op==='+'?-a+B:-a-B;
+  q=`${MINUS}{${a}/${d}} ${op} ${inner<0?`(${MINUS}{${b}/${d}})`:`(+{${b}/${d}})`}`;A=red(v,d);const wrongEff=op==='+'?-a-B:-a+B;wr=[red(-v,d),red(wrongEff,d),red(-wrongEff,d),red(v+1,d)];}
+ else if(ty==='vzmal'){const a=[rnd(1,6)*(Math.random()<.7?-1:1),rnd(2,9)],b=[rnd(1,6)*(Math.random()<.6?-1:1),rnd(2,9)];if(a[0]>0&&b[0]>0)a[0]=-a[0];const div=lvl>=4&&Math.random()<.4;
+  q=`${brk(a[0],a[1])} ${div?':':'·'} ${brk(b[0],b[1])}`;A=div?red(a[0]*b[1],a[1]*b[0]):red(a[0]*b[0],a[1]*b[1]);wr=[[-A[0],A[1]],div?red(a[0]*b[0],a[1]*b[1]):red(a[0]*b[1],a[1]*b[0]),[A[0]+(A[0]<0?-1:1),A[1]]];}
+ else if(ty==='kuerzen'){let n,d,g;do{d=rnd(2,lvl<=4?9:12);n=rnd(1,d-1);}while(gcd(n,d)!==1);g=rnd(2,lvl<=4?5:9);q=`Kürze vollständig: {${n*g}/${d*g}}`;A=[n,d];
   const p=[2,3,5].find(x=>g%x===0&&x<g);wr=[p?[n*g/p,d*g/p]:null,[n+1,d],[n,d+1],[d,n]];}
  else if(ty==='gleich'){const d=rnd(3,lvl<=4?9:15);const a=rnd(1,d-1),b=rnd(1,d-1);const sub=Math.random()<.4&&a!==b;const x=sub?Math.max(a,b):a,y=sub?Math.min(a,b):b;q=`{${x}/${d}} ${sub?MINUS:'+'} {${y}/${d}}`;A=red(sub?x-y:x+y,d);wr=[red(sub?x-y:x+y,2*d),red(sub?x+y:Math.abs(x-y)||1,d),[A[0]+1,A[1]]];}
  else if(ty==='mal'){const a=[rnd(1,6),rnd(2,9)],b=[rnd(1,6),rnd(2,9)];q=`{${a[0]}/${a[1]}} · {${b[0]}/${b[1]}}`;A=red(a[0]*b[0],a[1]*b[1]);wr=[red(a[0]*b[1],a[1]*b[0]),red(a[0]+b[0],a[1]+b[1]),red(a[0]*b[0],a[1]+b[1])];}

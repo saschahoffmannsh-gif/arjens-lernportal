@@ -7,7 +7,7 @@
 .ma-merk summary b{font-size:18px}.ma-merk summary small{color:var(--muted);font-weight:600}
 .ma-rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;padding:0 14px 16px}
 .ma-rule{background:#faf5ff;border:1px solid #ede9fe;border-radius:14px;padding:10px 12px}
-.ma-rule p{margin:4px 0 6px;font-size:15.5px;line-height:1.4}
+.ma-rule p,.mr-t{margin:4px 0 6px;font-size:15.5px;line-height:1.4}
 .mr-h{display:flex;align-items:center;gap:8px;color:#5b21b6}.mr-h b{font-size:16.5px}
 .mr-ex{background:#fff;border-radius:10px;padding:6px 10px;font-size:16px;font-weight:700;color:var(--navy);line-height:2.2}
 /* Brüche */
@@ -88,3 +88,7 @@
 .ov-o.ok{background:#dcfce7;border-color:#16a34a}.ov-o.bad{background:#fee2e2;border-color:#dc2626}
 .ov-big{font-size:64px;font-weight:900;color:#7c3aed;margin:0;line-height:1.1}
 @media (max-width:560px){.mt-q{font-size:21px}.in-z,.in-n{width:70px}.in-w{width:60px}.ma-bar{top:62px}.ov-q{font-size:26px}}
+.vz-tab{border-collapse:separate;border-spacing:4px 2px;margin:4px 0 6px;font-weight:800;color:var(--navy)}
+.vz-tab td{background:#fff;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.sec-v h3 span{background:#dc2626}
+.ma-dec .pm{margin-right:2px}
