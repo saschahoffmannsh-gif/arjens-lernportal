@@ -8,7 +8,7 @@ const F=[
  {k:'mathe',n:'Mathematik',ic:'📐',c:'#7c3aed',c2:'#a78bfa',href:'mathe/',live:true},
  {k:'englisch',n:'Englisch',ic:'🇬🇧',c:'#0f766e',c2:'#2dd4bf',href:'englisch/',live:true},
  {k:'nawi',n:'Naturwissen&shy;schaften',ic:'🔬',c:'#15803d',c2:'#4ade80'},
- {k:'erdkunde',n:'Erdkunde',ic:'🌍',c:'#0369a1',c2:'#38bdf8'},
+ {k:'erdkunde',n:'Erdkunde',ic:'🌍',c:'#0369a1',c2:'#38bdf8',href:'erdkunde/',live:true},
  {k:'religion',n:'Religion / Ethik',ic:'🕊️',c:'#a16207',c2:'#facc15'},
  {k:'musik',n:'Musik',ic:'🎵',c:'#db2777',c2:'#f9a8d4'},
  {k:'kunst',n:'Bildende Kunst',ic:'🎨',c:'#ea580c',c2:'#fbbf24'},
