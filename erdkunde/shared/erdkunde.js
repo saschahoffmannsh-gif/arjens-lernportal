@@ -35,6 +35,7 @@ const lessonDone=n=>{const s=lessonStat(n);return !!s&&s.best>=PASS;};
 const doneCount=()=>LS.filter(l=>lessonDone(l.n)).length;
 const curAll=()=>get(CK,{});
 const curOf=n=>curAll()[n]||null;
+const answered=(cur,l)=>l.tasks.filter(t=>cur&&cur.a&&cur.a[t.id]).length;
 function saveCur(n,c){const A=curAll();if(c)A[n]=c;else delete A[n];set(CK,A);}
 const SCALE=[[92,1],[81,2],[67,3],[50,4],[30,5],[0,6]];const grade=p=>{for(const [x,g] of SCALE)if(p>=x)return g;return 6;};
 function logEv(e){try{if(W.LOG)W.LOG.event(DOC,e);}catch(x){}}
@@ -65,14 +66,14 @@ T.tf={html:()=>`<div class="er-opts er-tfo"><button type="button" class="er-o" d
 T.gap={html:(t,k)=>`<div class="er-gaptxt">${t.q.replace(/\{(\d+)\}/g,(m,n)=>{const g=t.g[+n];return `<select class="er-g" data-n="${n}" aria-label="Lücke ${+n+1}"><option value="">…</option>${perm(g.o.length,k+n).map(i=>`<option value="${i}">${g.o[i]}</option>`).join('')}</select>`;})}</div>`,
  read:el=>optsOf(el,'.er-g').map(s=>s.value===''?null:+s.value),
  fill:(el,v)=>optsOf(el,'.er-g').forEach((s,i)=>{s.value=v&&v[i]!=null?String(v[i]):'';}),
- empty:v=>v.some(x=>x==null)?'Wähle in jeder Lücke ein Wort aus.':'',
+ empty:v=>!Array.isArray(v)||v.some(x=>x==null)?'Wähle in jeder Lücke ein Wort aus.':'',
  grade:(t,v)=>{const ok=t.g.filter((g,i)=>v[i]===g.a).length;return {pts:ok/t.g.length,sol:t.q.replace(/\{(\d+)\}/g,(m,n)=>`<b>${t.g[+n].o[t.g[+n].a]}</b>`)};},
  mark:(el,t,v)=>optsOf(el,'.er-g').forEach((s,i)=>{s.classList.toggle('ok',v[i]===t.g[i].a);s.classList.toggle('bad',v[i]!==t.g[i].a);})};
 /* assign */
 T.assign={html:(t,k)=>`<div class="er-asg${t.style==='pm'?' pm':''}">${perm(t.items.length,k).map(i=>`<div class="ea-row" data-i="${i}"><span class="ea-t">${t.items[i][0]}</span><span class="ea-c">${t.cats.map((c,j)=>`<button type="button" class="er-c c${j}" data-c="${j}">${c}</button>`).join('')}</span></div>`).join('')}</div>`,
  read:el=>{const o=new Array(el.querySelectorAll('.ea-row').length).fill(null);optsOf(el,'.ea-row').forEach(r=>{const b=r.querySelector('.er-c.sel');o[+r.dataset.i]=b?+b.dataset.c:null;});return o;},
  fill:(el,v)=>optsOf(el,'.ea-row').forEach(r=>{const x=v?v[+r.dataset.i]:null;r.querySelectorAll('.er-c').forEach(b=>b.classList.toggle('sel',+b.dataset.c===x&&x!=null));}),
- empty:v=>v.some(x=>x==null)?'Ordne jede Zeile einer Spalte zu.':'',
+ empty:v=>!Array.isArray(v)||v.some(x=>x==null)?'Ordne jede Zeile einer Spalte zu.':'',
  grade:(t,v)=>{const ok=t.items.filter((it,i)=>v[i]===it[1]).length;const bad=t.items.map((it,i)=>[it,i]).filter(([it,i])=>v[i]!==it[1]);
   return {pts:ok/t.items.length,sol:bad.length?`<ul>${bad.map(([it])=>`<li>${it[0]} → <b>${t.cats[it[1]]}</b></li>`).join('')}</ul>`:'',det:`${ok} von ${t.items.length} Zeilen richtig zugeordnet.`};},
  mark:(el,t,v)=>optsOf(el,'.ea-row').forEach(r=>{const i=+r.dataset.i;const ok=v[i]===t.items[i][1];r.classList.toggle('ok',ok);r.classList.toggle('bad',!ok);})};
@@ -80,7 +81,7 @@ T.assign={html:(t,k)=>`<div class="er-asg${t.style==='pm'?' pm':''}">${perm(t.it
 T.match={html:(t,k)=>`<div class="er-mtc">${t.left.map((l,i)=>`<div class="em-row" data-i="${i}"><span class="em-l">${l}</span><select class="er-m" aria-label="${esc(l.replace(/<[^>]+>/g,''))}"><option value="">– wähle –</option>${perm(t.right.length,k).map(j=>`<option value="${j}">${t.right[j]}</option>`).join('')}</select></div>`).join('')}</div>`,
  read:el=>optsOf(el,'.er-m').map(s=>s.value===''?null:+s.value),
  fill:(el,v)=>optsOf(el,'.er-m').forEach((s,i)=>{s.value=v&&v[i]!=null?String(v[i]):'';}),
- empty:v=>v.some(x=>x==null)?'Wähle bei jeder Zeile eine Antwort aus.':'',
+ empty:v=>!Array.isArray(v)||v.some(x=>x==null)?'Wähle bei jeder Zeile eine Antwort aus.':'',
  grade:(t,v)=>{const ok=t.left.filter((l,i)=>v[i]===t.a[i]).length;const bad=t.left.map((l,i)=>i).filter(i=>v[i]!==t.a[i]);
   return {pts:ok/t.left.length,sol:bad.length?`<ul>${bad.map(i=>`<li>${t.left[i]} → <b>${t.right[t.a[i]]}</b></li>`).join('')}</ul>`:'',det:`${ok} von ${t.left.length} richtig zugeordnet.`};},
  mark:(el,t,v)=>optsOf(el,'.em-row').forEach((r,i)=>{const ok=v[i]===t.a[i];r.classList.toggle('ok',ok);r.classList.toggle('bad',!ok);})};
@@ -88,7 +89,7 @@ T.match={html:(t,k)=>`<div class="er-mtc">${t.left.map((l,i)=>`<div class="em-ro
 T.order={html:(t,k)=>`<div class="er-ord" data-n="${t.items.length}"><div class="eo-hint">Tippe die Schritte der Reihe nach an. Falsch getippt? Tippe einen Schritt unten wieder an, dann geht er zurück.</div><ol class="eo-a" aria-label="Deine Reihenfolge"></ol><div class="eo-p">${perm(t.items.length,k,true).map(i=>`<button type="button" class="er-op" data-i="${i}">${t.items[i]}</button>`).join('')}</div><button type="button" class="btn small ghost eo-reset">↺ Neu anordnen</button></div>`,
  read:el=>optsOf(el,'.eo-a li').map(l=>+l.dataset.i),
  fill:(el,v)=>{const a=el.querySelector('.eo-a'),p=el.querySelector('.eo-p');const t=null;a.innerHTML='';optsOf(el,'.er-op').forEach(b=>{b.hidden=false;});(v||[]).forEach(i=>ordPlace(el,i));},
- empty:(v,t)=>v.length<t.items.length?`Bringe alle ${t.items.length} Schritte in eine Reihenfolge.`:'',
+ empty:(v,t)=>!Array.isArray(v)||v.length<t.items.length?`Bringe alle ${t.items.length} Schritte in eine Reihenfolge.`:'',
  grade:(t,v)=>{const ok=v.filter((x,i)=>x===i).length;return {pts:ok/t.items.length,sol:`<ol>${t.items.map(x=>`<li>${x}</li>`).join('')}</ol>`,det:`${ok} von ${t.items.length} Schritten stehen an der richtigen Stelle.`};},
  mark:(el,t,v)=>optsOf(el,'.eo-a li').forEach((l,i)=>{l.classList.toggle('ok',v[i]===i);l.classList.toggle('bad',v[i]!==i);})};
 function ordPlace(el,i){const b=el.querySelector(`.er-op[data-i="${i}"]`);if(!b)return;b.hidden=true;const li=document.createElement('li');li.dataset.i=i;li.className='er-oa';li.innerHTML=b.innerHTML;el.querySelector('.eo-a').appendChild(li);}
@@ -105,8 +106,8 @@ T.free={html:()=>`<textarea class="er-ta" rows="3" placeholder="Schreibe deine A
 const bodyHTML=(t,key)=>{const h=T[t.type];return `<div class="et-q">${t.type==='gap'?'Setze die passenden Wörter ein.':t.q}</div><div class="et-a">${h.html(t,key)}</div>`;};
 /* ---------- Auswertung einer Aufgabe ---------- */
 const resOf=p=>p>=0.999?'ok':p>0?'half':'bad';
-function gradeTask(t,v){const h=T[t.type];const e=h.empty(v,t);if(e)return {empty:true,msg:e};const g=h.grade(t,v);const r=resOf(g.pts);g.r=r;g.empty=false;
- g.msg=r==='ok'?'Richtig! ✓':r==='half'?'Teilweise richtig.':'Leider falsch.';return g;}
+function gradeTask(t,v){const h=T[t.type];try{const e=h.empty(v,t);if(e)return {empty:true,msg:e};const g=h.grade(t,v);const r=resOf(g.pts);g.r=r;g.empty=false;
+ g.msg=r==='ok'?'Richtig! ✓':r==='half'?'Teilweise richtig.':'Leider falsch.';return g;}catch(err){return {empty:true,msg:'Bitte die Aufgabe noch einmal beantworten.'};}}
 function fbHTML(t,g){let h=`<div class="fb-m fb-${g.r}">${g.r==='ok'?'✅ ':g.r==='half'?'🟡 ':'❌ '}${g.msg}${g.det&&t.type!=='free'?' <span class="fb-s">'+g.det+'</span>':''}</div>`;
  if(t.type==='free'&&g.det)h+=g.det;
  if((g.r!=='ok'||t.type==='free')&&g.sol)h+=`<div class="er-sol"><div class="es-h">${g.solHead||'Richtig wäre'}:</div>${g.sol}</div>`;
@@ -138,8 +139,8 @@ function listPage(){VIEW='ov';const ka=PG.typ==='klassenarbeit';
  $('#main').innerHTML=h;}
 /* ---------- Paketseite ---------- */
 function pkgPage(){S=null;VIEW='ov';const dc=doneCount(),n=LS.length;const nxt=LS.find(l=>!lessonDone(l.n));const ts=testStat();
- const tiles=LS.map(l=>{const st=lessonStat(l.n),cur=curOf(l.n);const started=cur&&Object.keys(cur.a||{}).length;const ok=st&&st.best>=PASS;
-  const badge=ok?`<span class="dt-ok">✓ ${st.best} %</span>`:st?`<span class="dt-go">↻ ${st.best} % – nochmal</span>`:started?`<span class="dt-go">▶ weiter (${Object.keys(cur.a).length}/${l.tasks.length})</span>`:(nxt&&nxt.n===l.n?'<span class="dt-new">Als Nächstes</span>':'<span class="dt-open">offen</span>');
+ const tiles=LS.map(l=>{const st=lessonStat(l.n),cur=curOf(l.n);const started=answered(cur,l)>0;const ok=st&&st.best>=PASS;
+  const badge=ok?`<span class="dt-ok">✓ ${st.best} %</span>`:st?`<span class="dt-go">↻ ${st.best} % – nochmal</span>`:started?`<span class="dt-go">▶ weiter (${answered(cur,l)}/${l.tasks.length})</span>`:(nxt&&nxt.n===l.n?'<span class="dt-new">Als Nächstes</span>':'<span class="dt-open">offen</span>');
   return `<a class="er-les tap${ok?' done':''}${nxt&&nxt.n===l.n?' next':''}" href="#lektion-${l.n}" data-lesson="${l.n}"><span class="dt-n"><small>${l.icon}</small><b>${l.n}</b></span><span class="dt-b"><b>${l.title}</b><small>${l.sub}</small><small class="er-meta">${l.tasks.length} Aufgaben · ca. ${l.min} Min.</small>${badge}</span>${ok?'<span class="dt-check">✓</span>':''}</a>`;}).join('');
  const total=LS.reduce((a,l)=>a+l.tasks.length,0);
  $('#main').innerHTML=`${hero('🌴','Erdkunde · Klasse 6',D.titel,D.untertitel)}
@@ -178,10 +179,10 @@ function wire(root,find,cb){
 const readTask=(el,t)=>T[t.type].read(el);
 /* ---------- Erklärseite einer Lektion ---------- */
 function lessonPage(n){const l=LS.find(x=>x.n===n);if(!l){location.hash='';return;}S=null;VIEW='lesson';
- const st=lessonStat(n),cur=curOf(n);const started=cur&&Object.keys(cur.a||{}).length;
+ const st=lessonStat(n),cur=curOf(n);const started=answered(cur,l)>0;
  $('#main').innerHTML=`${hero(l.icon,`Lektion ${n} von ${LS.length} · Schritt 1: Erklärung`,l.title,l.sub)}
  <div class="er-steps2"><span class="on">1 · Erklärung &amp; Beispiele</span><span>2 · ${l.tasks.length} Aufgaben</span><span>3 · Spiel</span></div>
- <div class="card er-lead"><p>${l.intro}</p><p class="soft">Lies dir die Karten in Ruhe durch (ca. 5 Minuten). Danach kommen die Aufgaben${started?' – du hast schon '+Object.keys(cur.a).length+' beantwortet':''}.</p></div>
+ <div class="card er-lead"><p>${l.intro}</p><p class="soft">Lies dir die Karten in Ruhe durch (ca. 5 Minuten). Danach kommen die Aufgaben${started?' – du hast schon '+answered(cur,l)+' beantwortet':''}.</p></div>
  ${l.explain.map(exCard).join('')}
  <div class="er-go"><a class="btn big" href="#lektion-${n}/aufgaben">▶ ${started&&!(cur&&cur.ended)?'Weiter mit den Aufgaben':'Weiter zu den Aufgaben'} (${l.tasks.length})</a><a class="btn ghost" href="#">Zur Übersicht</a></div>
  ${st?`<p class="er-note">Dein bestes Ergebnis in dieser Lektion: <b>${st.best} %</b>${st.best>=PASS?' ✓ verstanden':''}.</p>`:''}`;
@@ -198,9 +199,12 @@ function tasksPage(n){const l=LS.find(x=>x.n===n);if(!l){location.hash='';return
  <div id="tasks">${body}</div><div id="result"></div>
  <div class="card er-game"><h3><span class="ic">🎮</span>Spiel zur Lektion <small class="soft">– freiwillig</small></h3><div class="er-games">${(l.games||[]).map(g=>gameBtn(g,n)).join('')}</div></div>`;
  document.title=`Aufgaben: ${l.title} · Erdkunde · Arjens Lernportal`;
- l.tasks.forEach(t=>{const st=cur.a[t.id];if(st){const el=$('#t-'+t.id);T[t.type].fill(el,st.v);const g=gradeTask(t,st.v);if(!g.empty)showFb(el,t,st.v,g,false);}});
+ l.tasks.forEach(t=>{const st=cur.a[t.id];if(st){try{const el=$('#t-'+t.id);T[t.type].fill(el,st.v);const g=gradeTask(t,st.v);if(!g.empty)showFb(el,t,st.v,g,false);}catch(err){}}});
  wire($('#tasks'),k=>l.tasks.find(t=>t.id===k),onCheck);wireGames($('#main'));
- updBar();if(cur.ended)showResult(false);window.scrollTo(0,0);}
+ updBar();
+ const allNow=l.tasks.every(t=>cur.a[t.id]);
+ if(allNow&&!cur.ended){cur.ended=true;cur.secs=Math.round((Date.now()-cur.start)/1000);saveCur(n,cur);finishLesson();}
+ else if(cur.ended)showResult(false);window.scrollTo(0,0);}
 function score(cur,l){let p=0;l.tasks.forEach(t=>{const st=cur.a[t.id];if(st)p+=st.first;});return p;}
 function updBar(){const cur=S.cur,l=S.l;const k=l.tasks.filter(t=>cur.a[t.id]).length;const p=score(cur,l);const b=$('#erbar');if(!b)return;
  b.querySelector('i').style.width=Math.round(k/l.tasks.length*100)+'%';b.querySelector('.mb-t').innerHTML=`<b>${k}/${l.tasks.length}</b> geprüft · ${fmt1(p)} P`;}
@@ -239,7 +243,7 @@ function repeatWrong(){const cur=S.cur,l=S.l;const wr=l.tasks.filter(t=>cur.a[t.
   const ok=wr.filter(x=>rep['r-'+x.id]==='ok').length;$('.rep-st').innerHTML=`<b>${ok}/${wr.length}</b> jetzt richtig${ok===wr.length?' – alle Fehler verbessert! 🎉':''}`;});
  $('#erbar').style.display='none';window.scrollTo(0,0);}
 /* ---------- Probe-HÜ ---------- */
-function pickTest(){const per=D.test.per,out=[];LS.forEach((l,i)=>{const k=Math.min(per[i]||0,l.tasks.length);const free=shuffle(l.tasks.filter(t=>t.type==='free'));const rest=shuffle(l.tasks.filter(t=>t.type!=='free'));
+function pickTest(){const per=D.test.per,out=[];LS.forEach((l,i)=>{const pool=l.tasks.filter(t=>t.type!=='order');const k=Math.min(per[i]||0,pool.length);const free=shuffle(pool.filter(t=>t.type==='free'));const rest=shuffle(pool.filter(t=>t.type!=='free'));
   const take=[];if(free.length&&k>0)take.push(free[0]);rest.slice(0,k-take.length).forEach(t=>take.push(t));while(take.length<k&&free.length>take.length)take.push(free[take.length]);
   shuffle(take).forEach(t=>out.push({t,l:l.n}));});return out;}
 function testPage(){const items=pickTest();S={mode:'test',items,start:Date.now(),done:false};VIEW='test';
