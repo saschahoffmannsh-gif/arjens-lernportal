@@ -13,7 +13,9 @@ const fmtDate=(p,due)=>{const d=due?dueOf(p):dateOf(p);return d?`${WD[d.getDay()
 const slugs=p=>(p.teile||[]).flatMap(t=>t.lektionen||[]);
 const lessons=p=>slugs(p).map(s=>LSS().find(m=>m.slug===s)).filter(Boolean);
 const list=(fach,typ)=>ALL().filter(p=>(!fach||p.fach===fach)&&(!typ||p.typ===typ));
-const get=id=>ALL().find(p=>p.id===id)||null;
+const get0=id=>ALL().find(p=>p.id===id)||null;
+/* Tages-Arbeiten eines Pakets (p.tage): id „<paket>__<lektion>“ = eigene Mini-Probearbeit nur mit den Aufgaben dieser Lektion, Ergebnis je Tag */
+const get=id=>{const m=String(id).split('__');if(m.length===2){const b=get0(m[0]);const t=b&&b.tage&&b.tage.find(x=>x.slug===m[1]);if(t)return Object.assign({},b,{id:id,base:b.id,titel:b.titel+' · '+t.name,tage:null,probe:{typ:'mini',name:'Klassenarbeit '+t.name,n:t.n,ch:['test'],min:t.min||40,sec:true,per:{[t.slug]:t.n},lbl:t.lbl}});}return get0(id);};
 const done=p=>p.status==='erledigt'||(days(p)!=null&&days(p)<0);
 const sorted=L=>{const up=L.filter(p=>!done(p)).sort((a,b)=>(a.datum<b.datum?-1:1)),old=L.filter(done).sort((a,b)=>(a.datum<b.datum?1:-1));return up.concat(old);};
 /* Probe-Ergebnis: große Probe = probe_end (alte Einträge ohne pkg gehören zur ersten Klassenarbeit), Mini = mini_end mit pkg */

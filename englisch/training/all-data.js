@@ -3405,6 +3405,86 @@ window.CT2&&window.CT2.fix();
 })();
 window.HUBCAP("ws-mix");
 /* <<< Klassenarbeit-Vorbereitung */
+/* >>> Klassenarbeit-Training (Dez 2026) */
+(function(){
+/* Klassenarbeit-Training: Tag 1 von 6 – komplette Klassenarbeit (Dez 2026); Aufgaben kommen aus shared/kt.js */
+const {F,card,tip}=H;
+const D=0;
+window.LESSON={slug:'kt-tag1',title:'Tag 1 · Klassenarbeit',kicker:'Klassenarbeit-Training · Tag 1 von 6',fr:'Teil A–H · Punkte und Note',icon:'📝',color:'#be123c',testN:6,
+ intro:'Das ist die <b>Klassenarbeit von Tag 1</b> (ca. 30–40 Minuten, alles in dieser App lösbar). Sie enthält alle wichtigen Themen: simple present, present progressive, simple past, going to, as … as / than und die Steigerung. Am Ende siehst du <b>Punkte und Note</b>. Vorher kannst du unten kurz die Themen wiederholen.<div class="toolbar center" style="margin-top:12px"><a class="btn green big" href="../training/#mini-kt-6-tage__kt-tag1">📝 Klassenarbeit Tag 1 starten</a></div>'};
+window.CHAPTERS=KT.chapters(D);
+window.TEST_EX=KT.day(D);
+H.setRun({present:2,progressive:2,past:2,pastneg:2,goingto:2,asas:2,steigerung:2,mix:2},{});
+H.setIntro(KT.intro(D,window.TEST_EX.length));
+
+})();
+window.HUBCAP("kt-tag1");
+(function(){
+/* Klassenarbeit-Training: Tag 2 von 6 – komplette Klassenarbeit (Dez 2026); Aufgaben kommen aus shared/kt.js */
+const {F,card,tip}=H;
+const D=1;
+window.LESSON={slug:'kt-tag2',title:'Tag 2 · Klassenarbeit',kicker:'Klassenarbeit-Training · Tag 2 von 6',fr:'Teil A–H · Punkte und Note',icon:'📝',color:'#c2410c',testN:6,
+ intro:'Das ist die <b>Klassenarbeit von Tag 2</b> (ca. 30–40 Minuten, alles in dieser App lösbar). Sie enthält alle wichtigen Themen: simple present, present progressive, simple past, going to, as … as / than und die Steigerung. Am Ende siehst du <b>Punkte und Note</b>. Vorher kannst du unten kurz die Themen wiederholen.<div class="toolbar center" style="margin-top:12px"><a class="btn green big" href="../training/#mini-kt-6-tage__kt-tag2">📝 Klassenarbeit Tag 2 starten</a></div>'};
+window.CHAPTERS=KT.chapters(D);
+window.TEST_EX=KT.day(D);
+H.setRun({present:2,progressive:2,past:2,pastneg:2,goingto:2,asas:2,steigerung:2,mix:2},{});
+H.setIntro(KT.intro(D,window.TEST_EX.length));
+
+})();
+window.HUBCAP("kt-tag2");
+(function(){
+/* Klassenarbeit-Training: Tag 3 von 6 – komplette Klassenarbeit (Dez 2026); Aufgaben kommen aus shared/kt.js */
+const {F,card,tip}=H;
+const D=2;
+window.LESSON={slug:'kt-tag3',title:'Tag 3 · Klassenarbeit',kicker:'Klassenarbeit-Training · Tag 3 von 6',fr:'Teil A–H · Punkte und Note',icon:'📝',color:'#a16207',testN:6,
+ intro:'Das ist die <b>Klassenarbeit von Tag 3</b> (ca. 30–40 Minuten, alles in dieser App lösbar). Sie enthält alle wichtigen Themen: simple present, present progressive, simple past, going to, as … as / than und die Steigerung. Am Ende siehst du <b>Punkte und Note</b>. Vorher kannst du unten kurz die Themen wiederholen.<div class="toolbar center" style="margin-top:12px"><a class="btn green big" href="../training/#mini-kt-6-tage__kt-tag3">📝 Klassenarbeit Tag 3 starten</a></div>'};
+window.CHAPTERS=KT.chapters(D);
+window.TEST_EX=KT.day(D);
+H.setRun({present:2,progressive:2,past:2,pastneg:2,goingto:2,asas:2,steigerung:2,mix:2},{});
+H.setIntro(KT.intro(D,window.TEST_EX.length));
+
+})();
+window.HUBCAP("kt-tag3");
+(function(){
+/* Klassenarbeit-Training: Tag 4 von 6 – komplette Klassenarbeit (Dez 2026); Aufgaben kommen aus shared/kt.js */
+const {F,card,tip}=H;
+const D=3;
+window.LESSON={slug:'kt-tag4',title:'Tag 4 · Klassenarbeit',kicker:'Klassenarbeit-Training · Tag 4 von 6',fr:'Teil A–H · Punkte und Note',icon:'📝',color:'#15803d',testN:6,
+ intro:'Das ist die <b>Klassenarbeit von Tag 4</b> (ca. 30–40 Minuten, alles in dieser App lösbar). Sie enthält alle wichtigen Themen: simple present, present progressive, simple past, going to, as … as / than und die Steigerung. Am Ende siehst du <b>Punkte und Note</b>. Vorher kannst du unten kurz die Themen wiederholen.<div class="toolbar center" style="margin-top:12px"><a class="btn green big" href="../training/#mini-kt-6-tage__kt-tag4">📝 Klassenarbeit Tag 4 starten</a></div>'};
+window.CHAPTERS=KT.chapters(D);
+window.TEST_EX=KT.day(D);
+H.setRun({present:2,progressive:2,past:2,pastneg:2,goingto:2,asas:2,steigerung:2,mix:2},{});
+H.setIntro(KT.intro(D,window.TEST_EX.length));
+
+})();
+window.HUBCAP("kt-tag4");
+(function(){
+/* Klassenarbeit-Training: Tag 5 von 6 – komplette Klassenarbeit (Dez 2026); Aufgaben kommen aus shared/kt.js */
+const {F,card,tip}=H;
+const D=4;
+window.LESSON={slug:'kt-tag5',title:'Tag 5 · Klassenarbeit',kicker:'Klassenarbeit-Training · Tag 5 von 6',fr:'Teil A–H · Punkte und Note',icon:'📝',color:'#0e7490',testN:6,
+ intro:'Das ist die <b>Klassenarbeit von Tag 5</b> (ca. 30–40 Minuten, alles in dieser App lösbar). Sie enthält alle wichtigen Themen: simple present, present progressive, simple past, going to, as … as / than und die Steigerung. Am Ende siehst du <b>Punkte und Note</b>. Vorher kannst du unten kurz die Themen wiederholen.<div class="toolbar center" style="margin-top:12px"><a class="btn green big" href="../training/#mini-kt-6-tage__kt-tag5">📝 Klassenarbeit Tag 5 starten</a></div>'};
+window.CHAPTERS=KT.chapters(D);
+window.TEST_EX=KT.day(D);
+H.setRun({present:2,progressive:2,past:2,pastneg:2,goingto:2,asas:2,steigerung:2,mix:2},{});
+H.setIntro(KT.intro(D,window.TEST_EX.length));
+
+})();
+window.HUBCAP("kt-tag5");
+(function(){
+/* Klassenarbeit-Training: Tag 6 von 6 – komplette Klassenarbeit (Dez 2026); Aufgaben kommen aus shared/kt.js */
+const {F,card,tip}=H;
+const D=5;
+window.LESSON={slug:'kt-tag6',title:'Tag 6 · Klassenarbeit',kicker:'Klassenarbeit-Training · Tag 6 von 6',fr:'Teil A–H · Punkte und Note',icon:'📝',color:'#6d28d9',testN:6,
+ intro:'Das ist die <b>Klassenarbeit von Tag 6</b> (ca. 30–40 Minuten, alles in dieser App lösbar). Sie enthält alle wichtigen Themen: simple present, present progressive, simple past, going to, as … as / than und die Steigerung. Am Ende siehst du <b>Punkte und Note</b>. Vorher kannst du unten kurz die Themen wiederholen.<div class="toolbar center" style="margin-top:12px"><a class="btn green big" href="../training/#mini-kt-6-tage__kt-tag6">📝 Klassenarbeit Tag 6 starten</a></div>'};
+window.CHAPTERS=KT.chapters(D);
+window.TEST_EX=KT.day(D);
+H.setRun({present:2,progressive:2,past:2,pastneg:2,goingto:2,asas:2,steigerung:2,mix:2},{});
+H.setIntro(KT.intro(D,window.TEST_EX.length));
+
+})();
+window.HUBCAP("kt-tag6");
+/* <<< Klassenarbeit-Training */
 (function(){var W=window,ALL=[],TR={};W.HUB_WRITERS={};W.HUB_ORDER.forEach(function(slug){var h=W.HUBL[slug];Object.assign(TR,h.TR);Object.assign(W.HUB_WRITERS,h.WR);
  var tag=function(e){e._slug=slug;e._L=h.L;if(e.ref)e.ref=slug+':'+e.ref;};
  h.C.forEach(function(c){c.lid=c.id;c.id=slug+':'+c.id;c.slug=slug;c.c=c.c||h.L.color;c.ex.forEach(tag);ALL.push(c);});

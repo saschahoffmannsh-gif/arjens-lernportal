@@ -1095,3 +1095,4 @@ button.wk-w:active{transform:scale(.96)}.wk-w.used{text-decoration:line-through;
 .wk-in.act{border-bottom-color:#f59e0b;background:#fef3c7;box-shadow:0 0 0 2px #fde68a}
 .wk-pairs{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 6px;align-items:center;margin:4px 0}.wk-pairs .ar{color:#94a3b8;font-weight:800}
 .wk-scale{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}.wk-scale span{background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:4px 8px;font-weight:800;text-align:center}.wk-scale small{display:block;font-weight:600;color:var(--muted);font-size:.75rem}
+.tagelist{display:grid;gap:10px;margin:8px 0}.tagelist .ov-probe{margin:0}.tagelist .tag-fertig{border-top-color:#16a34a}

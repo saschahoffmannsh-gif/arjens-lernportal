@@ -16,7 +16,7 @@ const CHECK=(PKG&&PKG.checkliste)||[];const CKEY=!PKG||PKG.id===(PK.firstKA()||P
 const PLAN=(PKG&&PKG.lernplan)||[];
 const ck=get(CKEY)||{};
 const TRN=window.TR;
-function trainHTML(){if(!TRN)return '';if(PKG&&PKG.probe&&PKG.probe.typ==='mini')return miniHTML();if(PKG&&!PKG.probe)return '';const pr=TRN.probes().filter(e=>!PKG||(e.pkg||PK.firstKA())===PKG.id);const last=pr[pr.length-1];const best=pr.reduce((a,p)=>!a||p.total>a.total?p:a,null);
+function trainHTML(){if(!TRN)return '';if(PKG&&PKG.tage)return tageHTML();if(PKG&&PKG.probe&&PKG.probe.typ==='mini')return miniHTML();if(PKG&&!PKG.probe)return '';const pr=TRN.probes().filter(e=>!PKG||(e.pkg||PK.firstKA())===PKG.id);const last=pr[pr.length-1];const best=pr.reduce((a,p)=>!a||p.total>a.total?p:a,null);
  const G=(window.GAMECAT||[{id:'etre',ic:'⚡',t:'être-Blitz',c:'#ea580c',sub:'Wer? → être-Form'},{id:'artikel',ic:'🧺',t:'Artikel-Sortierer',c:'#0d9488',sub:'le / la / l’ / les · un / une / des'},{id:'lego',ic:'🧱',t:'Endungs-Lego',c:'#16a34a',sub:'-e, -es, -ons … + appeler'}]).map(g=>[g.id,g.ic,g.t,g.c,g.sub]);
  return `<div class="section-title"><div class="bar"></div><h2>📝 Probe-Klassenarbeit</h2></div>
  <a class="ov-probe tap" href="${R}training/#probe"><span class="op-paper"><b>1<sup>er</sup> contrôle</b><i></i><i></i><i></i><span class="op-grade">${last?last.grade:'?'}</span></span><span class="op-b"><b>Wie die echte Arbeit · 45 Min.</b><small>A Hören · B Vokabeln · C être · D Artikel · E Verben · F Text – mit Punkten und Note (1–6). Jedes Mal neue Aufgaben.</small>
@@ -24,6 +24,13 @@ function trainHTML(){if(!TRN)return '';if(PKG&&PKG.probe&&PKG.probe.typ==='mini'
  ${PKG&&!PKG.spiele?'':`<div class="section-title"><div class="bar"></div><h2>🎮 Spiele</h2><span class="sct-n">${G.length} Spiele · je 1–2 Minuten</span></div>
  <div class="glist">${G.map(g=>{const b=TRN.gameBest(g[0]);return `<a class="gtile tap" href="${R}training/#spiel-${g[0]}" style="--c:${g[3]}"><span class="gt-ic">${g[1]}</span><span class="gt-b"><b>${g[2]}</b><small class="gt-sub">${g[4]}</small><small class="gt-best">🏆 ${b.best}</small></span></a>`;}).join('')}</div>
  <p class="legend">Spiele sind zum Üben zwischendurch – sie ersetzen die Lektionen nicht.</p>`}`;}
+/* Klassenarbeit-Training: ein Tile je Tag (Tag 1 … n), Reihenfolge sichtbar, nichts gesperrt */
+function tageHTML(){const T=PKG.tage;let last=null;
+ return `<div class="section-title"><div class="bar"></div><h2>📝 Die Klassenarbeiten: ein Tag – eine Arbeit</h2><span class="sct-n">${T.length} Tage</span></div>
+ <div class="tagelist">${T.map((t,i)=>{const p=PK.get(PKG.id+'__'+t.slug);const r=PK.probe(p);const pc=r&&r.n?r.last.pct:null;const st=pc==null?'offen':pc>=80?'fertig':'arbeit';
+  return `<a class="ov-probe ov-mini tap tag-${st}" href="${R}training/#mini-${PKG.id}__${t.slug}"><span class="pk-ring" style="--p:${pc||0};--rc:${pc!=null&&pc>=80?'#16a34a':'#0d9488'}"><b>${pc==null?'?':pc+'<small>%</small>'}</b></span><span class="op-b"><b>${t.name} · ${t.n} Aufgaben · ca. ${t.min||40} Min.</b><small>${esc0(t.lbl||'')}</small>
+  <small class="op-last">${r&&r.n?`Zuletzt: ${r.last.pct} % · Note ${r.last.grade}${r.n>1?` · bestes: ${r.best.pct} %`:''} · ${r.n}× geschrieben`:(i===0?'Hier fängst du an.':'Noch nicht geschrieben – am besten nach dem vorigen Tag.')}</small></span></a>`;}).join('')}</div>
+ <p class="legend">Jeder Tag ist eine komplette Klassenarbeit mit anderen Aufgaben. Ziel: mindestens 80 %. Die Reihenfolge ist nur ein Vorschlag – nichts ist gesperrt.</p>`;}
 function miniHTML(){const r=PK.probe(PKG);const n=PKG.probe.n||10;const p=r&&r.n?r.last.pct:null;
  return `<div class="section-title"><div class="bar"></div><h2>🧪 ${PKG.probe.name||(PKG.probe.sec?'Probearbeit':'Mini-Probearbeit')}</h2></div>
  <a class="ov-probe ov-mini tap" href="${R}training/#mini-${PKG.id}"><span class="pk-ring" style="--p:${p||0};--rc:#0d9488"><b>${p==null?'?':p+'<small>%</small>'}</b></span><span class="op-b"><b>${PKG.probe.name||(PKG.probe.sec?'Probearbeit':'Mini-Probearbeit')} · ${n} Aufgaben · ca. ${PKG.probe.min?PKG.probe.min:PKG.fach==='francais'?Math.max(10,Math.round(n*0.9/5)*5):10} Min.</b><small>${PKG.probe.lbl?esc0(PKG.probe.lbl):'Gemischte Aufgaben aus allen Lektionen dieses Pakets'} – mit Prozent und Note (Orientierung).</small>
@@ -96,7 +103,7 @@ function berichtHTML(data){let h='';
  return h;}
 {const h=`<div class="section-title" id="bericht"><div class="bar"></div><h2>📊 Bericht für Eltern</h2></div><div class="card rp-tile"><p class="legend">Zeigt pro Kapitel: Durchgänge, Bestwert, wie viel beim <b>ersten Versuch</b> richtig war, Übungszeit und die häufigsten Fehler. Die Daten werden zentral gespeichert (nur Vorname, keine Anmeldung).</p><button class="btn" id="rpBtn">📊 Bericht anzeigen</button><div id="rpOut"></div></div>`;
 $("#ovBericht").innerHTML=h;}
-function trainingHTML(d){const ev=((d&&d.events)||[]).filter(e=>e.kind==='probe_end'||e.kind==='game_end'||e.kind==='mini_end').filter(e=>!PKG||e.kind==='game_end'||(e.kind==='mini_end'?e.pkg===PKG.id:(e.pkg||PK.firstKA())===PKG.id)); // ältere Einträge (Fehlerkiste/Mission, entfernt) werden ignoriert
+function trainingHTML(d){const ev=((d&&d.events)||[]).filter(e=>e.kind==='probe_end'||e.kind==='game_end'||e.kind==='mini_end').filter(e=>!PKG||e.kind==='game_end'||(e.kind==='mini_end'?(e.pkg===PKG.id||String(e.pkg).indexOf(PKG.id+'__')===0):(e.pkg||PK.firstKA())===PKG.id)); // ältere Einträge (Fehlerkiste/Mission, entfernt) werden ignoriert
  let h=`<div class="card rp-l"><h3>🎯 ${PKG&&PKG.probe&&PKG.probe.typ==='mini'?'Mini-Probearbeit':'Probe-Arbeit'} & Spiele <span class="legend">(${d?d.src:'lokal'}, ${ev.length} Einträge)</span></h3>`;
  // Probe
  const pr=ev.filter(e=>e.kind==='probe_end');

@@ -25,9 +25,9 @@ function pick(pkg){if(pkg.probe&&pkg.probe.per)return pickPer(pkg);const n=(pkg.
 HUB.views.mini=function(id){const pkg=PK.get(id);const h=$('#hubTitle');
  if(!pkg||!pkg.probe||pkg.probe.typ!=='mini'){M().innerHTML=`<div class="card"><p>Diese Mini-Probearbeit gibt es nicht.</p><a class="btn" href="../">Zurück</a></div>`;return;}
  const NM=pkg.probe.name||(pkg.probe.sec?'Probearbeit':'Mini-Probearbeit');if(h)h.textContent=NM;document.title=NM+' – '+pkg.titel+' · Arjens Lernportal';
- const back=document.querySelector('.topbar .back');if(back)back.setAttribute('href','../'+pkg.id+'/');
+ const back=document.querySelector('.topbar .back');if(back)back.setAttribute('href','../'+(pkg.base||pkg.id)+'/');
  const r=PK.probe(pkg)||{n:0};const n=(pkg.probe&&pkg.probe.n)||10;const L=PK.lessons(pkg);
- M().innerHTML=`<div class="crumb"><a class="btn ghost small" href="../${pkg.id}/">← ${esc(pkg.titel)}</a><span class="crumb-n">${NM}</span></div>
+ M().innerHTML=`<div class="crumb"><a class="btn ghost small" href="../${pkg.base||pkg.id}/">← ${esc(pkg.titel)}</a><span class="crumb-n">${NM}</span></div>
  <section class="mini-hero">${ring(r.n?r.last.pct:null,'#0d9488')}<div><div class="ov-k">🧪 ${NM} · ${PK.fmtDate(pkg)}</div><h1>${esc(pkg.titel)}</h1>
  <p>${n} gemischte Aufgaben ${pkg.probe.lbl?'aus: '+esc(pkg.probe.lbl):'aus '+(L.length===1?'der Lektion':'den '+L.length+' Lektionen')+' dieses Pakets'}. Gezählt wird der erste Versuch. Am Ende siehst du Prozent und Note (Orientierung).</p>
  <p class="legend">${r.n?`Zuletzt: <b>${r.last.pct} %</b> · Note ${r.last.grade}${r.n>1?` · bestes Ergebnis: ${r.best.pct} %`:''} · ${r.n}× geschrieben`:'Noch nicht geschrieben.'}</p></div></section>
@@ -48,6 +48,6 @@ HUB.result=(S,x)=>{if(S.mode!=='mini')return prevRes?prevRes(S,x):null;const pkg
  return `<div class="ex-wrap"><div class="ex-card result fade"><div class="mini-kick">${(pkg.probe&&pkg.probe.name||"MINI-PROBEARBEIT").toUpperCase()} · ${esc(pkg.titel)}</div>
  <div class="mini-res">${ring(pct,pct>=67?'#16a34a':pct>=50?'#f59e0b':'#dc2626')}<div><div class="score">${x.pts} / ${x.max} Punkte</div><div class="score-sub">Note ${grade} (Orientierung) · ${msg}</div></div></div>
  ${wrong.length?`<div class="review"><h3>📌 Das solltest du noch einmal üben</h3>${Object.values(by).map(b=>{const c=CH[b.full];return `<div class="it"><div class="t"><b>${c?c.icon+' '+c.title:esc(b.ch)}</b><br><span class="legend">${b.L?esc(b.L.title):''} · ${b.n} Fehler</span></div><a class="btn small" href="../${b.s}/#k=${b.ch}">📘 Zur Erklärung</a></div>`;}).join('')}</div>`:'<div class="tip" style="margin-top:16px"><span class="tip-ic">🎉</span><div>Alles richtig – parfait!</div></div>'}
- <div class="toolbar center"><button class="btn" id="miniAgain">↻ Neue ${pkg.probe&&pkg.probe.name||"Mini-Probearbeit"}</button><a class="btn ghost" href="../${pkg.id}/">Zurück zum Paket</a></div></div></div>`;};
+ <div class="toolbar center"><button class="btn" id="miniAgain">↻ Neue ${pkg.probe&&pkg.probe.name||"Mini-Probearbeit"}</button><a class="btn ghost" href="../${pkg.base||pkg.id}/">Zurück zum Paket</a></div></div></div>`;};
 const prevMounted=HUB.mounted;HUB.mounted=S=>{if(S.mode==='mini'){const b=$('#miniAgain');if(b)b.onclick=()=>HUB.E.go('mini',S.cfg.pkg);return;}if(prevMounted)prevMounted(S);};
 })();
