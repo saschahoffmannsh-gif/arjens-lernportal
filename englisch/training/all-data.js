@@ -1951,6 +1951,1460 @@ window.CT2&&window.CT2.fix();
 })();
 window.HUBCAP("ct2-schreiben");
 /* <<< Class Test 2 */
+/* >>> Klassenarbeit-Vorbereitung (Dez 2026) */
+(function(){
+/* Lektion: simple present – Fragen, Kurzantworten, Verneinung, 3. Person -s (Klassenarbeit-Vorbereitung, Dez 2026) */
+const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
+const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
+const {tf,tap}=GX;const B=BX;const {badS3,s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
+const E=e=>`<span class="big-ic">${e}</span>`;
+window.LESSON={slug:'ws-present',title:'simple present: Fragen, Antworten, Verneinung',kicker:'Klassenarbeit-Vorbereitung · Gegenwart',fr:'Do you …? · Does he …? · I don’t · she doesn’t · he plays',icon:'🔁',color:'#0f766e',testN:8,
+ intro:'Das <b>simple present</b> benutzt du für Dinge, die du <b>regelmäßig</b> tust oder die <b>immer</b> stimmen (<i>What time do you get up? – I get up at seven.</i>). Du übst das <b>-s bei he / she / it</b>, die <b>Verneinung</b> mit <b>don’t / doesn’t</b>, <b>Fragen</b> mit <b>Do / Does</b>, <b>Kurzantworten</b> und <b>Fragewörter</b>.'};
+/* Satzmuster: [Subjekt, Grundform, Rest] */
+const R=[['Ty','play','football on Saturdays'],['Lily','watch','TV in the evening'],['Karam','go','to school by bus'],['my mum','work','in a hospital'],['the girls','eat','lunch in the canteen'],['Ruby','study','English every day'],['my cat','sleep','on the sofa'],['my brother','have','a shower in the morning'],['Mr Eaton','teach','maths on Mondays'],['they','live','in London'],['Ava','cry','at sad films'],['my dad','wash','the car on Saturdays'],['Josh','fix','bikes for his friends'],['Olivia','try','new food'],['my parents','drive','to work'],['Mrs Kwan','read','the newspaper at breakfast'],['you','do','your homework after school'],['we','walk','to the park on Sundays'],['the bus','stop','at the corner'],['Ryan','listen','to music on the bus']];
+const RQ=R.filter(r=>!['I'].includes(r[0]));
+const stm=r=>`${cap(r[0])} ${is3(r[0])?s3(r[1]):r[1]} ${r[2]}.`;
+const neg=r=>`${cap(r[0])} ${is3(r[0])?'doesn’t':'don’t'} ${r[1]} ${r[2]}.`;
+const que=r=>`${is3(r[0])?'Does':'Do'} ${r[0]} ${r[1]} ${r[2]}?`;
+const qpr=n=>n==='you'?'I':pron(n);
+const shortYes=r=>`Yes, ${qpr(r[0])} ${is3(r[0])?'does':'do'}.`;
+const shortNo=r=>`No, ${qpr(r[0])} ${is3(r[0])?'doesn’t':'don’t'}.`;
+const VS=['play','watch','go','do','have','try','study','fix','wash','stay','carry','miss','teach','cry','push','buy','fly','relax','finish','pass'];
+const SW={play:'normal',stay:'normal',buy:'normal',relax:'-x → -es',watch:'-ch → -es',go:'-o → -es',do:'-o → -es',wash:'-sh → -es',fix:'-x → -es',miss:'-s → -es',teach:'-ch → -es',push:'-sh → -es',finish:'-sh → -es',pass:'-ss → -es',try:'Konsonant + y → -ies',study:'Konsonant + y → -ies',carry:'Konsonant + y → -ies',cry:'Konsonant + y → -ies',fly:'Konsonant + y → -ies',have:'unregelmäßig: has'};
+const S3WHY=v=>`${v} → <b>${s3(v)}</b> (${SW[v]||'+ s'}).`;
+window.CHAPTERS=[
+/* 1 – 3. Person -s */
+{id:'regel-s',kind:'Regel',icon:'🐍',title:'he, she, it – das s muss mit!',sub:'plays · watches · tries · goes · has',lv:1,
+html:card('Wann brauchst du das -s?','🐍','<p>Im <b>simple present</b> bleibt das Verb gleich – <b>nur bei he / she / it</b> (und bei einem Namen oder einer einzelnen Sache) kommt ein <b>-s</b> dazu:</p>'+TQ([['I / you / we / they','play','I play football. · They play football.'],['he / she / it','play<b>s</b>','Ty plays football. · She plays football. · My dog plays outside.']],['Person','Verb','Beispiel']))
+ +card('So schreibst du das -s','✏️',TQ([['normal → <b>-s</b>','play – plays · stay – stays · buy – buys'],['s, sh, ch, x, o → <b>-es</b>','miss – misses · wash – washes · watch – watches · fix – fixes · go – goes · do – does'],['Konsonant + y → <b>-ies</b>','try – tries · study – studies · cry – cries · fly – flies'],['Vokal + y → nur <b>-s</b>','play – plays · enjoy – enjoys'],['Sonderfall','have – <b>has</b>']],['Regel','Beispiele']))
+ +attn('Nur <b>ein</b> Verb bekommt das -s – nie zwei: <s>He doesn’t plays.</s> → '+F('He doesn’t play.')),
+ex:[
+ mc('Welcher Satz ist richtig?',['Ty plays football on Saturdays.','Ty play football on Saturdays.','Ty plaies football on Saturdays.','Ty are playing football on Saturdays.'],'🐍 Ty = he → Verb + <b>-s</b>: plays.',{lv:1,fr:true,must:true}),
+ mc('Welcher Satz ist richtig?',['My parents drive to work.','My parents drives to work.','My parents is driving to work.','My parents driveing to work.'],'my parents = they → <b>kein -s</b>.',{lv:1,fr:true}),
+ ...VS.slice(0,16).map((v,i)=>gapw('Schreibe die Form für he / she / it (simple present).',`She … : ${v} → She {0}`,[[s3(v)]],S3WHY(v),{lv:i<6?1:2,must:i===0})),
+ seg('Welche -s-Regel gilt?',['+ s','+ es','y → ies'],[['play','+ s'],['watch','+ es'],['try','y → ies'],['go','+ es'],['study','y → ies'],['stay','+ s'],['fix','+ es'],['buy','+ s']],'Konsonant + y → ies · s / sh / ch / x / o → es · sonst nur s.',{lv:2}),
+ gapw('Setze das Verb richtig ein.','Karam {0} (go) to school by bus, but his sisters {1} (walk).',[['goes'],['walk']],'Karam = he → goes · his sisters = they → walk.',{lv:2}),
+ gapw('Setze das Verb richtig ein.','My mum {0} (have) a shower in the morning and my dad {1} (have) a bath in the evening.',[['has'],['has']],'have → <b>has</b> bei he / she / it.',{lv:2}),
+ gapw('Setze das Verb richtig ein.','Lily {0} (study) English and she {1} (enjoy) it.',[['studies'],['enjoys']],'study → studies · enjoy (Vokal + y) → enjoys.',{lv:3}),
+ wr('Übersetze: <b>Sie schaut jeden Abend fern.</b>',B('She watches TV every evening.','She watches TV every night.'),'she → watch<b>es</b>.',{lv:2}),
+ wr('Übersetze: <b>Er geht nach der Schule nach Hause.</b>',B('He goes home after school.'),'he → go<b>es</b>.',{lv:2}),
+]},
+/* 2 – Verneinung */
+{id:'verneinung',kind:'Regel',icon:'🚫',title:'Verneinung: don’t und doesn’t',sub:'I don’t like fish. · She doesn’t like fish.',lv:1,
+html:card('don’t oder doesn’t + Grundform','🚫','<p>Im simple present verneinst du mit <b>don’t</b> (do not) oder <b>doesn’t</b> (does not) <b>+ Grundform</b>. Das <b>-s</b> wandert dabei zu <b>does</b> – das Verb bleibt <b>ohne -s</b>.</p>'+TQ([['I / you / we / they','don’t','play','I <b>don’t</b> play football.'],['he / she / it','doesn’t','play','Ty <b>doesn’t</b> play football.']],['Person','Hilfsverb','Grundform','Beispiel']))
+ +attn(`<ul><li><s>He doesn’t plays.</s> → ${F('He doesn’t play.')}</li><li><s>She don’t like it.</s> → ${F('She doesn’t like it.')}</li><li><s>I not like fish.</s> → ${F('I don’t like fish.')}</li></ul>`),
+ex:[
+ mc('Welcher Satz ist richtig?',['Lily doesn’t watch TV in the morning.','Lily don’t watch TV in the morning.','Lily doesn’t watches TV in the morning.','Lily not watch TV in the morning.'],'she → <b>doesn’t</b> + Grundform.',{lv:1,fr:true,must:true}),
+ mc('Welcher Satz ist richtig?',['We don’t go to school on Sundays.','We doesn’t go to school on Sundays.','We don’t goes to school on Sundays.','We no go to school on Sundays.'],'we → <b>don’t</b> + Grundform.',{lv:1,fr:true}),
+ ...pickN(R,10,3).map((r,i)=>wr(`Verneine den Satz: <i>${stm(r)}</i>`,B(neg(r),neg(r).replace('doesn’t','does not').replace('don’t','do not')),`${is3(r[0])?'he / she / it → <b>doesn’t</b>':'I / you / we / they → <b>don’t</b>'} + Grundform <b>${r[1]}</b> (ohne -s).`,{lv:i<4?2:3,must:i===0})),
+ ...pickN(R,6,9).map(r=>gap('Wähle: don’t oder doesn’t?',`${cap(r[0])} {0} ${r[1]} ${r[2]}.`,[is3(r[0])?['doesn’t','don’t','isn’t']:['don’t','doesn’t','isn’t']],`${r[0]} = ${pron(r[0])} → <b>${is3(r[0])?'doesn’t':'don’t'}</b>.`,{lv:1})),
+ gapw('Verneine mit der richtigen Form.','My cat {0} (not / like) fish. My friends {1} (not / like) cats either.',[['doesn’t like','does not like'],['don’t like','do not like']],'my cat = it → doesn’t like · my friends = they → don’t like.',{lv:3}),
+ wr('Übersetze: <b>Ich schaue abends nicht fern.</b>',B('I don’t watch TV in the evening.','I don’t watch TV in the evenings.','I don’t watch TV at night.'),'I → <b>don’t</b> watch.',{lv:2}),
+ wr('Übersetze: <b>Er isst keinen Fisch.</b>',B('He doesn’t eat fish.'),'he → <b>doesn’t</b> eat (ohne -s).',{lv:2}),
+ wr('Übersetze: <b>Wir haben samstags keine Schule.</b>',B('We don’t have school on Saturdays.','We don’t have school on Saturday.'),'we → <b>don’t</b> have.',{lv:2}),
+]},
+/* 3 – Fragen und Kurzantworten */
+{id:'fragen',kind:'Regel ★★',icon:'❓',title:'Fragen mit Do / Does und Kurzantworten',sub:'Does Ty play football? – Yes, he does. / No, he doesn’t.',lv:2,
+html:card('Do oder Does an den Anfang','❓','<p>Im simple present fragst du mit <b>Do</b> (I / you / we / they) oder <b>Does</b> (he / she / it) <b>+ Subjekt + Grundform</b>. Das Verb hat in der Frage <b>kein -s</b>.</p>'+TQ([['Do','you','play','football on Saturdays?','Yes, I <b>do</b>. / No, I <b>don’t</b>.'],['Does','Ty','play','football on Saturdays?','Yes, he <b>does</b>. / No, he <b>doesn’t</b>.']],['Hilfsverb','Subjekt','Grundform','Rest','Kurzantwort']))
+ +card('Kurzantwort = Yes / No + Pronomen + do / does','✋','<p>In der Kurzantwort wiederholst du <b>nicht das Verb</b>, nur das Hilfsverb. Aus dem Namen wird ein Pronomen: Ty → <b>he</b>, Lily → <b>she</b>, the girls → <b>they</b>, you and I → <b>we</b>.</p>')
+ +attn(`<ul><li><s>You like pizza?</s> → ${F('Do you like pizza?')}</li><li><s>Does she likes pizza?</s> → ${F('Does she like pizza?')}</li><li><s>Yes, she likes.</s> → ${F('Yes, she does.')}</li></ul>`),
+ex:[
+ mc('Welche Frage ist richtig?',['Does Ty play football on Saturdays?','Do Ty play football on Saturdays?','Does Ty plays football on Saturdays?','Ty does play football on Saturdays?'],'Ty = he → <b>Does</b> + Grundform <b>play</b>.',{lv:1,fr:true,must:true}),
+ mc('Welche Frage ist richtig?',['Do your friends live near you?','Does your friends live near you?','Do your friends lives near you?','Your friends do live near you?'],'your friends = they → <b>Do</b> + Grundform.',{lv:1,fr:true}),
+ ...pickN(RQ,10,5).map((r,i)=>wr(`Mach eine Frage daraus: <i>${stm(r)}</i>`,B(que(r)),`${is3(r[0])?'<b>Does</b>':'<b>Do</b>'} ${r[0]} <b>${r[1]}</b> …? (Verb ohne -s)`,{lv:i<4?2:3,must:i===0})),
+ ...pickN(RQ,5,11).map(r=>wr(`Antworte mit <b>Ja</b> (Kurzantwort): <i>${que(r)}</i>`,B(shortYes(r)),`${r[0]} = ${qpr(r[0])} → <b>${shortYes(r)}</b>`,{lv:2})),
+ ...pickN(RQ,5,13).map(r=>wr(`Antworte mit <b>Nein</b> (Kurzantwort): <i>${que(r)}</i>`,B(shortNo(r)),`${r[0]} = ${qpr(r[0])} → <b>${shortNo(r)}</b>`,{lv:2})),
+ seg('Welche Kurzantwort passt?',[],[['Does Lily like pizza? ✓','Yes, she does.','','',['Yes, she does.','Yes, she do.','Yes, she likes.']],['Do you play tennis? ✗','No, I don’t.','','',['No, I don’t.','No, I doesn’t.','No, I not.']],['Do the girls swim? ✓','Yes, they do.','','',['Yes, they do.','Yes, they does.','Yes, they swim.']],['Does my cat sleep a lot? ✗','No, it doesn’t.','','',['No, it doesn’t.','No, he doesn’t.','No, it don’t.']]],'Kurzantwort = Yes / No + Pronomen + do / does (don’t / doesn’t).',{lv:2}),
+ gap('Do oder Does?','{0} your brother like football? – Yes, he {1}.',[['Does','Do','Is'],['does','do','likes']],'your brother = he → <b>Does</b> … – Yes, he <b>does</b>.',{lv:2}),
+ gap('Do oder Does?','{0} you and your friends play football? – Yes, we {1}.',[['Do','Does','Are'],['do','does','play']],'you and your friends = we → <b>Do</b> … – Yes, we <b>do</b>.',{lv:2}),
+]},
+/* 4 – Fragewörter */
+{id:'fragewoerter',kind:'Regel',icon:'🔎',title:'Fragewörter: What time …? Where …? Why …?',sub:'What time do you get up on weekdays?',lv:2,
+html:card('Fragewort + do / does + Subjekt + Grundform','🔎','<p>Mit einem Fragewort stellst du <b>offene</b> Fragen. Das Fragewort steht <b>ganz vorne</b>, dann kommt wieder <b>do / does</b>:</p>'+TQ([['What time','do','you','get up on weekdays?','I get up at seven o’clock.'],['Where','does','Lily','eat lunch?','She eats lunch in the canteen.'],['Why','do','you','study English?','Because I want to travel.']],['Fragewort','do / does','Subjekt','Rest','Antwort']))
+ +card('Wichtige Fragewörter','🗂️',TQ([['What … ?','Was?'],['What time … ?','Um wie viel Uhr?'],['Where … ?','Wo? Wohin?'],['When … ?','Wann?'],['Why … ?','Warum?'],['Who … ?','Wer? Wen?'],['How … ?','Wie?'],['How often … ?','Wie oft?']],['Englisch','Deutsch']))
+ +tip('Auf <b>Why</b>-Fragen antwortest du meistens mit <b>Because …</b> (weil …).','💡'),
+ex:[
+ mt('Was gehört zusammen?',[['What time …?','Um wie viel Uhr …?'],['Where …?','Wo / Wohin …?'],['Why …?','Warum …?'],['How often …?','Wie oft …?'],['Who …?','Wer / Wen …?']],'Fragewörter sicher kennen.',{lv:1}),
+ gap('Wähle das passende Fragewort.','{0} do you eat lunch? – In the canteen.',[['Where','When','Why']],'Ort → <b>Where</b>.',{lv:1}),
+ gap('Wähle das passende Fragewort.','{0} do you get up on weekdays? – At half past six.',[['What time','Where','Who']],'Uhrzeit → <b>What time</b>.',{lv:1}),
+ gap('Wähle das passende Fragewort.','{0} do you study English? – Because I want to travel.',[['Why','What','How often']],'Grund (Because …) → <b>Why</b>.',{lv:1}),
+ gap('Wähle das passende Fragewort.','{0} do you go shopping? – Twice a week.',[['How often','Where','Who']],'„zweimal pro Woche“ → <b>How often</b>.',{lv:2}),
+ gap('Wähle das passende Fragewort.','{0} does Ty relax in the evenings? – He listens to music.',[['How','Why','Where']],'Art und Weise → <b>How</b>.',{lv:2}),
+ mc('Welche Frage ist richtig?',['What time do you get up on weekdays?','What time you get up on weekdays?','What time does you get up on weekdays?','What time do you gets up on weekdays?'],'Fragewort + <b>do</b> + you + Grundform.',{lv:2,fr:true,must:true}),
+ mc('Welche Frage ist richtig?',['Where does Lily eat lunch?','Where do Lily eat lunch?','Where does Lily eats lunch?','Where Lily eats lunch?'],'Fragewort + <b>does</b> + Lily + Grundform <b>eat</b>.',{lv:2,fr:true}),
+ ord('Bilde die Frage.',['What','do','you','do','on','weekends','?'],'What do you do on weekends?',[],{lv:2}),
+ ord('Bilde die Frage.',['Where','do','you','go','shopping','?'],'Where do you go shopping?',[],{lv:2}),
+ ord('Bilde die Frage.',['What','TV','programmes','do','you','watch','?'],'What TV programmes do you watch?',[['What','TV','programs','do','you','watch','?']],{lv:2}),
+ ord('Bilde die Frage.',['Why','does','Karam','study','English','?'],'Why does Karam study English?',[],{lv:2}),
+ ord('Bilde die Frage.',['How','do','you','relax','in','the','evenings','?'],'How do you relax in the evenings?',[],{lv:3}),
+ wr('Stell die Frage: <i>Du willst wissen, was Ruby am Wochenende macht.</i>',B('What does Ruby do at the weekend?','What does Ruby do on weekends?','What does Ruby do at weekends?','What does she do at the weekend?'),'What + <b>does</b> + Ruby + <b>do</b> …?',{lv:3}),
+ wr('Stell die Frage: <i>Du fragst, wo Ty einkaufen geht.</i>',B('Where does Ty go shopping?','Where does he go shopping?'),'Where + <b>does</b> + Ty + <b>go</b> …?',{lv:3}),
+ wr('Stell die Frage: <i>Du fragst, welche Bücher oder Zeitschriften jemand liest.</i>',B('What books or magazines do you read?'),'What books or magazines + <b>do</b> you <b>read</b>?',{lv:3}),
+]},
+/* 5 – Antworten über sich selbst */
+{id:'antworten',kind:'Training',icon:'💬',title:'Antworten über dich selbst',sub:'I usually … · I never … · Because …',lv:2,
+html:card('Gute Antworten auf Fragen über dich','💬','<p>Antworte immer mit einem <b>ganzen Satz</b> im simple present. Mit <b>Häufigkeitswörtern</b> sagst du, wie oft: <b>always, usually, often, sometimes, never</b> – sie stehen <b>vor</b> dem Verb: <i>I <b>usually</b> get up at seven.</i></p>'+TQ([['What time do you get up on weekdays?','I get up at half past six.'],['Where do you eat lunch?','I eat lunch in the canteen.'],['What do you do on weekends?','I usually play football with my friends.'],['How do you relax in the evenings?','I listen to music or read a book.']],['Frage','Antwort'])),
+ex:[
+ mc('Welche Antwort passt? <i>What time do you get up on weekdays?</i>',['I get up at seven o’clock.','I got up at seven o’clock yesterday.','I’m getting up now.','I go to school by bus.'],'Frage nach der Uhrzeit, Gewohnheit → simple present: I get up at …',{lv:1,must:true}),
+ mc('Welche Antwort passt? <i>Where do you eat lunch?</i>',['In the canteen.','At half past twelve.','Because I’m hungry.','Pizza.'],'Where → Ort: <b>In the canteen.</b>',{lv:1}),
+ mc('Welche Antwort passt? <i>Why do you study English?</i>',['Because I want to talk to people from other countries.','At school.','Every day.','English is a language.'],'Why → <b>Because …</b>',{lv:1}),
+ mc('Welche Antwort passt? <i>What TV programmes do you watch?</i>',['I watch cartoons and football matches.','I watched a film yesterday.','I am watching TV now.','I like the sofa.'],'Gewohnheit → simple present.',{lv:1}),
+ mc('Welche Antwort passt? <i>How do you relax in the evenings?</i>',['I read a book or listen to music.','At home.','Yes, I do.','Because I’m tired.'],'How … → Art und Weise.',{lv:2}),
+ mc('Welche Antwort passt? <i>Where do you go shopping?</i>',['I go shopping in the town centre.','I went shopping yesterday.','I’m going shopping tomorrow.','I like shopping.'],'Gewohnheit + Ort.',{lv:2}),
+ wr('Antworte auf die Frage <i>What time do you get up on weekdays?</i> – du stehst um sieben Uhr auf.',B('I get up at seven o’clock.','I get up at seven.','I get up at 7 o’clock.','I get up at 7.','I usually get up at seven o’clock.','I usually get up at seven.','I get up at 7:00.','I get up at 7.00.'),'I <b>get up</b> at seven o’clock.',{lv:2}),
+ wr('Antworte auf die Frage <i>Where do you eat lunch?</i> – du isst in der Kantine.',B('I eat lunch in the canteen.','I eat in the canteen.','I usually eat lunch in the canteen.','I have lunch in the canteen.'),'I <b>eat</b> lunch in the canteen.',{lv:2}),
+ wr('Antworte auf die Frage <i>What do you do on weekends?</i> – du spielst Fußball mit Freunden.',B('I play football with my friends.','I usually play football with my friends.','On weekends I play football with my friends.','I play football with friends.'),'I <b>play</b> football with my friends.',{lv:2}),
+ wr('Antworte auf die Frage <i>Why do you study English?</i> – weil du nach London reisen willst.',B('Because I want to travel to London.','Because I want to go to London.','Because I want to visit London.'),'<b>Because</b> I want to travel to London.',{lv:3}),
+ wr('Antworte auf die Frage <i>Do you read books?</i> – nein, aber du liest Comics.',B('No, I don’t, but I read comics.','No, I don’t. I read comics.','No, I don’t, but I read comic books.','No, I don’t. I read comic books.'),'No, I <b>don’t</b>, but I <b>read</b> comics.',{lv:3}),
+ gap('Wo steht das Häufigkeitswort?','I {0} watch TV in the morning.',[['never','don’t','not']],'never = nie, vor dem Verb.',{lv:1}),
+ ord('Bilde den Satz.',['I','usually','get','up','at','seven','o’clock','.'],'I usually get up at seven o’clock.',[],{lv:2}),
+ ord('Bilde den Satz.',['Ty','often','plays','football','on','Saturdays','.'],'Ty often plays football on Saturdays.',[],{lv:2}),
+]},
+/* 6 – Spiele */
+{id:'spiel',kind:'Spiel',icon:'🎮',title:'Spiele: Do-oder-Does-Blitz & Chat-Interview',sub:'Verb-Memory · Do / Does · Interview mit Sam',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="race-dodoes" style="--c:#0f766e"></div><div class="wg" data-wg="race-s3" style="--c:#0f766e"></div><div class="wg" data-wg="mem-s3" style="--c:#0f766e"></div><div class="wg" data-wg="chat-sam" style="--c:#0f766e"></div>',
+ex:[seg('Schnell-Check',['Do','Does'],[['… you like fish?','Do'],['… she like fish?','Does'],['… they play?','Do']],'he / she / it → Does · sonst Do.')]},
+/* 7 – Fehlerdetektiv */
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'He play · She don’t · Does he likes · You like pizza?',lv:2,
+html:attn(`<ul><li><s>He play football.</s> → ${F('He plays football.')}</li><li><s>She don’t like it.</s> → ${F('She doesn’t like it.')}</li><li><s>Does he likes pizza?</s> → ${F('Does he like pizza?')}</li><li><s>You like pizza?</s> → ${F('Do you like pizza?')}</li><li><s>Yes, he likes.</s> → ${F('Yes, he does.')}</li></ul>`,'Die häufigsten Fehler'),
+ex:[
+ det('Finde den Fehler.','Ty [play|plays] football every Saturday.','he → <b>plays</b>.',{lv:1,must:true}),
+ det('Finde den Fehler.','My sister [don’t|doesn’t] like spiders.','she → <b>doesn’t</b>.',{lv:1}),
+ det('Finde den Fehler.','Does Lily [likes|like] pizza?','Does + <b>Grundform</b>.',{lv:2}),
+ det('Finde den Fehler.','[You like|Do you like] London?','Frage: <b>Do</b> you like …?',{lv:2}),
+ det('Finde den Fehler.','Does Karam play tennis? – Yes, he [plays|does].','Kurzantwort: <b>Yes, he does.</b>',{lv:2}),
+ det('Finde den Fehler.','He doesn’t [goes|go] to school on Sundays.','doesn’t + Grundform.',{lv:2}),
+ det('Finde den Fehler.','My parents [works|work] in London.','my parents = they → <b>work</b>.',{lv:2}),
+ det('Finde die zwei Fehler.','Lily [don’t|doesn’t] like football. She [play|plays] tennis.','she → doesn’t like · plays.',{lv:3}),
+ wr('Verbessere: <i>Does she studys English?</i>',B('Does she study English?'),'Does + Grundform <b>study</b>.',{lv:2}),
+ wr('Verbessere: <i>Where you eat lunch?</i>',B('Where do you eat lunch?'),'Where + <b>do</b> + you + eat.',{lv:2}),
+]},
+/* 8 – Hören */
+{id:'hoeren',kind:'Hören',icon:'🎧',title:'Hören: Fragen und Kurzantworten',sub:'Welche Antwort passt?',lv:2,
+html:hoer('Achte auf <b>Do / Does</b> am Anfang und auf das Hilfsverb in der Kurzantwort.'),
+ex:[
+ mc('Hör zu: Welche Kurzantwort passt?',['Yes, she does.','Yes, she is.','Yes, she do.','Yes, he does.'],'🔊 «Does Ruby play the guitar?» → <b>Yes, she does.</b>',{au:'Does Ruby play the guitar?',say:false,lv:1}),
+ mc('Hör zu: Welche Kurzantwort passt?',['No, I don’t.','No, I’m not.','No, I doesn’t.','No, I didn’t.'],'🔊 «Do you eat fish?» → <b>No, I don’t.</b>',{au:'Do you eat fish?',say:false,lv:1}),
+ mc('Hör zu: Wann steht Karam auf?',['um halb sieben','um sieben','um acht','um halb acht'],'«I get up at half past six.»',{au:[['Ty','What time do you get up on weekdays, Karam?'],['Karam','I get up at half past six.']],lv:2}),
+ mc('Hör zu: Wo isst Lily zu Mittag?',['in der Kantine','zu Hause','im Park','im Café'],'«I eat lunch in the canteen.»',{au:[['Ruby','Where do you eat lunch, Lily?'],['Lily','I eat lunch in the canteen with my friends.']],lv:2}),
+ gapw('Hör zu und ergänze.','What {0} you do on weekends? – I play {1} with my friends.',[['do'],['football']],'do · football.',{au:[['Ty','What do you do on weekends?'],['Karam','I play football with my friends.']],lv:2}),
+]},
+];
+window.TEST_EX=[
+ gapw('Setze das simple present ein.','Lily {0} (watch) TV every evening.',[['watches']],'watch → watches',{ref:'regel-s',tag:'3. Person -s'}),
+ wr('Verneine: <i>Ty plays football on Sundays.</i>',B('Ty doesn’t play football on Sundays.','Ty does not play football on Sundays.'),'doesn’t + Grundform',{ref:'verneinung',tag:'Verneinung'}),
+ wr('Mach eine Frage daraus: <i>Karam goes to school by bus.</i>',B('Does Karam go to school by bus?','Does he go to school by bus?'),'Does + go',{ref:'fragen',tag:'Frage'}),
+ wr('Antworte (✓): <i>Do your friends live in London?</i>',B('Yes, they do.'),'Yes, they do.',{ref:'fragen',tag:'Kurzantwort'}),
+ wr('Antworte (✗): <i>Does my cat like fish?</i>',B('No, it doesn’t.','No, he doesn’t.'),'No, it doesn’t.',{ref:'fragen',tag:'Kurzantwort'}),
+ gap('Wähle das Fragewort.','{0} do you get up on weekdays? – At seven.',[['What time','Where','Why']],'What time',{ref:'fragewoerter',tag:'Fragewort'}),
+ ord('Bilde die Frage.',['Where','does','Ruby','eat','lunch','?'],'Where does Ruby eat lunch?',[],{ref:'fragewoerter',tag:'Frage'}),
+ det('Finde den Fehler.','She [don’t|doesn’t] like football.','she → doesn’t',{ref:'fehler'}),
+ wr('Antworte auf die Frage <i>Why do you study English?</i> – weil du gern reist.',B('Because I like travelling.','Because I like to travel.','Because I love travelling.','Because I like traveling.','Because I want to travel.'),'Because …',{ref:'antworten',tag:'Antwort'}),
+];
+window.TEST_EX.forEach(e=>{e.sec='Teil 1 · simple present';});
+H.setRun({'regel-s':6,verneinung:6,fragen:9,fragewoerter:6,antworten:5,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'race-dodoes':{type:'race',ic:'❓',t:'Do-oder-Does-Blitz',secs:60,sub:'Wie fängt die Frage an?',q:'Wähle den Anfang:',opts:['Do','Does'],items:RQ.map(r=>({p:`… ${r[0]} ${r[1]} ${r[2]}?`,a:is3(r[0])?'Does':'Do',why:`${r[0]} = ${pron(r[0])} → ${is3(r[0])?'Does':'Do'}`}))},
+'race-s3':{type:'race',ic:'⚡',t:'-s-Blitz: Welche Form stimmt?',secs:60,sub:'Das Verb für he / she / it – richtig geschrieben?',items:VS.map(v=>({q:`<b>${v}</b> → He / she / it …`,p:v+' → ?',a:s3(v),o:badS3(v).slice(0,2),why:S3WHY(v).replace(/<[^>]+>/g,''),say:s3(v)}))},
+'mem-s3':{type:'memory',ic:'🃏',t:'Memory: Grundform ↔ he / she / it',n:6,sub:'Finde die Paare: Grundform ↔ Form mit -s.',pairs:VS.map(v=>[v,s3(v)])},
+'chat-sam':{type:'chat',ic:'💬',t:'Chat-Interview mit Sam',partner:'Sam',sub:'Sam ist neu in deiner Klasse und fragt dich aus. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
+ {them:'Hi! I’m Sam. I’m new at this school.'},
+ {task:'Frag Sam, ob er gern Fußball spielt.',opts:['Do you like football?','Does you like football?','You like football?'],why:'you → <b>Do</b> you like …?'},
+ {them:'Yes, I do. I play football every Saturday.'},
+ {task:'Frag Sam, wo er zu Mittag isst.',opts:['Where do you eat lunch?','Where you eat lunch?','Where does you eat lunch?'],why:'Where + <b>do</b> + you + Grundform.'},
+ {them:'I eat in the canteen. And you?',opts:['I eat in the canteen, too.','I eats in the canteen, too.','I am eat in the canteen, too.'],why:'I → Grundform <b>eat</b> (ohne -s).'},
+ {task:'Frag Sam, ob seine Schwester auch Fußball spielt.',opts:['Does your sister play football?','Do your sister play football?','Does your sister plays football?'],why:'your sister = she → <b>Does</b> + Grundform <b>play</b>.'},
+ {them:'No, she doesn’t. She plays the guitar.'},
+ {task:'Frag Sam, warum er Englisch lernt.',opts:['Why do you study English?','Why you study English?','Why does you study English?'],why:'Why + <b>do</b> + you + study.'},
+ {them:'Because I want to travel to London!'},
+ {them:'Do you watch TV in the evenings?',opts:['No, I don’t. I read a book.','No, I doesn’t. I read a book.','No, I not. I read a book.'],why:'Kurzantwort: <b>No, I don’t.</b>'}]}
+});
+H.setIntro({
+_lesson:{t:'simple present',was:'Das simple present sagt, was du <b>regelmäßig</b> tust oder was <b>immer</b> gilt.',warum:'Fragen, Kurzantworten und Verneinungen im simple present sind in jeder Englischarbeit dabei.',
+ schritte:['he / she / it → Verb + -s','Verneinung: don’t / doesn’t + Grundform','Frage: Do / Does + Subjekt + Grundform','Kurzantwort: Yes, I do. / No, she doesn’t.'],
+ bsp:[['What time do you get up on weekdays? – I get up at seven.','Um wie viel Uhr stehst du an Schultagen auf? – Ich stehe um sieben auf.','Ty'],['Does Ty play football? – No, he doesn’t.','Spielt Ty Fußball? – Nein.',''],['Lily doesn’t like spiders.','Lily mag keine Spinnen.','']],
+ merk:'he / she / it → s · doesn’t + Grundform · Does + Grundform',
+ fallen:[['He play football.','He plays football.','-s nicht vergessen.'],['Does she likes it?','Does she like it?','nach does: Grundform.']]},
+'regel-s':{rule:'he / she / it + Verb-s: plays · watches · tries · goes · has',t:'das -s',was:'Bei he / she / it bekommt das Verb ein -s.',schritte:[[V.b('Ty','s'),'er'],[V.b('plays','v'),'Verb + s']],bsp:[['Ty plays football on Saturdays.','Ty spielt samstags Fußball.','Ty']],merk:'he, she, it – das s muss mit!',fallen:[['He play.','He plays.','-s!'],['She watchs.','She watches.','ch → es']]},
+verneinung:{rule:'don’t / doesn’t + Grundform',t:'Verneinung',was:'Mit don’t / doesn’t verneinst du im simple present.',schritte:[[V.b('doesn’t','v'),'Hilfsverb'],[V.b('play','v'),'Grundform (ohne -s)']],bsp:[['Lily doesn’t like spiders.','Lily mag keine Spinnen.','']],merk:'doesn’t + Grundform',fallen:[['She doesn’t likes.','She doesn’t like.','Grundform.']]},
+fragen:{rule:'Do / Does + Subjekt + Grundform? – Yes, I do. / No, he doesn’t.',t:'Fragen und Kurzantworten',was:'So fragst du und antwortest kurz.',schritte:[[V.b('Does','v'),'Do / Does'],[V.b('Ty','s'),'Subjekt'],[V.b('play','v'),'Grundform']],bsp:[['Does Ty play football? – Yes, he does.','Spielt Ty Fußball? – Ja.','']],merk:'Kurzantwort: Pronomen + do / does',fallen:[['You like pizza?','Do you like pizza?','Do fehlt.'],['Yes, he plays.','Yes, he does.','Kurzantwort.']]},
+fragewoerter:{rule:'Fragewort + do / does + Subjekt + Grundform',t:'Fragewörter',was:'What, where, when, why, who, how, what time, how often.',schritte:[[E('🔎'),'Fragewort'],[V.b('do / does','v'),'Hilfsverb'],[V.b('you','s'),'Subjekt'],[V.b('get up','v'),'Grundform']],bsp:[['What time do you get up on weekdays?','Um wie viel Uhr stehst du an Schultagen auf?','Ty']],merk:'Fragewort + do / does + Grundform',fallen:[['Where you eat lunch?','Where do you eat lunch?','do fehlt.']]},
+antworten:{rule:'Ganze Sätze im simple present · always, usually, often, sometimes, never vor dem Verb',t:'Antworten',was:'Gute Antworten über dich selbst.',schritte:['Frage lesen','Zeitform erkennen','ganzen Satz schreiben'],merk:'Why? → Because …'},
+spiel:{rule:'Do-oder-Does-Blitz · -s-Blitz · Memory · Chat',t:'Spiele',was:'Vier Spiele zum simple present.',schritte:['Start','spielen','Rekord knacken 🏆'],merk:'Do / Does blitzschnell'},
+fehler:{rule:'plays · doesn’t · Does + Grundform · Do you …? · Yes, he does.',t:'Fehlerdetektiv',was:'Typische Fehler finden.',schritte:['lesen','Fehler antippen','prüfen'],merk:'Hilfsverb statt Vollverb in der Kurzantwort'},
+hoeren:{rule:'Do / Does am Anfang · Hilfsverb in der Kurzantwort',t:'Hören',was:'Fragen und Antworten hören.',schritte:[[E('🔊'),'anhören'],[E('✅'),'antworten']],merk:'Genau auf Do / Does hören!'}
+});
+window.CT2&&window.CT2.fix();
+
+})();
+window.HUBCAP("ws-present");
+(function(){
+/* Lektion: present progressive – -ing, am/is/are, Fragen, Verneinung, Szene beschreiben (Klassenarbeit-Vorbereitung, Dez 2026) */
+const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
+const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
+const {tf,tap}=GX;const B=BX;const {badS3,badIng,s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
+const E=e=>`<span class="big-ic">${e}</span>`;
+window.LESSON={slug:'ws-progressive',title:'present progressive: Was passiert gerade?',kicker:'Klassenarbeit-Vorbereitung · Gegenwart',fr:'is smiling · are running · sitting · Is she …? · isn’t sleeping',icon:'🎬',color:'#0369a1',testN:8,
+ intro:'Das <b>present progressive</b> sagt, was <b>gerade jetzt</b> passiert (<i>The cat is sleeping on a bench.</i>). Du übst <b>am / is / are + Verb-ing</b>, die <b>Schreibung</b> (smile → smiling, sit → sitting), <b>Fragen</b>, <b>Verneinung</b>, eine <b>Szene in Worten beschreiben</b> und den Unterschied zum <b>simple present</b>.'};
+const PL=s=>/^(you|we|they|the (girls|boys|children|birds)|my parents|two .*)$/i.test(s);
+const bePr=s=>s==='I'?'am':PL(s)?'are':'is';
+/* [Subjekt, Grundform, Rest] */
+const P=[['the girl','smile','at the camera'],['the cat','sleep','on a bench'],['a bird','walk','on the grass'],['another bird','fly','over the trees'],['a butterfly','fly','near the flowers'],['a man','walk','his dog'],['the man','drive','a car very fast'],['the children','play','football in the park'],['Ruby','sit','under a tree'],['Ty','run','to the bus stop'],['my parents','make','dinner'],['we','swim','in the lake'],['you','take','photos'],['Lily','lie','on the grass'],['the boys','get','on the bus'],['the dog','stop','at the gate'],['Karam','plan','a party'],['they','eat','ice cream'],['Ava','write','an email'],['Josh','ride','his bike to school']];
+const PQ=P.filter(r=>r[0]!=='you'&&r[0]!=='we');
+const stm=r=>`${cap(r[0])} ${bePr(r[0])} ${ing(r[1])} ${r[2]}.`;
+const neg=r=>`${cap(r[0])} ${bePr(r[0])==='are'?'aren’t':'isn’t'} ${ing(r[1])} ${r[2]}.`;
+const negL=r=>`${cap(r[0])} ${bePr(r[0])} not ${ing(r[1])} ${r[2]}.`;
+const que=r=>`${cap(bePr(r[0]))} ${r[0]} ${ing(r[1])} ${r[2]}?`;
+const yes=r=>`Yes, ${pron(r[0])} ${bePr(r[0])==='are'?'are':'is'}.`;
+const no=r=>`No, ${pron(r[0])} ${bePr(r[0])==='are'?'aren’t':'isn’t'}.`;
+const IV=['smile','sit','run','swim','lie','make','take','write','drive','ride','get','stop','plan','shop','play','fly','dance','come','eat','put','cry','have','see','tie'];
+const IR={smile:'e',make:'e',take:'e',write:'e',drive:'e',ride:'e',dance:'e',come:'e',have:'e',sit:'dbl',run:'dbl',swim:'dbl',get:'dbl',stop:'dbl',plan:'dbl',shop:'dbl',put:'dbl',lie:'ie',tie:'ie'};
+const RN={n:'normal: + ing',e:'stummes -e fällt weg',dbl:'Konsonant verdoppeln',ie:'ie → ying'};
+const rule=v=>IR[v]||'n';
+const IW=v=>`${v} → <b>${ing(v)}</b> (${RN[rule(v)]}).`;
+const SIGP='now, at the moment, right now, look!, listen!';
+window.CHAPTERS=[
+{id:'regel-ing',kind:'Regel',icon:'🎬',title:'am / is / are + Verb-ing',sub:'The cat is sleeping. · We are running. · I am reading.',lv:1,
+html:card('Was passiert gerade jetzt?','🎬','<p>Das <b>present progressive</b> brauchst du, wenn etwas <b>in diesem Moment</b> passiert – wie bei einer Live-Übertragung. Du bildest es aus <b>am / is / are + Verb mit -ing</b>:</p>'+TQ([['I','am','playing','I <b>am</b> playing.'],['he / she / it','is','playing','The cat <b>is</b> sleeping.'],['you / we / they','are','playing','The birds <b>are</b> flying.']],['Person','be','Verb-ing','Beispiel']))
+ +card('Signalwörter','🔔','<p>Diese Wörter verraten dir das present progressive: <b>now, right now, at the moment, today, Look!, Listen!</b></p>')
+ +attn(`<ul><li><s>The cat sleeping on a bench.</s> → ${F('The cat is sleeping on a bench.')} (is nicht vergessen)</li><li><s>The cat is sleeps.</s> → ${F('The cat is sleeping.')} (nach is / are: -ing, nicht -s)</li></ul>`),
+ex:[
+ mc('Welcher Satz ist richtig?',['The cat is sleeping on a bench.','The cat sleeping on a bench.','The cat is sleeps on a bench.','The cat are sleeping on a bench.'],'the cat = it → <b>is</b> + sleep<b>ing</b>.',{lv:1,fr:true,must:true}),
+ mc('Welcher Satz ist richtig?',['Two birds are flying over the trees.','Two birds is flying over the trees.','Two birds flying over the trees.','Two birds are fly over the trees.'],'two birds = they → <b>are</b> + fly<b>ing</b>.',{lv:1,fr:true}),
+ gap('Wähle am, is oder are.','I {0} reading a book right now.',[['am','is','are']],'I → <b>am</b>.',{lv:1}),
+ gap('Wähle am, is oder are.','The man {0} driving very fast.',[['is','am','are']],'the man = he → <b>is</b>.',{lv:1}),
+ gap('Wähle am, is oder are.','The children {0} playing football in the park.',[['are','is','am']],'the children = they → <b>are</b>.',{lv:1}),
+ gap('Wähle am, is oder are.','Look! My parents {0} making dinner.',[['are','is','am']],'my parents = they → <b>are</b>.',{lv:1}),
+ ...pickN(P,9,5).map((r,i)=>wr(`Schreibe den Satz im present progressive: <i>${cap(r[0])} – ${r[1]} – ${r[2]}</i>`,B(stm(r)),`${bePr(r[0])} + ${ing(r[1])}: <b>${stm(r)}</b>`,{lv:i<4?1:2,must:i===0})),
+ gapw('Ergänze die richtige Form.','Listen! Ruby {0} (play) the guitar and her brothers {1} (sing).',[['is playing'],['are singing']],'Ruby = is playing · her brothers = are singing.',{lv:2}),
+ gapw('Ergänze die richtige Form.','At the moment I {0} (write) an email, and my sister {1} (watch) TV.',[['am writing'],['is watching']],'I am writing · my sister is watching.',{lv:2}),
+ wr('Übersetze: <b>Es regnet gerade.</b>',B('It is raining.','It’s raining.','It is raining now.','It’s raining now.','It is raining at the moment.','It’s raining at the moment.','It is raining right now.','It’s raining right now.'),'It <b>is raining</b>.',{lv:2}),
+ wr('Übersetze: <b>Wir spielen gerade Fußball.</b>',B('We are playing football.','We’re playing football.','We are playing football now.','We’re playing football now.','We are playing football at the moment.','We’re playing football at the moment.','We are playing football right now.','We’re playing football right now.'),'We <b>are playing</b>.',{lv:2}),
+]},
+{id:'schreibung',kind:'Regel',icon:'✏️',title:'-ing richtig schreiben',sub:'smile → smiling · sit → sitting · lie → lying',lv:1,
+html:card('Vier Schreibregeln für -ing','✏️',TQ([['normal → + <b>ing</b>','play – playing · eat – eating · fly – flying · look – looking'],['stummes -e fällt weg','smile – smil<b>ing</b> · make – making · write – writing · drive – driving'],['kurzer Vokal + 1 Konsonant → <b>verdoppeln</b>','sit – si<b>tt</b>ing · run – ru<b>nn</b>ing · swim – swi<b>mm</b>ing · get – getting · stop – stopping'],['-ie → <b>-ying</b>','lie – lying · die – dying · tie – tying']],['Regel','Beispiele']))
+ +tip('Aufpassen: <b>see → seeing</b> (ee bleibt!), <b>play → playing</b> (y bleibt!), <b>be → being</b>.','💡'),
+ex:[
+ seg('Welche Regel gilt?',['+ ing','e fällt weg','verdoppeln','ie → ying'],[['play','+ ing'],['smile','e fällt weg'],['sit','verdoppeln'],['lie','ie → ying'],['make','e fällt weg'],['swim','verdoppeln'],['eat','+ ing'],['stop','verdoppeln']],'smile → smiling · sit → sitting · lie → lying · play → playing.',{lv:2}),
+ mc('Welche Form ist richtig?',['smiling','smileing','smilling','smiing'],'stummes -e fällt weg: <b>smiling</b>.',{lv:1,fr:true,must:true}),
+ mc('Welche Form ist richtig?',['sitting','siting','sitring','sitiing'],'sit: kurzer Vokal + t → <b>sitting</b>.',{lv:1,fr:true}),
+ mc('Welche Form ist richtig?',['running','runing','runming','runeing'],'run → ru<b>nn</b>ing.',{lv:1,fr:true}),
+ mc('Welche Form ist richtig?',['lying','lieing','liing','lyeing'],'lie → <b>lying</b>.',{lv:2,fr:true}),
+ mc('Welche Form ist richtig?',['writing','writeing','writting','wrighting'],'write → <b>writing</b> (e fällt weg).',{lv:2,fr:true}),
+ mc('Welche Form ist richtig?',['seeing','seing','seeeing','seying'],'see → <b>seeing</b> (ee bleibt).',{lv:3,fr:true}),
+ ...IV.slice(0,16).map((v,i)=>gapw('Schreibe die -ing-Form.',`${v} → {0}`,[[ing(v)]],IW(v),{lv:rule(v)==='n'?1:rule(v)==='ie'?3:2})),
+ gapw('Setze die richtige -ing-Form ein.','The girl is {0} (smile) and {1} (look) at a picnic basket.',[['smiling'],['looking']],'smile → smiling · look → looking.',{lv:2}),
+ gapw('Setze die richtige -ing-Form ein.','Ty is {0} (run) and his friends are {1} (swim) in the lake.',[['running'],['swimming']],'run → running · swim → swimming.',{lv:2}),
+ gapw('Setze die richtige -ing-Form ein.','Lily is {0} (lie) on the grass and Ava is {1} (sit) next to her.',[['lying'],['sitting']],'lie → lying · sit → sitting.',{lv:3}),
+]},
+{id:'fragen',kind:'Regel ★★',icon:'❓',title:'Fragen, Kurzantworten & Verneinung',sub:'Is she smiling? – Yes, she is. · They aren’t sleeping.',lv:2,
+html:card('Frage: be nach vorne','❓','<p>Im present progressive ziehst du <b>am / is / are</b> an den Satzanfang – <b>kein do / does!</b></p>'+TQ([['Is','the cat','sleeping on a bench?','Yes, it <b>is</b>. / No, it <b>isn’t</b>.'],['Are','the birds','flying?','Yes, they <b>are</b>. / No, they <b>aren’t</b>.'],['Am','I','talking too loudly?','Yes, you <b>are</b>. / No, you <b>aren’t</b>.']],['be','Subjekt','Verb-ing','Kurzantwort']))
+ +card('Verneinung: not hinter be','🚫','<p>Du setzt <b>not</b> hinter <b>am / is / are</b>: <i>I’m not · he <b>isn’t</b> · they <b>aren’t</b></i> sleeping.</p>')
+ +card('Fragewörter','🔎','<p>Fragewort vorne, dann be: <i>What <b>is</b> the man doing? – Where <b>are</b> the birds flying? – Who <b>is</b> she talking to?</i></p>')
+ +attn(`<ul><li><s>Does the cat sleeping?</s> → ${F('Is the cat sleeping?')}</li><li><s>The cat doesn’t sleeping.</s> → ${F('The cat isn’t sleeping.')}</li><li><s>Yes, it sleeps.</s> → ${F('Yes, it is.')}</li></ul>`),
+ex:[
+ mc('Welche Frage ist richtig?',['Is the cat sleeping on a bench?','Does the cat sleeping on a bench?','Is the cat sleeps on a bench?','The cat is sleeping on a bench?'],'<b>Is</b> + Subjekt + Verb-ing.',{lv:1,fr:true,must:true}),
+ mc('Welche Verneinung ist richtig?',['The birds aren’t flying.','The birds don’t flying.','The birds not flying.','The birds doesn’t fly.'],'be + not: <b>aren’t</b> flying.',{lv:1,fr:true}),
+ ...pickN(PQ,8,7).map((r,i)=>wr(`Mach eine Frage daraus: <i>${stm(r)}</i>`,B(que(r)),`<b>${cap(bePr(r[0]))}</b> ${r[0]} ${ing(r[1])} …? (kein do / does)`,{lv:i<4?2:3,must:i===0})),
+ ...pickN(PQ,7,8).map(r=>wr(`Verneine: <i>${stm(r)}</i>`,B(neg(r),negL(r)),`${bePr(r[0])} + not: <b>${neg(r)}</b>`,{lv:2})),
+ ...pickN(PQ,4,10).map(r=>wr(`Antworte mit <b>Ja</b> (Kurzantwort): <i>${que(r)}</i>`,B(yes(r)),`${r[0]} = ${pron(r[0])} → <b>${yes(r)}</b>`,{lv:2})),
+ ...pickN(PQ,4,12).map(r=>wr(`Antworte mit <b>Nein</b> (Kurzantwort): <i>${que(r)}</i>`,B(no(r),no(r).replace('isn’t','is not').replace('aren’t','are not')),`${r[0]} = ${pron(r[0])} → <b>${no(r)}</b>`,{lv:2})),
+ seg('Welche Kurzantwort passt?',[],[['Is the girl smiling? ✓','Yes, she is.','','',['Yes, she is.','Yes, she does.','Yes, she smiles.']],['Are the birds sleeping? ✗','No, they aren’t.','','',['No, they aren’t.','No, they don’t.','No, they not.']],['Is the man driving fast? ✓','Yes, he is.','','',['Yes, he is.','Yes, he does.','Yes, he drives.']],['Is the dog running? ✗','No, it isn’t.','','',['No, it isn’t.','No, it doesn’t.','No, he isn’t.']]],'Kurzantwort = Yes / No + Pronomen + <b>be</b> (nicht do / does!).',{lv:2}),
+ ord('Bilde die Frage.',['What','is','the','man','doing','?'],'What is the man doing?',[],{lv:2}),
+ ord('Bilde die Frage.',['Where','are','the','birds','flying','?'],'Where are the birds flying?',[],{lv:2}),
+ ord('Bilde die Frage.',['Is','the','girl','looking','at','the','picnic','basket','?'],'Is the girl looking at the picnic basket?',[],{lv:2}),
+ gap('Wähle.','{0} the children playing football? – Yes, they {1}.',[['Are','Is','Do'],['are','do','play']],'the children = they → <b>Are</b> … – Yes, they <b>are</b>.',{lv:2}),
+ wr('Übersetze: <b>Schläft die Katze?</b>',B('Is the cat sleeping?'),'<b>Is</b> the cat sleeping?',{lv:2}),
+ wr('Übersetze: <b>Sie schauen gerade kein Fernsehen.</b>',B('They aren’t watching TV.','They are not watching TV.','They’re not watching TV.','They aren’t watching TV at the moment.','They are not watching TV at the moment.','They’re not watching TV at the moment.','They aren’t watching TV now.','They are not watching TV now.','They’re not watching TV now.','They aren’t watching TV right now.','They are not watching TV right now.','They’re not watching TV right now.'),'They <b>aren’t</b> watching TV.',{lv:3}),
+]},
+{id:'szene',kind:'Training',icon:'🏞️',title:'Eine Szene im Park beschreiben',sub:'A girl is riding a skateboard. A cat is sleeping on a bench.',lv:2,
+html:card('So beschreibst du eine Szene','🏞️','<p>Stell dir einen Park vor: Ein Mädchen fährt Skateboard, lächelt und schaut auf einen Picknickkorb. Auf einer Bank schläft eine Katze. Ein Vogel läuft über das Gras, ein anderer fliegt, ein Schmetterling flattert. Ein Mann geht mit seinem Hund spazieren, hinter ihm fährt ein Auto sehr schnell.</p><p>So sagst du das auf Englisch – <b>jeder Satz mit is / are + -ing</b>:</p><ul><li><b>A girl is riding a skateboard.</b> She <b>is smiling</b> and <b>looking</b> at a picnic basket.</li><li>A cat <b>is sleeping</b> on a bench.</li><li>One bird <b>is walking</b> on the grass. Another bird <b>is flying</b>. A butterfly <b>is flying</b>, too.</li><li>A man <b>is walking</b> his dog. A car <b>is driving</b> very fast on the road behind him.</li></ul>')
+ +tip('Nützliche Wörter: <b>behind</b> (hinter) · <b>next to</b> (neben) · <b>in front of</b> (vor) · <b>on the bench</b> · <b>on the grass</b> · <b>in the sky</b> · <b>there is / there are</b>.','💡'),
+ex:[
+ mc('Im Park fährt ein Mädchen Skateboard. Welcher Satz beschreibt das richtig?',['A girl is riding a skateboard.','A girl rides a skateboard now.','A girl are riding a skateboard.','A girl is ride a skateboard.'],'<b>is riding</b> – ride → riding (e fällt weg).',{lv:1,must:true}),
+ mc('Im Park schläft eine Katze auf einer Bank. Welcher Satz stimmt?',['A cat is sleeping on a bench.','A cat sleeping on a bench.','A cat are sleeping on a bench.','A cat is sleep on a bench.'],'is + sleeping.',{lv:1}),
+ mc('Im Park gehen zwei Vögel: einer läuft, einer fliegt. Welcher Satz stimmt?',['One bird is walking and another bird is flying.','One bird are walking and another bird are flying.','One bird walks and another bird fly.','One bird is walking and another bird flying.'],'Jeder Satzteil braucht sein <b>is</b>.',{lv:2}),
+ mc('Im Park geht ein Mann mit seinem Hund spazieren. Welcher Satz stimmt?',['A man is walking his dog.','A man is walks his dog.','A man walking his dog.','A man are walking his dog.'],'is + walking.',{lv:1}),
+ mc('Hinter dem Mann fährt ein Auto sehr schnell auf der Straße. Welcher Satz stimmt?',['A car is driving very fast on the road behind him.','A car is drive very fast on the road behind him.','A car drives very fast on the road behind him now.','A car are driving very fast on the road behind him.'],'drive → driving.',{lv:2}),
+ mc('Im Park lächelt ein Mädchen und schaut auf einen Picknickkorb. Welcher Satz stimmt?',['She is smiling and looking at a picnic basket.','She is smileing and looking at a picnic basket.','She smiling and looking at a picnic basket.','She are smiling and looking at a picnic basket.'],'smile → smiling.',{lv:2}),
+ wr('Beschreibe: <i>Auf einer Bank schläft gerade eine Katze.</i> (cat, sleep, bench)',B('A cat is sleeping on a bench.','The cat is sleeping on a bench.','A cat is sleeping on the bench.','The cat is sleeping on the bench.'),'A cat <b>is sleeping</b> on a bench.',{lv:2,must:true}),
+ wr('Beschreibe: <i>Ein Schmetterling fliegt gerade.</i> (butterfly, fly)',B('A butterfly is flying.','The butterfly is flying.'),'A butterfly <b>is flying</b>.',{lv:2}),
+ wr('Beschreibe: <i>Ein Mann geht gerade mit seinem Hund spazieren.</i> (man, walk, dog)',B('A man is walking his dog.','The man is walking his dog.','A man is walking with his dog.','The man is walking with his dog.'),'A man <b>is walking</b> his dog.',{lv:2}),
+ wr('Beschreibe: <i>Ein Mädchen fährt gerade Skateboard.</i> (girl, ride, skateboard)',B('A girl is riding a skateboard.','The girl is riding a skateboard.','A girl is skateboarding.','The girl is skateboarding.'),'A girl <b>is riding</b> a skateboard.',{lv:2}),
+ wr('Beschreibe: <i>Ein Mann fährt gerade sehr schnell Auto.</i> (man, drive, car, very fast)',B('A man is driving a car very fast.','The man is driving a car very fast.','A man is driving very fast.','The man is driving very fast.'),'A man <b>is driving</b> a car very fast.',{lv:3}),
+ wr('Beschreibe: <i>Zwei Kinder spielen gerade Fußball im Park.</i> (two children, play, football, park)',B('Two children are playing football in the park.','The children are playing football in the park.','Two children are playing football.','The children are playing football.','Two children are playing football in a park.'),'Two children <b>are playing</b> football.',{lv:3}),
+ tapw('Tippe alle Verben im present progressive an.','A girl is riding a skateboard and a cat is sleeping on a bench.',['is','riding','is','sleeping'],'is riding · is sleeping.',{lv:2}),
+ ord('Bilde den Satz.',['A','man','is','walking','his','dog','in','the','park','.'],'A man is walking his dog in the park.',[],{lv:2}),
+ ord('Bilde den Satz.',['Another','bird','is','flying','over','the','trees','.'],'Another bird is flying over the trees.',[],{lv:2}),
+]},
+{id:'unterschied',kind:'Regel ★★',icon:'⚖️',title:'simple present oder present progressive?',sub:'Ty plays football every Saturday. · Ty is playing football now.',lv:3,
+html:card('Gewohnheit oder gerade jetzt?','⚖️',TQ([['simple present','immer, oft, jeden Tag – <b>Gewohnheit</b>','always, usually, often, every day, on Saturdays','Ty <b>plays</b> football every Saturday.'],['present progressive','<b>gerade jetzt</b> in diesem Moment','now, right now, at the moment, Look!','Ty <b>is playing</b> football now.']],['Zeit','Wann?','Signalwörter','Beispiel']))
+ +tip('Manche Verben benutzt man <b>nicht</b> mit -ing: <b>like, love, want, know, have (= besitzen)</b>. Also: I <b>like</b> pizza (nicht: I’m liking).','💡'),
+ex:[
+ ...pickN([['Ty','play','football','every Saturday','right now'],['Lily','watch','TV','in the evening','at the moment'],['my dad','drive','to work','every morning','now'],['the girls','swim','in the lake','on Sundays','right now'],['Ruby','read','a book','before bed','at the moment'],['Karam','eat','lunch','at school','now'],['we','play','chess','on Fridays','right now'],['the cat','sleep','on the sofa','all day','at the moment']],8,3).flatMap((r,i)=>{const sp=is3(r[0]);const pres=`${cap(r[0])} ${sp?s3(r[1]):r[1]} ${r[2]} ${r[3]}.`;const prog=`${cap(r[0])} ${bePr(r[0])} ${ing(r[1])} ${r[2]} ${r[4]}.`;return [i%2?gap('Wähle die richtige Form.',`${cap(r[0])} {0} ${r[2]} ${r[3]}.`,[[sp?s3(r[1]):r[1],`${bePr(r[0])} ${ing(r[1])}`,sp?r[1]:s3(r[1])]],`<b>${r[3]}</b> = Gewohnheit → simple present.`,{lv:2}):gap('Wähle die richtige Form.',`${cap(r[0])} {0} ${r[2]} ${r[4]}.`,[[`${bePr(r[0])} ${ing(r[1])}`,sp?s3(r[1]):r[1],`${bePr(r[0])} ${r[1]}`]],`<b>${r[4]}</b> = gerade jetzt → present progressive.`,{lv:2})];}),
+ seg('Welche Zeit?',['simple present','present progressive'],[['Look! The man is running.','present progressive'],['Karam plays chess on Fridays.','simple present'],['At the moment we are eating lunch.','present progressive'],['My mum always drives to work.','simple present'],['Listen! Ruby is singing.','present progressive'],['I usually get up at seven.','simple present']],'Gewohnheit (always, usually, on Fridays) → simple present · jetzt (look, listen, at the moment) → present progressive.',{lv:2,must:true}),
+ mc('Welcher Satz ist richtig?',['I like pizza.','I am liking pizza.','I likes pizza.','I do like pizza now.'],'like benutzt man <b>nicht</b> mit -ing: I like pizza.',{lv:3,fr:true}),
+ mc('Welcher Satz ist richtig?',['What are you doing right now?','What do you do right now?','What are you do right now?','What you are doing right now?'],'right now → <b>What are you doing</b>?',{lv:2,fr:true}),
+ mc('Welcher Satz ist richtig?',['What do you do on weekends?','What are you doing on weekends?','What do you doing on weekends?','What does you do on weekends?'],'on weekends = Gewohnheit → <b>What do you do</b>?',{lv:2,fr:true}),
+ wr('Übersetze: <b>Ich spiele jeden Samstag Fußball.</b>',B('I play football every Saturday.','I play football on Saturdays.'),'jeden Samstag = Gewohnheit → <b>play</b>.',{lv:2}),
+ wr('Übersetze: <b>Ich spiele gerade Fußball.</b>',B('I am playing football.','I’m playing football.','I am playing football now.','I’m playing football now.','I am playing football at the moment.','I’m playing football at the moment.','I am playing football right now.','I’m playing football right now.'),'gerade = <b>am playing</b>.',{lv:2}),
+ wr('Übersetze: <b>Er geht jeden Tag zu Fuß zur Schule.</b>',B('He walks to school every day.','He walks to school every morning.'),'jeden Tag → <b>walks</b>.',{lv:3}),
+]},
+{id:'spiel',kind:'Spiel',icon:'🎮',title:'Spiele: -ing-Blitz, Memory & Chat',sub:'Verb ↔ -ing · is oder are · Park-Chat',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="race-ing" style="--c:#0369a1"></div><div class="wg" data-wg="race-be" style="--c:#0369a1"></div><div class="wg" data-wg="mem-ing" style="--c:#0369a1"></div><div class="wg" data-wg="chat-park" style="--c:#0369a1"></div>',
+ex:[seg('Schnell-Check',['am','is','are'],[['I …','am'],['she …','is'],['they …','are']],'I am · he / she / it is · you / we / they are.')]},
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'is fehlt · smileing · Does she sleeping? · sitting',lv:2,
+html:attn(`<ul><li><s>The cat sleeping.</s> → ${F('The cat is sleeping.')}</li><li><s>She is smileing.</s> → ${F('She is smiling.')}</li><li><s>He is siting.</s> → ${F('He is sitting.')}</li><li><s>Does she sleeping?</s> → ${F('Is she sleeping?')}</li><li><s>They doesn’t playing.</s> → ${F('They aren’t playing.')}</li></ul>`,'Die häufigsten Fehler'),
+ex:[
+ det('Finde den Fehler.','The cat [sleeping|is sleeping] on a bench.','is fehlt.',{lv:1,must:true}),
+ det('Finde den Fehler.','The girl is [smileing|smiling].','e fällt weg.',{lv:1}),
+ det('Finde den Fehler.','Ty is [siting|sitting] under a tree.','Konsonant verdoppeln.',{lv:2}),
+ det('Finde den Fehler.','[Does|Is] the man walking his dog?','Frage mit <b>Is</b>.',{lv:2}),
+ det('Finde den Fehler.','The birds [is|are] flying.','birds = are.',{lv:1}),
+ det('Finde den Fehler.','My parents [doesn’t|aren’t] watching TV.','be + not.',{lv:2}),
+ det('Finde den Fehler.','Is she smiling? – Yes, she [does|is].','Kurzantwort mit <b>be</b>.',{lv:2}),
+ det('Finde den Fehler.','We are [runing|running] to the bus stop.','run → running.',{lv:2}),
+ wr('Verbessere: <i>The man is drive a car.</i>',B('The man is driving a car.'),'is + driv<b>ing</b>.',{lv:2}),
+ wr('Verbessere: <i>Are the girl swimming?</i>',B('Is the girl swimming?'),'the girl = she → <b>Is</b>.',{lv:2}),
+]},
+{id:'hoeren',kind:'Hören',icon:'🎧',title:'Hören: Was passiert gerade?',sub:'Szenen verstehen',lv:2,
+html:hoer('Achte auf <b>is / are + -ing</b>. So hörst du, was <b>jetzt</b> passiert.'),
+ex:[
+ mc('Hör zu: Was macht die Katze?',['Sie schläft.','Sie läuft.','Sie frisst.','Sie spielt.'],'«The cat is sleeping on the bench.»',{au:'Look! The cat is sleeping on the bench.',lv:1}),
+ mc('Hör zu: Was macht der Mann?',['Er geht mit seinem Hund spazieren.','Er fährt Auto.','Er liest.','Er schwimmt.'],'«A man is walking his dog.»',{au:'Look! A man is walking his dog in the park.',lv:1}),
+ mc('Hör zu: Welche Frage hörst du?',['Is the girl smiling?','Does the girl smile?','Are the girls smiling?','Is the girl sleeping?'],'🔊 «Is the girl smiling?»',{au:'Is the girl smiling?',say:false,lv:2}),
+ mc('Hör zu: Wo ist Ty?',['Er ist im Park.','Er ist zu Hause.','Er ist in der Schule.','Er ist im Bus.'],'«I’m in the park.»',{au:[['Lily','Hi Ty! What are you doing?'],['Ty','I’m in the park. I’m playing football with Karam.']],lv:2}),
+ gapw('Hör zu und ergänze.','The birds {0} flying and the butterfly is {1}.',[['are'],['flying']],'are · flying.',{au:'The birds are flying and the butterfly is flying, too.',lv:2}),
+]},
+];
+window.TEST_EX=[
+ gapw('Ergänze (present progressive).','Look! The girl {0} (smile) and the cat {1} (sleep).',[['is smiling'],['is sleeping']],'is smiling · is sleeping',{ref:'regel-ing',tag:'is + -ing'}),
+ mc('Welche -ing-Form ist richtig?',['sitting','siting','sitiing','sitt'],'sit → sitting',{ref:'schreibung',tag:'-ing Schreibung'}),
+ gapw('Schreibe die -ing-Form.','swim → {0} · make → {1}',[['swimming'],['making']],'swimming · making',{ref:'schreibung',tag:'-ing Schreibung'}),
+ wr('Mach eine Frage daraus: <i>The man is driving fast.</i>',B('Is the man driving fast?'),'Is + man + driving',{ref:'fragen',tag:'Frage'}),
+ wr('Verneine: <i>The birds are sleeping.</i>',B('The birds aren’t sleeping.','The birds are not sleeping.'),'aren’t sleeping',{ref:'fragen',tag:'Verneinung'}),
+ wr('Antworte (✗): <i>Is the dog running?</i>',B('No, it isn’t.','No, it is not.'),'No, it isn’t.',{ref:'fragen',tag:'Kurzantwort'}),
+ wr('Beschreibe: <i>Ein Mädchen fährt gerade Skateboard.</i>',B('A girl is riding a skateboard.','The girl is riding a skateboard.','A girl is skateboarding.','The girl is skateboarding.'),'is riding',{ref:'szene',tag:'Szene beschreiben'}),
+ gap('Welche Zeit passt?','Ruby {0} to school every day.',[['walks','is walking','walk']],'every day → simple present',{ref:'unterschied',tag:'present vs. progressive'}),
+ det('Finde den Fehler.','The cat [sleeping|is sleeping] on a bench.','is fehlt',{ref:'fehler'}),
+];
+window.TEST_EX.forEach(e=>{e.sec='Teil 2 · present progressive';});
+H.setRun({'regel-ing':6,schreibung:6,fragen:9,szene:6,unterschied:6,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
+const IVG=IV.filter(v=>v!=='have'&&v!=='see');
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'race-ing':{type:'race',ic:'⚡',t:'-ing-Blitz: richtig geschrieben?',secs:60,sub:'Welche -ing-Form ist richtig geschrieben?',q:'Verb:',items:IVG.map(v=>({p:v,a:ing(v),o:badIng(v).slice(0,2),why:IW(v).replace(/<[^>]+>/g,''),say:ing(v)}))},
+'race-be':{type:'race',ic:'🔤',t:'am – is – are',secs:60,sub:'Welche Form von be fehlt?',q:'Wähle:',opts:['am','is','are'],items:[['I','playing'],['the cat','sleeping'],['the birds','flying'],['we','running'],['my dad','driving'],['Lily and Ruby','talking'],['she','smiling'],['you','reading'],['the girl','looking'],['they','eating'],['it','raining'],['the boys','swimming']].map(r=>({p:`${cap(r[0])} … ${r[1]}`,a:bePr(r[0].replace('Lily and Ruby','they')),why:`${r[0]} → ${bePr(r[0].replace('Lily and Ruby','they'))}`}))},
+'mem-ing':{type:'memory',ic:'🃏',t:'Memory: Verb ↔ -ing-Form',n:6,sub:'Finde die Paare: Grundform ↔ -ing-Form.',pairs:IVG.map(v=>[v,ing(v)])},
+'chat-park':{type:'chat',ic:'💬',t:'Telefonat mit Lily',partner:'Lily',sub:'Lily ruft dich aus dem Park an und ihr sprecht über das, was gerade passiert. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
+ {them:'Hi! I’m in the park with Ty and Karam.'},
+ {task:'Frag Lily, was sie gerade macht.',opts:['What are you doing?','What do you doing?','What you are doing?'],why:'What + <b>are</b> + you + doing.'},
+ {them:'I’m sitting under a tree and I’m eating an ice cream.'},
+ {task:'Frag Lily, ob Ty Fußball spielt.',opts:['Is Ty playing football?','Does Ty playing football?','Is Ty plays football?'],why:'<b>Is</b> + Ty + playing.'},
+ {them:'Yes, he is. And Karam is running after the ball.'},
+ {task:'Frag Lily, ob die Sonne scheint.',opts:['Is the sun shining?','Does the sun shining?','Is the sun shine?'],why:'<b>Is</b> + the sun + shining.'},
+ {them:'Yes, it is. Look – a man is walking his dog!',opts:['Is the dog running too?','Does the dog running too?','Is the dog runing too?'],why:'Is + the dog + running (run → running).'},
+ {them:'No, it isn’t. It’s sleeping!'},
+ {them:'Are you doing your homework now?',opts:['No, I’m not. I’m talking to you.','No, I don’t. I’m talking to you.','No, I’m not. I talk to you.'],why:'Frage mit <b>Are you</b> → No, I’m not.'}]}
+});
+H.setIntro({
+_lesson:{t:'present progressive',was:'Das <b>present progressive</b> beschreibt, was <b>gerade jetzt</b> passiert.',warum:'In der Arbeit musst du eine Szene beschreiben, -ing richtig schreiben und Fragen bilden.',
+ schritte:['am / is / are + Verb-ing','-ing schreiben: smile → smiling · sit → sitting · lie → lying','Frage: Is she …? / Are they …?','Verneinung: isn’t / aren’t / I’m not'],
+ bsp:[['The cat is sleeping on a bench.','Die Katze schläft auf einer Bank.','Ty'],['Is the girl smiling? – Yes, she is.','Lächelt das Mädchen? – Ja.',''],['The birds aren’t flying.','Die Vögel fliegen nicht.','']],
+ merk:'be + Verb-ing · Frage mit be, nicht mit do',
+ fallen:[['The cat sleeping.','The cat is sleeping.','is fehlt.'],['Does she sleeping?','Is she sleeping?','Frage mit be.']]},
+'regel-ing':{rule:'am / is / are + Verb-ing',t:'am / is / are + -ing',was:'So bildest du das present progressive.',schritte:[[V.b('is','v'),'be'],[V.b('sleeping','v'),'Verb + ing']],bsp:[['The cat is sleeping on a bench.','Die Katze schläft auf einer Bank.','Ty']],merk:'Signalwörter: now, at the moment, Look!',fallen:[['The cat sleeping.','The cat is sleeping.','is fehlt.']]},
+schreibung:{rule:'smile → smiling · sit → sitting · lie → lying · play → playing',t:'-ing schreiben',was:'Vier Schreibregeln.',schritte:[[E('▶️'),'normal: + ing'],[E('🤫'),'-e fällt weg'],[E('✌️'),'verdoppeln'],[E('🔁'),'ie → ying']],bsp:[['smiling','lächelnd','',E('smile')],['sitting','sitzend','',E('sit')]],merk:'smile → smiling · sit → sitting',fallen:[['smileing','smiling','e fällt weg.'],['siting','sitting','verdoppeln.']]},
+fragen:{rule:'Is she …? – Yes, she is. · She isn’t … · Are they …?',t:'Fragen & Verneinung',was:'Fragen und Verneinung mit be.',schritte:[[V.b('Is','v'),'be nach vorne'],[V.b('isn’t','v'),'not hinter be']],bsp:[['Is the cat sleeping? – No, it isn’t.','Schläft die Katze? – Nein.','']],merk:'kein do / does!',fallen:[['Does she sleeping?','Is she sleeping?','be statt do.']]},
+szene:{rule:'jeder Satz: is / are + -ing',t:'Szene beschreiben',was:'Beschreibe eine Szene in Worten.',schritte:['Wer? → Subjekt','is / are','Verb-ing','Wo? → Ort'],bsp:[['A man is walking his dog.','Ein Mann geht mit seinem Hund spazieren.','']],merk:'Eine Szene = present progressive',fallen:[['A cat sleeping on a bench.','A cat is sleeping on a bench.','is fehlt.']]},
+unterschied:{rule:'Gewohnheit → simple present · jetzt → present progressive',t:'present vs. progressive',was:'Wann welche Zeit?',schritte:['Signalwort suchen','every day → simple present','now → progressive'],bsp:[['Ty plays football every Saturday.','Ty spielt jeden Samstag Fußball.','Ty'],['Ty is playing football now.','Ty spielt gerade Fußball.','Ty']],merk:'always / every day ≠ now / at the moment',fallen:[['I am liking pizza.','I like pizza.','like ohne -ing.']]},
+spiel:{rule:'-ing-Blitz · am-is-are · Memory · Chat',t:'Spiele',was:'Vier Spiele zum present progressive.',schritte:['Start','spielen','Rekord knacken 🏆'],merk:'sit → sitting, smile → smiling'},
+fehler:{rule:'is fehlt · smiling · sitting · Is she …?',t:'Fehlerdetektiv',was:'Typische Fehler finden.',schritte:['lesen','Fehler antippen','prüfen'],merk:'be nicht vergessen'},
+hoeren:{rule:'is / are + -ing hören',t:'Hören',was:'Szenen verstehen.',schritte:[[E('🔊'),'anhören'],[E('✅'),'antworten']],merk:'Look! → jetzt'}
+});
+window.CT2&&window.CT2.fix();
+
+})();
+window.HUBCAP("ws-progressive");
+(function(){
+/* Lektion: simple past – Aussagen: -ed-Schreibung, unregelmäßige Verben, Signalwörter, Erzählen (Klassenarbeit-Vorbereitung, Dez 2026) */
+const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
+const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
+const {tf,tap}=GX;const B=BX;const {badEd,s3,ing,ed,TQ,tapw,pickN,pron,is3,cap,PAST}=WS;
+const E=e=>`<span class="big-ic">${e}</span>`;
+window.LESSON={slug:'ws-past',title:'simple past: Aussagen & unregelmäßige Verben',kicker:'Klassenarbeit-Vorbereitung · Vergangenheit',fr:'played · studied · stopped · went · flew · had · quit · took',icon:'⏪',color:'#b45309',testN:8,
+ intro:'Das <b>simple past</b> erzählt, was <b>früher passiert</b> und <b>vorbei</b> ist (<i>Last summer we flew to Spain.</i>). Du übst die <b>-ed-Endung und ihre Schreibregeln</b>, die wichtigsten <b>unregelmäßigen Verben</b> (go – went, fly – flew, have – had, quit – quit …), <b>Signalwörter</b> wie <i>yesterday</i> und <i>ago</i> und das <b>Erzählen</b> kleiner Geschichten.'};
+/* regelmäßig: Regel */
+const RR={e:'stummes -e → nur <b>-d</b>',dbl:'kurzer Vokal + 1 Konsonant → Konsonant <b>verdoppeln</b>',y:'Konsonant + y → <b>-ied</b>',n:'einfach <b>-ed</b> anhängen'};
+const RV=['walk','play','watch','visit','like','love','dance','arrive','decide','plan','stop','shop','hug','chat','try','study','carry','cry','tidy','hurry','stay','enjoy','want','wait','help','clean','ask','smile'];
+const rr=v=>/e$/.test(v)?'e':/[^aeiou]y$/.test(v)?'y':['plan','stop','shop','hug','chat'].includes(v)?'dbl':'n';
+const RW=v=>`${v} → <b>${ed(v)}</b>: ${RR[rr(v)]}.`;
+/* Satzbank unregelmäßig */
+const SB=[['fly','Last summer we {0} to Spain.'],['leave','The bus {0} at eight o’clock.'],['have','Yesterday I {0} a big breakfast.'],['quit','My uncle {0} his job last year.'],['go','Ty {0} to the cinema on Saturday.'],['tell','Mr Eaton {0} us a funny story.'],['take','Lily {0} lots of photos at the zoo.'],['break','Ruby {0} her phone yesterday.'],['know','I {0} the answer, but I was too shy.'],['see','We {0} a fox in the garden last night.'],['hear','Nobody {0} the bell.'],['ride','Karam {0} his bike to school this morning.'],['forget','Josh {0} his homework yesterday.'],['win','Our team {0} the match on Friday.'],['find','Ava {0} a wallet in the park.'],['buy','My mum {0} some bread an hour ago.'],['eat','We {0} pizza for dinner last night.'],['drink','I {0} a glass of milk this morning.'],['write','Ty {0} an email to his gran yesterday.'],['make','Lily {0} a cake for the party.'],['give','Ryan {0} me a book for my birthday.'],['come','Our cousins {0} to visit us last week.'],['sleep','The baby {0} for ten hours last night.'],['sing','The girls {0} a song at the concert.'],['run','Ty {0} to the bus stop, but he missed the bus.'],['swim','We {0} in the lake last summer.'],['speak','Mrs Kwan {0} to my parents yesterday.'],['think','I {0} the test was easy.'],['lose','Ruby {0} her keys on the bus.'],['meet','We {0} Sam at the station.'],['send','Ava {0} me a message an hour ago.'],['sit','We {0} on the bench and ate sandwiches.'],['get','Karam {0} a new bike for his birthday.'],['throw','Josh {0} the ball over the fence.'],['wear','Lily {0} her blue dress at the party.'],['understand','Nobody {0} the question.'],['stand','The girls {0} at the bus stop for an hour.'],['read','Karam {0} two books last week.'],['say','Ty {0} goodbye and left.'],['pay','Dad {0} for the tickets.'],['catch','Ruby {0} the ball with one hand.'],['fall','Josh {0} off his bike on Monday.'],['feel','I {0} sick yesterday.'],['build','The children {0} a snowman last winter.'],['drive','My dad {0} us to the airport.'],['wake','I {0} up at six o’clock yesterday.'],['teach','Mr Eaton {0} us maths last year.'],['begin','The film {0} at eight.']];
+const IRV=SB.map(s=>s[0]);
+const wrongIrr=v=>{const a=[v,v+'ed',v+'d'].filter(x=>x!==PAST[v]);const c=[PAST[IRV[(IRV.indexOf(v)+7)%IRV.length]],PAST[IRV[(IRV.indexOf(v)+19)%IRV.length]]];return [...new Set([v,v+(/e$/.test(v)?'d':'ed'),...c])].filter(x=>x!==PAST[v]);};
+const GRP=[['cut','bleibt gleich'],['put','bleibt gleich'],['hit','bleibt gleich'],['quit','bleibt gleich'],['read','bleibt gleich'],['buy','-ought / -aught'],['bring','-ought / -aught'],['think','-ought / -aught'],['catch','-ought / -aught'],['teach','-ought / -aught'],['fly','-ew'],['know','-ew'],['throw','-ew'],['grow','-ew'],['go','ganz anders'],['eat','ganz anders'],['see','ganz anders'],['have','ganz anders'],['do','ganz anders'],['take','ganz anders']];
+window.CHAPTERS=[
+{id:'regel-ed',kind:'Regel',icon:'✏️',title:'Regelmäßige Verben: -ed richtig schreiben',sub:'play – played · like – liked · plan – planned · study – studied',lv:1,
+html:card('Im simple past bleibt das Verb für alle Personen gleich','✏️','<p>I / you / he / she / it / we / they <b>played</b> – kein -s, keine Extra-Form. Regelmäßige Verben bekommen <b>-ed</b>, mit vier Schreibregeln:</p>'+TQ([['normal','+ <b>ed</b>','walk – walked · play – played · watch – watched · visit – visited'],['stummes -e','+ <b>d</b>','like – liked · love – loved · dance – danced · arrive – arrived'],['kurzer Vokal + 1 Konsonant','Konsonant <b>verdoppeln</b>','plan – planned · stop – stopped · shop – shopped · hug – hugged'],['Konsonant + y','y → <b>ied</b>','try – tried · study – studied · carry – carried · cry – cried']],['Regel','Was passiert?','Beispiele']))
+ +tip('Vokal + y bleibt: pl<b>ay</b> → played · st<b>ay</b> → stayed · enj<b>oy</b> → enjoyed.','💡'),
+ex:[
+ seg('Welche Regel gilt?',['+ ed','+ d','verdoppeln','y → ied'],[['walk','+ ed'],['like','+ d'],['plan','verdoppeln'],['try','y → ied'],['stop','verdoppeln'],['dance','+ d'],['study','y → ied'],['stay','+ ed']],'walk → walked · like → liked · plan → planned · try → tried · stay → stayed (Vokal + y!).',{lv:1}),
+ mc('Welche Form ist richtig?',['stopped','stoped','stopt','stopd'],'stop → sto<b>pp</b>ed.',{lv:1,fr:true,must:true}),
+ mc('Welche Form ist richtig?',['studied','studyed','studdied','studed'],'study → stud<b>ied</b>.',{lv:1,fr:true}),
+ mc('Welche Form ist richtig?',['played','plaied','playd','plaid'],'Vokal + y → <b>played</b>.',{lv:1,fr:true}),
+ mc('Welche Form ist richtig?',['danced','danceed','dancd','dancced'],'stummes -e → nur <b>-d</b>.',{lv:1,fr:true}),
+ mc('Welche Form ist richtig?',['carried','caryed','carryed','carred'],'carry → carr<b>ied</b>.',{lv:2,fr:true}),
+ ...RV.slice(0,16).map((v,i)=>gapw('Schreibe das simple past.',`${v} → {0}`,[[ed(v)]],RW(v),{lv:i<6?1:2,must:i===0})),
+ gapw('Setze ins simple past.','Yesterday Ty {0} (watch) a film, and Lily {1} (visit) her gran. (watch · visit)',[['watched'],['visited']],'watch → watched · visit → visited.',{lv:1}),
+ gapw('Setze ins simple past.','We {0} (stop) at the shop and {1} (buy) some water. Then we {2} (hurry) home.',[['stopped'],['bought'],['hurried']],'stop → stopped · buy → bought (unregelmäßig!) · hurry → hurried.',{lv:3}),
+ gapw('Setze ins simple past.','Ruby {0} (try) the new game, but she {1} (hate) it.',[['tried'],['hated']],'try → tried · hate → hated.',{lv:2}),
+ wr('Übersetze: <b>Gestern habe ich den ganzen Tag gelernt.</b> (study)',B('Yesterday I studied all day.','I studied all day yesterday.'),'study → studied.',{lv:3}),
+]},
+{id:'unregel',kind:'Training',icon:'📚',title:'Unregelmäßige Verben im Satz',sub:'go – went · fly – flew · have – had · quit – quit · break – broke',lv:2,
+html:card('Unregelmäßige Verben musst du lernen','📚','<p>Viele der häufigsten Verben haben <b>keine -ed-Endung</b>, sondern eine eigene Form. Lerne sie am besten in <b>Gruppen</b>:</p>'+TQ([['bleibt gleich','cut – cut · put – put · hit – hit · <b>quit – quit</b> · read – read'],['-ought / -aught','buy – bought · bring – brought · think – thought · catch – caught · teach – taught'],['-ew','fly – flew · know – knew · throw – threw · grow – grew'],['-o- / -ok-','take – took · break – broke · speak – spoke · forget – forgot · wake – woke'],['-e- / -a-','leave – left · meet – met · sleep – slept · feel – felt · sit – sat · run – ran · swim – swam'],['ganz anders','go – went · see – saw · have – had · do – did · eat – ate · win – won · find – found · hear – heard · tell – told · ride – rode']],['Gruppe','Beispiele']))
+ +attn(`<ul><li><s>I goed home.</s> → ${F('I went home.')}</li><li><s>She taked a photo.</s> → ${F('She took a photo.')}</li><li><s>We buyed bread.</s> → ${F('We bought bread.')}</li></ul>`),
+ex:[
+ ...pickN(SB,22,3).map((s,i)=>gapw(`Setze die Vergangenheitsform von „${s[0]}“ ein.`,s[1],[[PAST[s[0]]]],`${s[0]} → <b>${PAST[s[0]]}</b>`,{lv:i<8?1:2,must:i===0})),
+ ...pickN(SB,10,5).map(s=>gap('Wähle die richtige Form.',s[1],[[PAST[s[0]],...wrongIrr(s[0]).slice(0,2)]],`${s[0]} → <b>${PAST[s[0]]}</b> (unregelmäßig).`,{lv:2})),
+ mt('Was gehört zusammen?',[['go','went'],['fly','flew'],['quit','quit'],['break','broke'],['know','knew'],['forget','forgot']],'unregelmäßige Verben.',{lv:1}),
+ mt('Was gehört zusammen?',[['leave','left'],['have','had'],['win','won'],['find','found'],['hear','heard'],['ride','rode']],'unregelmäßige Verben.',{lv:2}),
+ seg('Zu welcher Gruppe gehört das Verb?',['bleibt gleich','-ought / -aught','-ew','ganz anders'],GRP.filter((r,i)=>i%2===0).map(r=>[r[0],r[1]]),'cut / put / hit / quit / read → gleich · buy, bring, think → -ought · fly, know, throw → -ew.',{lv:2}),
+ gapw('Setze ins simple past.','Last year my uncle {0} (quit) his job and {1} (go) to Spain. He {2} (have) a small shop there.',[['quit'],['went'],['had']],'quit → quit · go → went · have → had.',{lv:2}),
+ gapw('Setze ins simple past.','The plane {0} (leave) at nine, and we {1} (see) the sea from the window.',[['left'],['saw']],'leave → left · see → saw.',{lv:2}),
+ gapw('Setze ins simple past.','Ty {0} (ride) his bike, but he {1} (fall) and {2} (break) his arm.',[['rode'],['fell'],['broke']],'ride → rode · fall → fell · break → broke.',{lv:3}),
+ wr('Übersetze: <b>Wir haben das Spiel gewonnen.</b>',B('We won the game.','We won the match.'),'win → won.',{lv:2}),
+ wr('Übersetze: <b>Er hat mir die Wahrheit gesagt.</b>',B('He told me the truth.'),'tell → told.',{lv:3}),
+ wr('Übersetze: <b>Sie hat ihren Schlüssel verloren.</b>',B('She lost her key.','She lost her keys.'),'lose → lost.',{lv:3}),
+ wr('Übersetze: <b>Ich habe meine Hausaufgaben vergessen.</b>',B('I forgot my homework.'),'forget → forgot.',{lv:2}),
+]},
+{id:'erkennen',kind:'Regel',icon:'🔎',title:'Regelmäßig oder unregelmäßig?',sub:'Erst überlegen: -ed oder eigene Form?',lv:2,
+html:card('So gehst du vor','🔎','<ol><li><b>Signalwort suchen</b> (yesterday, last week, ago …) → simple past.</li><li><b>Verb kennst du als unregelmäßig?</b> (go, see, have, take …) → eigene Form.</li><li>Sonst: <b>-ed</b> mit den vier Schreibregeln.</li></ol>')
+ +tip('Im Zweifel: Wenn du die Form nicht „klingen“ hörst, ist sie meist regelmäßig. Aber die <b>häufigsten</b> Verben sind fast alle unregelmäßig!','💡'),
+ex:[
+ seg('Regelmäßig oder unregelmäßig?',['regelmäßig','unregelmäßig'],[['watch → watched','regelmäßig'],['go → went','unregelmäßig'],['play → played','regelmäßig'],['take → took','unregelmäßig'],['study → studied','regelmäßig'],['buy → bought','unregelmäßig'],['quit → quit','unregelmäßig'],['stop → stopped','regelmäßig']],'regelmäßig = -ed · unregelmäßig = eigene Form.',{lv:1}),
+ seg('Regelmäßig oder unregelmäßig?',['regelmäßig','unregelmäßig'],[['visit','regelmäßig'],['find','unregelmäßig'],['try','regelmäßig'],['win','unregelmäßig'],['dance','regelmäßig'],['hear','unregelmäßig'],['carry','regelmäßig'],['forget','unregelmäßig']],'visit / try / dance / carry → -ed · find / win / hear / forget → eigene Form.',{lv:2}),
+ ...[['see','Yesterday Ty {0} a fox in the garden.'],['visit','Yesterday Lily {0} her gran.'],['break','Yesterday Josh {0} his phone.'],['plan','Last week we {0} a party.'],['know','Yesterday I {0} the answer.'],['study','Last night Ruby {0} for the test.'],['tell','Mr Eaton {0} us a story yesterday.'],['stay','We {0} at home last Sunday.']].map((x,i)=>{const v=x[0];const o=PAST[v]?[ed(v),v,v+'ed']:[ed(v),...badEd(v).slice(0,2)];return gap(`Wähle die richtige Form von „${v}“.`,x[1],[o.filter((q,j,a)=>a.indexOf(q)===j)],`${v} → <b>${ed(v)}</b>.`,{lv:2});}),
+ mul('Welche Formen sind <b>richtig</b> geschrieben?',[['went',1],['goed',0],['took',1],['taked',0],['played',1],['plaied',0]],'went · took · played.',{lv:2}),
+ mul('Welche Formen sind <b>richtig</b> geschrieben?',[['bought',1],['buyed',0],['studied',1],['studyed',0],['stopped',1],['stoped',0]],'bought · studied · stopped.',{lv:3}),
+]},
+{id:'signal',kind:'Regel',icon:'🔔',title:'Signalwörter & Zeitangaben',sub:'yesterday · last week · two days ago · in 2019',lv:2,
+html:card('Diese Wörter zeigen das simple past','🔔',TQ([['yesterday, yesterday morning','gestern'],['last night / week / month / year / summer','letzte Nacht / Woche …'],['two days / an hour / a year ago','vor zwei Tagen / einer Stunde …'],['in 2019 · on Monday · at six o’clock (vergangen)','Jahreszahl, Wochentag, Uhrzeit in der Vergangenheit'],['when I was five','als ich fünf war']],['Englisch','Deutsch']))
+ +tip('Deutsch sagt oft das Perfekt („Ich <b>habe gesehen</b>“), Englisch sagt bei vergangener Zeitangabe das <b>simple past</b>: Yesterday I <b>saw</b> a film.','🇩🇪'),
+ex:[
+ mul('Welche Wörter zeigen das <b>simple past</b>?',[['yesterday',1],['two days ago',1],['last week',1],['every day',0],['usually',0],['in 2019',1]],'yesterday, … ago, last …, in 2019 → Vergangenheit.',{lv:1,must:true}),
+ mul('Welche Wörter zeigen das <b>simple past</b>?',[['last summer',1],['now',0],['when I was five',1],['at the moment',0],['an hour ago',1],['always',0]],'last summer, when I was five, an hour ago.',{lv:2}),
+ seg('Welche Zeit?',['simple past','simple present'],[['I got up at six yesterday.','simple past'],['I get up at six every day.','simple present'],['We went to Spain last summer.','simple past'],['We often go to the cinema.','simple present'],['She bought a new bag two days ago.','simple past'],['She usually buys a magazine.','simple present']],'yesterday / last … / … ago → past · every day / often / usually → present.',{lv:1}),
+ gap('Wähle die richtige Form.','Last night we {0} a great film.',[['saw','see','sees']],'last night → simple past → saw.',{lv:1}),
+ gap('Wähle die richtige Form.','Karam {0} his homework every evening.',[['does','did','doing']],'every evening → simple present.',{lv:2}),
+ gap('Wähle die richtige Form.','Two days ago Lily {0} her phone on the bus.',[['left','leave','leaves']],'ago → simple past → left.',{lv:2}),
+ gap('Wähle die richtige Form.','In 2019 my parents {0} a house.',[['bought','buy','buys']],'in 2019 → simple past → bought.',{lv:2}),
+ gap('Wähle die richtige Form.','When I {0} five, I lived in Berlin.',[['was','am','were']],'when I was five → past; I → was.',{lv:2}),
+ wr('Übersetze: <b>Gestern habe ich einen Film gesehen.</b>',B('Yesterday I saw a film.','I saw a film yesterday.','Yesterday I watched a film.','I watched a film yesterday.','Yesterday I saw a movie.','I saw a movie yesterday.','Yesterday I watched a movie.','I watched a movie yesterday.'),'gestern → simple past: saw / watched.',{lv:2}),
+ wr('Übersetze: <b>Vor zwei Tagen sind wir nach London geflogen.</b>',B('Two days ago we flew to London.','We flew to London two days ago.'),'ago → simple past: flew.',{lv:3}),
+ wr('Übersetze: <b>Letzte Woche hat Lily eine Party gemacht.</b>',B('Last week Lily had a party.','Lily had a party last week.','Last week Lily made a party.','Lily made a party last week.'),'last week → simple past: had.',{lv:3}),
+]},
+{id:'erzaehlen',kind:'Training',icon:'📖',title:'Geschichten im simple past',sub:'Last Saturday Ty got up early …',lv:3,
+html:card('Eine Geschichte erzählen','📖','<p>Wenn du etwas Vergangenes erzählst, stehen <b>alle Verben</b> im simple past – auch die, die du bei anderen Personen im Present mit -s schreiben würdest: Ty <b>got</b> up, he <b>had</b> breakfast, he <b>rode</b> his bike. Gleiche Form für alle Personen!</p>'),
+ex:[
+ gapw('Setze die Geschichte ins simple past.','Last Saturday Ty {0} (get) up early. He {1} (have) breakfast and then he {2} (ride) his bike to the park. He {3} (meet) Karam there and they {4} (play) football. Later they {5} (buy) ice cream and {6} (go) home.',[['got'],['had'],['rode'],['met'],['played'],['bought'],['went']],'got · had · rode · met · played · bought · went.',{lv:3,must:true}),
+ gapw('Setze die Geschichte ins simple past.','Last summer we {0} (fly) to Spain. We {1} (stay) in a small hotel near the beach. Every day we {2} (swim) in the sea and {3} (eat) fresh fish. On the last day I {4} (lose) my sunglasses, but my dad {5} (find) them under a towel.',[['flew'],['stayed'],['swam'],['ate'],['lost'],['found']],'flew · stayed · swam · ate · lost · found.',{lv:3}),
+ gapw('Setze die Geschichte ins simple past.','On Friday our team {0} (win) the match. Ruby {1} (score) two goals and Josh {2} (run) very fast. After the game the coach {3} (give) us a medal and we {4} (sing) a song on the bus.',[['won'],['scored'],['ran'],['gave'],['sang']],'won · scored · ran · gave · sang.',{lv:3}),
+ gapw('Setze die Geschichte ins simple past.','Yesterday Lily {0} (wake) up late. She {1} (hurry) to the bus stop, but the bus {2} (leave) without her. She {3} (call) her mum and her mum {4} (drive) her to school.',[['woke'],['hurried'],['left'],['called'],['drove']],'woke · hurried · left · called · drove.',{lv:3}),
+ ord('Bilde den Satz.',['Last','summer','we','flew','to','Spain','.'],'Last summer we flew to Spain.',[],{lv:2}),
+ ord('Bilde den Satz.',['Ty','quit','football','two','years','ago','.'],'Ty quit football two years ago.',[],{lv:2}),
+ ord('Bilde den Satz.',['Josh','broke','his','phone','and','forgot','his','keys','.'],'Josh broke his phone and forgot his keys.',[],{lv:3}),
+ wr('Schreibe einen Satz im simple past: <i>Ruby – take – photos – zoo</i>',B('Ruby took photos at the zoo.','Ruby took photos in the zoo.','Ruby took lots of photos at the zoo.','Ruby took lots of photos in the zoo.','Ruby took some photos at the zoo.','Ruby took pictures at the zoo.','Ruby took lots of pictures at the zoo.','Ruby took many photos at the zoo.'),'take → took.',{lv:3}),
+ wr('Schreibe einen Satz im simple past: <i>we – watch – film – last night</i>',B('We watched a film last night.','Last night we watched a film.','We watched a movie last night.','Last night we watched a movie.'),'watch → watched.',{lv:2}),
+]},
+{id:'spiel',kind:'Spiel',icon:'🎮',title:'Spiele: Verben-Blitz, Memory & Chat',sub:'unregelmäßige Verben gegen die Uhr',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="mem-i1" style="--c:#b45309"></div><div class="wg" data-wg="mem-i2" style="--c:#b45309"></div><div class="wg" data-wg="race-i" style="--c:#b45309"></div><div class="wg" data-wg="race-r" style="--c:#b45309"></div><div class="wg" data-wg="race-ri" style="--c:#b45309"></div><div class="wg" data-wg="chat-wk" style="--c:#b45309"></div>',
+ex:[seg('Schnell-Check',['went','flew','quit'],[['go','went'],['fly','flew'],['quit','quit']],'go – went · fly – flew · quit – quit.')]},
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'goed · taked · studyed · planed · I have seen yesterday',lv:2,
+html:attn(`<ul><li><s>I goed to school.</s> → ${F('I went to school.')}</li><li><s>She studyed English.</s> → ${F('She studied English.')}</li><li><s>We planed a trip.</s> → ${F('We planned a trip.')}</li><li><s>Yesterday I have seen a film.</s> → ${F('Yesterday I saw a film.')}</li><li><s>He flied to Rome.</s> → ${F('He flew to Rome.')}</li></ul>`,'Die häufigsten Fehler'),
+ex:[
+ det('Finde den Fehler.','Last night I [goed|went] to the cinema.','go → went.',{lv:1,must:true}),
+ det('Finde den Fehler.','Lily [taked|took] a photo.','take → took.',{lv:1}),
+ det('Finde den Fehler.','He [studyed|studied] for the test.','study → studied.',{lv:1}),
+ det('Finde den Fehler.','We [planed|planned] a party.','plan → planned.',{lv:2}),
+ det('Finde den Fehler.','The bird [flied|flew] over the house.','fly → flew.',{lv:2}),
+ det('Finde den Fehler.','Yesterday I [have seen|saw] a fox.','yesterday → simple past.',{lv:2}),
+ det('Finde den Fehler.','My uncle [quitted|quit] his job.','quit – quit – quit.',{lv:3}),
+ det('Finde die zwei Fehler.','Josh [breaked|broke] his phone and [forgeted|forgot] his keys.','broke · forgot.',{lv:3}),
+ wr('Verbessere: <i>We buyed some bread yesterday.</i>',B('We bought some bread yesterday.','Yesterday we bought some bread.'),'buy → bought.',{lv:2}),
+ wr('Verbessere: <i>She hurryed to the bus stop.</i>',B('She hurried to the bus stop.'),'hurry → hurried.',{lv:2}),
+]},
+{id:'hoeren',kind:'Hören',icon:'🎧',title:'Hören: Was ist passiert?',sub:'Vergangenheitsformen heraushören',lv:2,
+html:hoer('Achte auf Signalwörter wie <b>yesterday</b> oder <b>last</b> und auf die Verbformen.'),
+ex:[
+ mc('Hör zu: Gegenwart oder Vergangenheit?',['Vergangenheit','Gegenwart'],'🔊 «We flew to Spain last summer.»',{au:'We flew to Spain last summer.',say:false,lv:1}),
+ mc('Hör zu: Welche Form hörst du?',['took','taken','take','taking'],'🔊 took',{au:'Lily took lots of photos at the zoo.',say:false,lv:2}),
+ mc('Hör zu: Wohin ist Ty gefahren?',['in den Park','ins Kino','nach London','zur Schule'],'«I rode my bike to the park.»',{au:[['Ty','Yesterday I rode my bike to the park. I met Karam there.']],lv:2}),
+ mc('Hör zu: Was hat Ruby verloren?',['ihre Schlüssel','ihr Handy','ihre Jacke','ihr Buch'],'«Ruby lost her keys on the bus.»',{au:[['Lily','Ruby lost her keys on the bus yesterday.']],lv:2}),
+ gapw('Hör zu und ergänze.','My uncle {0} his job and {1} to Spain.',[['quit'],['went']],'quit · went.',{au:'My uncle quit his job and went to Spain.',lv:2}),
+]},
+];
+window.TEST_EX=[
+ gapw('Setze ins simple past.','Yesterday Ty {0} (study) and Lily {1} (stop) at the shop.',[['studied'],['stopped']],'studied · stopped',{ref:'regel-ed',tag:'-ed Schreibung'}),
+ gapw('Setze ins simple past.','Last summer we {0} (fly) to Spain and {1} (have) a great time.',[['flew'],['had']],'flew · had',{ref:'unregel',tag:'unregelmäßig'}),
+ gapw('Setze ins simple past.','My uncle {0} (quit) his job and {1} (go) abroad.',[['quit'],['went']],'quit · went',{ref:'unregel',tag:'unregelmäßig'}),
+ gap('Wähle.','Lily {0} lots of photos at the zoo.',[['took','taked','taken']],'take → took',{ref:'unregel',tag:'unregelmäßig'}),
+ gap('Wähle.','Josh {0} his phone yesterday.',[['broke','breaked','broken']],'break → broke',{ref:'unregel',tag:'unregelmäßig'}),
+ seg('Welche Zeit?',['simple past','simple present'],[['She goes to school by bus.','simple present'],['She went to school by bus yesterday.','simple past'],['We often play football.','simple present']],'Signalwörter',{ref:'signal',tag:'Signalwörter'}),
+ wr('Übersetze: <b>Wir haben das Spiel gewonnen.</b>',B('We won the game.','We won the match.'),'won',{ref:'unregel',tag:'unregelmäßig'}),
+ det('Finde den Fehler.','Yesterday I [have seen|saw] a film.','simple past',{ref:'fehler'}),
+ gapw('Setze ins simple past.','Ty {0} (get) up early and {1} (ride) his bike to the park.',[['got'],['rode']],'got · rode',{ref:'erzaehlen',tag:'Erzählen'}),
+];
+window.TEST_EX.forEach(e=>{e.sec='Teil 3 · simple past';});
+H.setRun({'regel-ed':6,unregel:8,erkennen:5,signal:6,erzaehlen:3,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
+const RVG=RV;
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'mem-i1':{type:'memory',ic:'📚',t:'Verben-Memory 1',n:6,sub:'Finde die Paare: Grundform ↔ simple past.',pairs:IRV.slice(0,24).filter(v=>v!==PAST[v]).map(v=>[v,PAST[v]])},
+'mem-i2':{type:'memory',ic:'📚',t:'Verben-Memory 2',n:6,sub:'Noch mehr Verben: Grundform ↔ simple past.',pairs:IRV.slice(24).filter(v=>v!==PAST[v]).map(v=>[v,PAST[v]])},
+'race-i':{type:'race',ic:'⚡',t:'Verben-Blitz',secs:60,sub:'Grundform → simple past. Wie viele schaffst du in 60 Sekunden?',q:'simple past von …',items:IRV.map(v=>({p:v,a:PAST[v],o:wrongIrr(v).slice(0,2),why:`${v} – ${PAST[v]}`,say:PAST[v]}))},
+'race-r':{type:'race',ic:'✏️',t:'-ed-Rennen: richtig geschrieben?',secs:60,sub:'Welche simple-past-Form ist richtig geschrieben?',q:'Grundform:',items:RVG.map(v=>({p:v,a:ed(v),o:badEd(v).slice(0,2),why:RW(v).replace(/<[^>]+>/g,''),say:ed(v)}))},
+'race-ri':{type:'race',ic:'🔎',t:'Regelmäßig oder unregelmäßig?',secs:60,sub:'Hat das Verb im simple past -ed oder eine eigene Form?',q:'Wähle:',opts:['regelmäßig','unregelmäßig'],items:[...RV.slice(0,12).map(v=>({p:`${v} → ${ed(v)}`,a:'regelmäßig',why:'-ed'})),...IRV.slice(0,12).map(v=>({p:`${v} → ${PAST[v]}`,a:'unregelmäßig',why:'eigene Form'}))]},
+'chat-wk':{type:'chat',ic:'💬',t:'Chat: Wie war dein Wochenende?',partner:'Lily',sub:'Lily fragt dich nach dem Wochenende. Wähle immer die richtige Antwort oder Frage. Gezählt wird der <b>erste</b> Versuch.',steps:[
+ {them:'Hi! What did you do on Saturday?',opts:['I went to the cinema.','I goed to the cinema.','I go to the cinema yesterday.'],why:'Saturday war vorbei → <b>went</b>.'},
+ {them:'Cool! What did you see?'},
+ {them:'And then?',opts:['We bought some popcorn and ate it in the film.','We buyed some popcorn and ate it in the film.','We bought some popcorn and eated it in the film.'],why:'buy → bought · eat → ate.'},
+ {task:'Sag Lily, dass du Samstag deine Tante besucht hast.',opts:['I visited my aunt on Saturday.','I visitted my aunt on Saturday.','I visit my aunt on Saturday.'],why:'visit → visited (kein Verdoppeln).'},
+ {them:'Nice! I stayed at home and watched TV.'},
+ {task:'Sag Lily, dass du am Sonntag mit dem Fahrrad gefahren bist.',opts:['I rode my bike on Sunday.','I ridden my bike on Sunday.','I rided my bike on Sunday.'],why:'ride → rode.'},
+ {them:'Wow! Did you take any photos?',opts:['Yes, I took lots of photos.','Yes, I taked lots of photos.','Yes, I did take lots of photo.'],why:'take → took.'}]}
+});
+H.setIntro({
+_lesson:{t:'simple past – Aussagen',was:'Mit dem <b>simple past</b> erzählst du, was <b>früher</b> passiert ist und <b>vorbei</b> ist.',warum:'In der Arbeit musst du Verben ins simple past setzen, auch viele unregelmäßige.',
+ schritte:['regelmäßig: -ed (vier Schreibregeln)','unregelmäßig: eigene Form (go – went)','Signalwörter: yesterday, last …, … ago','Alle Personen haben die gleiche Form'],
+ bsp:[['Last summer we flew to Spain.','Letzten Sommer sind wir nach Spanien geflogen.','Lily'],['Ty studied for the test.','Ty hat für den Test gelernt.','Ty'],['My uncle quit his job.','Mein Onkel hat seinen Job gekündigt.','']],
+ merk:'Alle Personen gleich: played · went · quit',
+ fallen:[['I goed home.','I went home.','go ist unregelmäßig.'],['She studyed.','She studied.','Konsonant + y → ied.']]},
+'regel-ed':{rule:'+ ed · + d · verdoppeln · y → ied',t:'-ed richtig schreiben',was:'Vier Schreibregeln für regelmäßige Verben.',schritte:[[E('▶️'),'normal: played'],[E('🤫'),'stummes -e: liked'],[E('✌️'),'verdoppeln: planned'],[E('🔁'),'y → ied: tried']],bsp:[['We played football.','Wir haben Fußball gespielt.','Karam']],merk:'play – played · like – liked · plan – planned · try – tried',fallen:[['planed','planned','verdoppeln.']]},
+unregel:{rule:'go – went · fly – flew · have – had · quit – quit · take – took',t:'Unregelmäßige Verben',was:'Diese Verben haben eine eigene Form.',schritte:[[E('👀'),'Gruppen lernen'],[E('🧠'),'im Satz üben'],[E('🎮'),'Memory & Blitz']],bsp:[['Ty took the bus.','Ty ist mit dem Bus gefahren.','Ty']],merk:'quit – quit – quit: bleibt gleich!',fallen:[['goed','went','unregelmäßig!']]},
+erkennen:{rule:'erst Signalwort, dann: unregelmäßig? sonst -ed',t:'regelmäßig oder unregelmäßig?',was:'So entscheidest du.',schritte:['Signalwort','unregelmäßig?','sonst -ed'],merk:'häufige Verben sind meist unregelmäßig'},
+signal:{rule:'yesterday · last … · … ago · in 2019 → simple past',t:'Signalwörter',was:'Zeitwörter verraten die Zeit.',schritte:[[E('🔔'),'Signalwort finden'],[E('⏪'),'simple past']],bsp:[['Two days ago Lily left her phone on the bus.','Vor zwei Tagen hat Lily ihr Handy im Bus liegen lassen.','Lily']],merk:'deutsches Perfekt → oft simple past',fallen:[['Yesterday I have seen it.','Yesterday I saw it.','yesterday → simple past.']]},
+erzaehlen:{rule:'alle Verben im simple past',t:'Geschichten erzählen',was:'Eine ganze Geschichte in der Vergangenheit.',schritte:['Verb für Verb','regelmäßig? unregelmäßig?','alle Personen gleich'],merk:'Alle Verben der Geschichte → simple past'},
+spiel:{rule:'Memory · Verben-Blitz · -ed-Rennen · Chat',t:'Spiele',was:'Sechs Spiele zum simple past.',schritte:['Start','spielen','Rekord knacken 🏆'],merk:'Jeden Tag eine Runde Verben-Blitz!'},
+fehler:{rule:'went · took · studied · planned · flew',t:'Fehlerdetektiv',was:'Typische Fehler finden.',schritte:['lesen','Fehler antippen','prüfen'],merk:'Kein -ed bei unregelmäßigen Verben'},
+hoeren:{rule:'Vergangenheitsformen hören',t:'Hören',was:'Vergangenes verstehen.',schritte:[[E('🔊'),'anhören'],[E('✅'),'antworten']],merk:'last / ago / yesterday'}
+});
+window.CT2&&window.CT2.fix();
+
+})();
+window.HUBCAP("ws-past");
+(function(){
+/* Lektion: simple past – Verneinung und Fragen: didn’t + Grundform, wasn’t / weren’t, Did you …? / Were you …?, kurze Antworten (Klassenarbeit-Vorbereitung, Dez 2026) */
+const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
+const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
+const {tf,tap}=GX;const B=BX;const {s3,ing,ed,TQ,tapw,pickN,pron,is3,cap,PAST}=WS;
+const E=e=>`<span class="big-ic">${e}</span>`;
+window.LESSON={slug:'ws-past-fragen',title:'simple past: Verneinung, Fragen & Kurzantworten',kicker:'Klassenarbeit-Vorbereitung · Vergangenheit',fr:'didn’t go · wasn’t · weren’t · Did you …? · Were you …? · Yes, I did.',icon:'❓',color:'#9333ea',testN:8,
+ intro:'Hier lernst du, wie du im <b>simple past</b> <b>verneinst</b> und <b>fragst</b>: <b>didn’t + Grundform</b> (<i>Patrick didn’t go to work.</i>), <b>wasn’t / weren’t</b> bei <i>be</i> (<i>This quiz wasn’t difficult.</i>), <b>Did you …?</b> und <b>Were you …?</b> mit Kurzantworten, Fragewörter und Zeitangaben wie <i>yesterday</i> und <i>last night</i>.'};
+const PL=s=>/^(you|we|they|.* and .*|the (shops|girls|boys)|my parents)$/i.test(s);
+const bw=s=>PL(s)?'were':'was';
+const qp=s=>s==='you'?'I':pron(s);
+/* [Subjekt, Grundform, Rest] */
+const PS=[['Ty','go','to the cinema yesterday'],['Lily','buy','a new bag last week'],['my dad','drive','to work this morning'],['the girls','win','the game on Saturday'],['Karam','forget','his keys yesterday'],['Ruby','take','photos at the party'],['my parents','visit','London last year'],['Josh','break','his phone last night'],['Mr Eaton','tell','us a story yesterday'],['they','watch','a film on Friday'],['Ava','eat','pizza for lunch'],['Ryan','play','football after school'],['we','see','a fox in the garden'],['you','do','your homework last night'],['my mum','make','a cake for my birthday'],['Lily','meet','her friends in the park'],['Ty','study','for the test on Sunday'],['the bus','leave','at eight o’clock']];
+const sta=r=>`${cap(r[0])} ${ed(r[1])} ${r[2]}.`;
+const neg=r=>`${cap(r[0])} didn’t ${r[1]} ${r[2]}.`;
+const negL=r=>`${cap(r[0])} did not ${r[1]} ${r[2]}.`;
+const que=r=>`Did ${r[0]} ${r[1]} ${r[2]}?`;
+const yes=r=>`Yes, ${qp(r[0])} did.`;
+const no=r=>`No, ${qp(r[0])} didn’t.`;
+const noL=r=>`No, ${qp(r[0])} did not.`;
+/* be: [Subjekt, Rest] */
+const BS=[['Ty','late for school yesterday'],['the shops','open on Sunday'],['you','at home last night'],['the film','boring'],['Ruby and Lily','at the party'],['the weather','cold last week'],['we','busy last weekend'],['my dad','tired after work'],['the test','easy'],['they','in London last summer']];
+const bsta=r=>`${cap(r[0])} ${bw(r[0])} ${r[1]}.`;
+const bneg=r=>`${cap(r[0])} ${bw(r[0])}n’t ${r[1]}.`;
+const bnegL=r=>`${cap(r[0])} ${bw(r[0])} not ${r[1]}.`;
+const abw=s=>s==="you"?"was":bw(s);
+const bque=r=>`${cap(bw(r[0]))} ${r[0]} ${r[1]}?`;
+const byes=r=>`Yes, ${qp(r[0])} ${abw(r[0])}.`;
+const bno=r=>`No, ${qp(r[0])} ${abw(r[0])}n’t.`;
+const bnoL=r=>`No, ${qp(r[0])} ${abw(r[0])} not.`;
+/* Faktenbank: [Satz mit {0}, richtig, Erklärung] */
+const FB=[['Patrick {0} go to work because he was sick.','didn’t','go ist ein Vollverb → <b>didn’t go</b>.'],['Alaska and Hawaii {0} US states until 1959.','weren’t','be (mehrere) → <b>weren’t</b>.'],['Neil Armstrong {0} walk on Mars in 1969.','didn’t','Vollverb walk → <b>didn’t walk</b>.'],['Pluto {0} discovered until 1930.','wasn’t','be + Partizip (discovered) → <b>wasn’t</b>.'],['Our hamster {0} run away.','didn’t','Vollverb run → <b>didn’t run</b>.'],['This quiz {0} difficult.','wasn’t','be + Adjektiv → <b>wasn’t</b>.'],['The dinosaurs {0} use phones.','didn’t','Vollverb use → <b>didn’t use</b>.'],['Mozart {0} born in London.','wasn’t','born → be → <b>wasn’t</b>.'],['We {0} at home last night. We were at the cinema.','weren’t','we → <b>weren’t</b>.'],['My parents {0} watch TV yesterday.','didn’t','Vollverb watch → <b>didn’t watch</b>.'],['The shops {0} open on Sunday.','weren’t','mehrere → <b>weren’t</b>.'],['Ruby {0} do her homework.','didn’t','Vollverb do → <b>didn’t do</b>.'],['The film {0} very good.','wasn’t','be + Adjektiv → <b>wasn’t</b>.'],['You {0} late for school today.','weren’t','you → <b>weren’t</b>.'],['They {0} play football in the rain.','didn’t','Vollverb play → <b>didn’t play</b>.'],['The Titanic {0} arrive in New York.','didn’t','Vollverb arrive → <b>didn’t arrive</b>.'],['I {0} hungry after the big lunch.','wasn’t','I + be → <b>wasn’t</b>.'],['Lily {0} sleep well last night.','didn’t','Vollverb sleep → <b>didn’t sleep</b>.']];
+const OPT=['didn’t','wasn’t','weren’t'];
+const fbo=r=>[r[1],...OPT.filter(o=>o!==r[1])];
+window.CHAPTERS=[
+{id:'verneinung',kind:'Regel',icon:'🚫',title:'Verneinung: didn’t + Grundform',sub:'Patrick didn’t go to work. · Our hamster didn’t run away.',lv:1,
+html:card('didn’t + Grundform – für alle Personen','🚫','<p>Im simple past verneinst du ein Vollverb mit <b>didn’t</b> (did not) <b>+ Grundform</b>. Das <b>did</b> zeigt schon die Vergangenheit – das Verb selbst bleibt in der <b>Grundform</b>:</p>'+TQ([['Ty went to the cinema.','Ty <b>didn’t go</b> to the cinema.'],['I bought a bag.','I <b>didn’t buy</b> a bag.'],['They watched TV.','They <b>didn’t watch</b> TV.']],['Aussage','Verneinung']))
+ +attn(`<ul><li><s>He didn’t went.</s> → ${F('He didn’t go.')}</li><li><s>We didn’t played.</s> → ${F('We didn’t play.')}</li><li><s>She not went home.</s> → ${F('She didn’t go home.')}</li></ul>`),
+ex:[
+ mc('Welcher Satz ist richtig?',['Patrick didn’t go to work.','Patrick didn’t went to work.','Patrick not go to work.','Patrick doesn’t go to work.'],'didn’t + <b>Grundform</b> go.',{lv:1,fr:true,must:true}),
+ mc('Welcher Satz ist richtig?',['Our hamster didn’t run away.','Our hamster didn’t ran away.','Our hamster wasn’t run away.','Our hamster doesn’t run away.'],'didn’t + <b>run</b>.',{lv:1,fr:true}),
+ ...pickN(PS,10,4).map((r,i)=>wr(`Verneine den Satz: <i>${sta(r)}</i>`,B(neg(r),negL(r)),`didn’t + Grundform <b>${r[1]}</b>: ${neg(r)}`,{lv:i<4?1:2,must:i===0})),
+ ...pickN(PS,6,6).map(r=>gap('Wähle die richtige Form.',`${cap(r[0])} didn’t {0} ${r[2]}.`,[[r[1],ed(r[1]),ed(r[1])===r[1]?r[1]+'ed':s3(r[1])]],`nach didn’t: Grundform <b>${r[1]}</b>.`,{lv:2})),
+ gapw('Verneine das Verb in Klammern.','Karam {0} (not / eat) lunch, and Lily {1} (not / drink) any juice.',[['didn’t eat','did not eat'],['didn’t drink','did not drink']],'didn’t eat · didn’t drink.',{lv:2}),
+ wr('Übersetze: <b>Ich habe gestern nicht gelernt.</b>',B('I didn’t study yesterday.','I did not study yesterday.'),'didn’t + study.',{lv:2}),
+ wr('Übersetze: <b>Wir haben den Bus nicht genommen.</b>',B('We didn’t take the bus.','We did not take the bus.'),'didn’t + take.',{lv:2}),
+ wr('Übersetze: <b>Sie hat mich nicht angerufen.</b>',B('She didn’t call me.','She did not call me.','She didn’t phone me.','She did not phone me.'),'didn’t + call.',{lv:3}),
+]},
+{id:'be-verneinung',kind:'Regel ★★',icon:'⚖️',title:'wasn’t / weren’t oder didn’t?',sub:'Pluto wasn’t discovered until 1930. · Alaska and Hawaii weren’t US states.',lv:2,
+html:card('be hat eine eigene Verneinung','⚖️',TQ([['I / he / she / it','<b>wasn’t</b>','This quiz <b>wasn’t</b> difficult.'],['you / we / they','<b>weren’t</b>','Alaska and Hawaii <b>weren’t</b> US states.'],['alle anderen Verben','<b>didn’t</b> + Grundform','Neil Armstrong <b>didn’t walk</b> on Mars.']],['Person','Verneinung','Beispiel']))
+ +tip('Faustregel: Steht im Satz <b>sein</b> (war, waren – auch in „wurde entdeckt“, „wurde geboren“) → <b>wasn’t / weren’t</b>. Steht ein <b>Tun-Wort</b> (go, walk, run …) → <b>didn’t + Grundform</b>.','💡')
+ +attn(`<ul><li><s>This quiz didn’t difficult.</s> → ${F('This quiz wasn’t difficult.')}</li><li><s>Pluto didn’t discovered.</s> → ${F('Pluto wasn’t discovered until 1930.')}</li><li><s>We didn’t was at home.</s> → ${F('We weren’t at home.')}</li></ul>`),
+ex:[
+ ...pickN(FB,12,3).map((r,i)=>gap('Wähle: didn’t, wasn’t oder weren’t?',r[0],[fbo(r)],r[2],{lv:i<4?1:2,must:i===0})),
+ ...FB.slice(12).map(r=>gap('Wähle: didn’t, wasn’t oder weren’t?',r[0],[fbo(r)],r[2],{lv:2})),
+ seg('didn’t, wasn’t oder weren’t?',OPT,[['The test … easy.','wasn’t'],['They … go to school.','didn’t'],['You … late.','weren’t'],['Ty … at home.','wasn’t'],['We … play football.','didn’t'],['The girls … at the party.','weren’t']],'be (sein) → wasn’t / weren’t · Vollverb → didn’t.',{lv:2}),
+ ...pickN(BS,6,8).map((r,i)=>wr(`Verneine den Satz: <i>${bsta(r)}</i>`,B(bneg(r),bnegL(r)),`${bw(r[0])} → <b>${bw(r[0])}n’t</b>: ${bneg(r)}`,{lv:2})),
+ wr('Übersetze: <b>Das Quiz war nicht schwer.</b>',B('The quiz wasn’t difficult.','The quiz wasn’t hard.','The quiz was not difficult.','The quiz was not hard.'),'wasn’t difficult.',{lv:2}),
+ wr('Übersetze: <b>Wir waren gestern nicht zu Hause.</b>',B('We weren’t at home yesterday.','We were not at home yesterday.','Yesterday we weren’t at home.','Yesterday we were not at home.'),'we → weren’t.',{lv:2}),
+ wr('Übersetze: <b>Mozart wurde nicht in London geboren.</b>',B('Mozart wasn’t born in London.','Mozart was not born in London.'),'born = be → wasn’t.',{lv:3}),
+]},
+{id:'fragen',kind:'Regel ★★',icon:'❓',title:'Fragen: Did you …? Were you …?',sub:'Did you do homework yesterday? – Yes, I did. · Were you busy? – No, I wasn’t.',lv:2,
+html:card('Did + Subjekt + Grundform','❓','<p>Ja/Nein-Fragen im simple past beginnen mit <b>Did</b> (für alle Personen!). Danach kommt das Subjekt und die <b>Grundform</b>:</p>'+TQ([['Did','you','do','your homework yesterday?','Yes, I <b>did</b>. / No, I <b>didn’t</b>.'],['Did','Ty','go','to the cinema?','Yes, he <b>did</b>. / No, he <b>didn’t</b>.']],['Hilfsverb','Subjekt','Grundform','Rest','Kurzantwort']))
+ +card('Bei be: Was / Were an den Anfang','🔄',TQ([['Were','you','late?','Yes, I <b>was</b>. / No, I <b>wasn’t</b>.'],['Was','the film','good?','Yes, it <b>was</b>. / No, it <b>wasn’t</b>.'],['Were','they','at home?','Yes, they <b>were</b>. / No, they <b>weren’t</b>.']],['Was / Were','Subjekt','Rest','Kurzantwort']))
+ +attn(`<ul><li><s>Did you went?</s> → ${F('Did you go?')}</li><li><s>Did you were late?</s> → ${F('Were you late?')}</li><li><s>Yes, I went.</s> → ${F('Yes, I did.')}</li></ul>`),
+ex:[
+ mc('Welche Frage ist richtig?',['Did you do your homework yesterday?','Did you did your homework yesterday?','Do you did your homework yesterday?','You did do your homework yesterday?'],'Did + you + Grundform <b>do</b>.',{lv:1,fr:true,must:true}),
+ mc('Welche Frage ist richtig?',['Were you busy yesterday?','Did you be busy yesterday?','Was you busy yesterday?','Did you were busy yesterday?'],'be → <b>Were</b> you …? (ohne did)',{lv:1,fr:true}),
+ ...pickN(PS,8,5).map((r,i)=>wr(`Mach eine Frage daraus: <i>${sta(r)}</i>`,B(que(r)),`<b>Did</b> ${r[0]} <b>${r[1]}</b> …? (Grundform)`,{lv:i<4?2:3,must:i===0})),
+ ...pickN(BS.filter(r=>r[0]!=='I'),5,7).map(r=>wr(`Mach eine Frage daraus: <i>${bsta(r)}</i>`,B(bque(r)),`<b>${cap(bw(r[0]))}</b> ${r[0]} …?`,{lv:2})),
+ ...pickN(PS,5,9).map(r=>wr(`Antworte mit <b>Ja</b> (Kurzantwort): <i>${que(r)}</i>`,B(yes(r)),`<b>${yes(r)}</b>`,{lv:2})),
+ ...pickN(PS,5,11).map(r=>wr(`Antworte mit <b>Nein</b> (Kurzantwort): <i>${que(r)}</i>`,B(no(r),noL(r)),`<b>${no(r)}</b>`,{lv:2})),
+ ...pickN(BS,4,13).map(r=>wr(`Antworte mit <b>Nein</b> (Kurzantwort): <i>${bque(r)}</i>`,B(bno(r),bnoL(r)),`<b>${bno(r)}</b>`,{lv:2})),
+ ...pickN(BS,3,15).map(r=>wr(`Antworte mit <b>Ja</b> (Kurzantwort): <i>${bque(r)}</i>`,B(byes(r)),`<b>${byes(r)}</b>`,{lv:2})),
+ seg('Did, Was oder Were?',['Did','Was','Were'],[['… you see the film?','Did'],['… you tired?','Were'],['… Ty go home?','Did'],['… the film good?','Was'],['… they at school?','Were'],['… she phone you?','Did']],'Vollverb → Did · be (sein) → Was / Were.',{lv:2}),
+ seg('Welche Kurzantwort passt?',[],[['Did Lily like the film? ✓','Yes, she did.','','',['Yes, she did.','Yes, she was.','Yes, she liked.']],['Were you late? ✗','No, I wasn’t.','','',['No, I wasn’t.','No, I didn’t.','No, I weren’t.']],['Did they win? ✗','No, they didn’t.','','',['No, they didn’t.','No, they weren’t.','No, they don’t.']],['Was the test difficult? ✓','Yes, it was.','','',['Yes, it was.','Yes, it did.','Yes, it were.']]],'Kurzantwort wiederholt das Hilfsverb: did / was / were.',{lv:2}),
+]},
+{id:'fragewoerter',kind:'Regel',icon:'🔎',title:'Fragewörter im simple past',sub:'What did you do yesterday? · What time did you go to bed?',lv:2,
+html:card('Fragewort + did + Subjekt + Grundform','🔎','<p>Mit Fragewort kommt das <b>Fragewort ganz vorne</b>, dann <b>did</b>, das Subjekt und die <b>Grundform</b>:</p>'+TQ([['What did','you','do','yesterday?'],['What time did','you','go','to bed last night?'],['Where did','Lily','eat','lunch?'],['How much money did','you','spend','yesterday?'],['Who did','you','meet','at the party?']],['Fragewort + did','Subjekt','Grundform','Rest']))
+ +tip('Bei <b>be</b> gibt es kein did: <i>Where <b>were</b> you last night? – Why <b>was</b> he late?</i>','💡'),
+ex:[
+ ord('Bilde die Frage.',['What','did','you','do','yesterday','?'],'What did you do yesterday?',[],{lv:2,must:true}),
+ ord('Bilde die Frage.',['What','time','did','you','go','to','bed','last','night','?'],'What time did you go to bed last night?',[],{lv:2}),
+ ord('Bilde die Frage.',['How','much','money','did','you','spend','yesterday','?'],'How much money did you spend yesterday?',[],{lv:3}),
+ ord('Bilde die Frage.',['Where','did','Lily','eat','lunch','?'],'Where did Lily eat lunch?',[],{lv:2}),
+ ord('Bilde die Frage.',['Why','did','Ty','leave','early','?'],'Why did Ty leave early?',[],{lv:2}),
+ ord('Bilde die Frage.',['Who','did','you','meet','at','the','party','?'],'Who did you meet at the party?',[],{lv:2}),
+ ord('Bilde die Frage.',['Were','you','late','?'],'Were you late?',[],{lv:1}),
+ ord('Bilde die Frage.',['Did','you','do','homework','yesterday','?'],'Did you do homework yesterday?',[],{lv:1}),
+ ord('Bilde die Frage.',['Were','you','busy','?'],'Were you busy?',[],{lv:1}),
+ gap('Wähle das Hilfsverb.','What time {0} you go to bed last night?',[['did','were','do']],'Vollverb go → <b>did</b>.',{lv:1}),
+ gap('Wähle das Hilfsverb.','Where {0} you last night?',[['were','did','was']],'be → <b>were</b> (you).',{lv:2}),
+ gap('Wähle das Hilfsverb.','Why {0} Ty late for school?',[['was','did','were']],'be → <b>was</b> (Ty).',{lv:2}),
+ gap('Wähle das Hilfsverb.','How much money {0} you spend yesterday?',[['did','were','do']],'Vollverb spend → <b>did</b>.',{lv:2}),
+ gap('Wähle das Fragewort.','{0} did you do yesterday? – I played football.',[['What','Where','Who']],'Antwort ist eine Tätigkeit → What.',{lv:1}),
+ gap('Wähle das Fragewort.','{0} did you go last weekend? – To London.',[['Where','When','What']],'Antwort = Ort → Where.',{lv:1}),
+ gap('Wähle das Fragewort.','{0} did you get home? – At six o’clock.',[['What time','Where','Why']],'Uhrzeit → What time.',{lv:2}),
+ wr('Stell die Frage: <i>Du willst wissen, was Ty gestern gemacht hat.</i>',B('What did Ty do yesterday?','What did he do yesterday?'),'What + <b>did</b> + Ty + <b>do</b>?',{lv:2}),
+ wr('Stell die Frage: <i>Du fragst, wann Lily gestern ins Bett gegangen ist.</i>',B('What time did Lily go to bed yesterday?','When did Lily go to bed yesterday?','What time did she go to bed yesterday?','When did she go to bed yesterday?','What time did Lily go to bed last night?','When did Lily go to bed last night?'),'What time + did + Lily + <b>go</b> …?',{lv:3}),
+ wr('Stell die Frage: <i>Du fragst, wo Karam gestern gegessen hat.</i>',B('Where did Karam eat yesterday?','Where did he eat yesterday?'),'Where + did + Karam + <b>eat</b>?',{lv:2}),
+ wr('Stell die Frage: <i>Du fragst, wie viel Geld Ruby ausgegeben hat.</i>',B('How much money did Ruby spend?','How much money did she spend?','How much money did Ruby spend yesterday?','How much money did she spend yesterday?'),'How much money + did + Ruby + <b>spend</b>?',{lv:3}),
+]},
+{id:'zeitangaben',kind:'Regel',icon:'🕰️',title:'Zeitangaben: yesterday, last night, ago',sub:'yesterday · last night · two days ago · in 2020 · this morning',lv:1,
+html:card('Zeitangaben im simple past','🕰️',TQ([['yesterday','gestern'],['yesterday morning / afternoon / evening','gestern Morgen / Nachmittag / Abend'],['last night / week / month / year / weekend','letzte Nacht / Woche / …'],['two days ago · an hour ago','vor zwei Tagen · vor einer Stunde'],['this morning (wenn es schon vorbei ist)','heute Morgen'],['in 2020 · on Monday · at six o’clock','2020 · am Montag · um sechs']],['Englisch','Deutsch']))
+ +tip('Zeitangaben stehen am <b>Ende</b> oder am <b>Anfang</b> des Satzes: <i>Ty went home <b>yesterday</b>.</i> – <i><b>Yesterday</b> Ty went home.</i>','💡'),
+ex:[
+ mul('Welche Zeitangaben passen zum <b>simple past</b>?',[['yesterday',1],['last night',1],['two days ago',1],['every day',0],['tomorrow',0],['in 2020',1]],'yesterday, last …, … ago, in 2020 → Vergangenheit.',{lv:1,must:true}),
+ mt('Was gehört zusammen?',[['yesterday','gestern'],['last night','letzte Nacht'],['two days ago','vor zwei Tagen'],['last weekend','letztes Wochenende'],['this morning','heute Morgen']],'Zeitangaben.',{lv:1}),
+ gap('Wähle die passende Zeitangabe.','I went to bed at ten {0}.',[['last night','tomorrow','every day']],'went → Vergangenheit.',{lv:1}),
+ gap('Wähle die passende Zeitangabe.','We visited my gran {0}.',[['two days ago','next week','tomorrow']],'visited → Vergangenheit.',{lv:1}),
+ gap('Wähle die passende Zeitangabe.','Ty didn’t come to school {0} because he was ill.',[['yesterday','tomorrow','next week']],'didn’t come → Vergangenheit.',{lv:2}),
+ gapw('Ergänze: <i>vor drei Tagen</i>','We saw a film three days {0}.',[['ago']],'… ago = vor …',{lv:1}),
+ gapw('Ergänze: <i>letzte Woche</i>','Lily bought a new phone {0} week.',[['last']],'last week = letzte Woche.',{lv:1}),
+ wr('Übersetze: <b>Wo warst du gestern Abend?</b>',B('Where were you last night?','Where were you yesterday evening?','Where were you yesterday?'),'be → Where <b>were</b> you …?',{lv:2}),
+ wr('Übersetze: <b>Hast du gestern Hausaufgaben gemacht?</b>',B('Did you do homework yesterday?','Did you do your homework yesterday?'),'Did + you + do.',{lv:2}),
+ wr('Übersetze: <b>Wie viel Geld hast du gestern ausgegeben?</b>',B('How much money did you spend yesterday?'),'How much money + did + you + spend.',{lv:3}),
+ wr('Übersetze: <b>Warst du gestern beschäftigt?</b>',B('Were you busy yesterday?'),'Were you …?',{lv:2}),
+]},
+{id:'spiel',kind:'Spiel',icon:'🎮',title:'Spiele: didn’t-Blitz, Fragen-Rennen & Interview',sub:'didn’t · wasn’t · weren’t · Did · Was · Were',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="race-neg" style="--c:#9333ea"></div><div class="wg" data-wg="race-dwv" style="--c:#9333ea"></div><div class="wg" data-wg="race-qq" style="--c:#9333ea"></div><div class="wg" data-wg="chat-yes" style="--c:#9333ea"></div>',
+ex:[seg('Schnell-Check',['Did','Were'],[['… you see it?','Did'],['… you late?','Were'],['… they win?','Did']],'Vollverb → Did · be → Was / Were.')]},
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'didn’t went · Did you were …? · This quiz didn’t difficult',lv:2,
+html:attn(`<ul><li><s>He didn’t went.</s> → ${F('He didn’t go.')}</li><li><s>This quiz didn’t difficult.</s> → ${F('This quiz wasn’t difficult.')}</li><li><s>Did you went home?</s> → ${F('Did you go home?')}</li><li><s>Did you were late?</s> → ${F('Were you late?')}</li><li><s>Yes, I went.</s> → ${F('Yes, I did.')}</li></ul>`,'Die häufigsten Fehler'),
+ex:[
+ det('Finde den Fehler.','Patrick [didn’t went|didn’t go] to work.','didn’t + Grundform.',{lv:1,must:true}),
+ det('Finde den Fehler.','This quiz [didn’t|wasn’t] difficult.','be → wasn’t.',{lv:1}),
+ det('Finde den Fehler.','Did you [went|go] to school yesterday?','Did + Grundform.',{lv:1}),
+ det('Finde den Fehler.','[Did you be|Were you] busy?','be → Were you …?',{lv:2}),
+ det('Finde den Fehler.','Did Ty go to London? – Yes, he [went|did].','Kurzantwort mit did.',{lv:2}),
+ det('Finde den Fehler.','Alaska and Hawaii [wasn’t|weren’t] US states in 1950.','mehrere → weren’t.',{lv:2}),
+ det('Finde den Fehler.','What time [you did|did you] go to bed?','Fragewort + did + you.',{lv:2}),
+ det('Finde den Fehler.','Our hamster didn’t [ran|run] away.','didn’t + Grundform.',{lv:2}),
+ wr('Verbessere: <i>We didn’t played football.</i>',B('We didn’t play football.'),'didn’t + Grundform <b>play</b>.',{lv:2}),
+ wr('Verbessere: <i>Where did you were yesterday?</i>',B('Where were you yesterday?'),'be → Where <b>were</b> you?',{lv:3}),
+]},
+{id:'hoeren',kind:'Hören',icon:'🎧',title:'Hören: Fragen und Antworten über gestern',sub:'Did you …? Were you …?',lv:2,
+html:hoer('Achte auf <b>Did / Were / Was</b> am Anfang und auf <b>didn’t / wasn’t</b> in den Antworten.'),
+ex:[
+ mc('Hör zu: Welche Kurzantwort passt?',['No, I didn’t.','No, I wasn’t.','No, I don’t.','No, I weren’t.'],'🔊 «Did you do your homework yesterday?» → <b>No, I didn’t.</b>',{au:'Did you do your homework yesterday?',say:false,lv:1}),
+ mc('Hör zu: Welche Kurzantwort passt?',['Yes, I was.','Yes, I did.','Yes, I were.','Yes, I am.'],'🔊 «Were you busy yesterday?» → <b>Yes, I was.</b>',{au:'Were you busy yesterday?',say:false,lv:1}),
+ mc('Hör zu: Wann ist Ty ins Bett gegangen?',['um zehn','um neun','um elf','um Mitternacht'],'«I went to bed at ten.»',{au:[['Lily','What time did you go to bed last night, Ty?'],['Ty','I went to bed at ten.']],lv:2}),
+ mc('Hör zu: Warum war Josh nicht in der Schule?',['Er war krank.','Er hatte Urlaub.','Er hat den Bus verpasst.','Er hat verschlafen.'],'«He wasn’t at school because he was ill.»',{au:[['Ruby','Josh wasn’t at school yesterday because he was ill.']],lv:2}),
+ gapw('Hör zu und ergänze.','Karam {0} come to the party because he {1} ill.',[['didn’t','did not'],['was']],'didn’t · was.',{au:'Karam didn’t come to the party because he was ill.',lv:2}),
+]},
+];
+window.TEST_EX=[
+ wr('Verneine: <i>Patrick went to work.</i>',B('Patrick didn’t go to work.','Patrick did not go to work.'),'didn’t + go',{ref:'verneinung',tag:'didn’t + Grundform'}),
+ gap('Wähle.','This quiz {0} difficult.',[['wasn’t','didn’t','weren’t']],'be → wasn’t',{ref:'be-verneinung',tag:'wasn’t / weren’t'}),
+ gap('Wähle.','Alaska and Hawaii {0} US states until 1959.',[['weren’t','wasn’t','didn’t']],'mehrere → weren’t',{ref:'be-verneinung',tag:'wasn’t / weren’t'}),
+ gap('Wähle.','Neil Armstrong {0} walk on Mars.',[['didn’t','wasn’t','weren’t']],'Vollverb → didn’t',{ref:'be-verneinung',tag:'didn’t vs. wasn’t'}),
+ wr('Mach eine Frage daraus: <i>Karam did his homework yesterday.</i>',B('Did Karam do his homework yesterday?','Did he do his homework yesterday?'),'Did + do',{ref:'fragen',tag:'Frage mit Did'}),
+ wr('Antworte (✗): <i>Were you late?</i>',B('No, I wasn’t.','No, I was not.'),'No, I wasn’t.',{ref:'fragen',tag:'Kurzantwort'}),
+ ord('Bilde die Frage.',['What','time','did','you','go','to','bed','?'],'What time did you go to bed?',[],{ref:'fragewoerter',tag:'Frage'}),
+ gap('Welches Hilfsverb?','Where {0} you last night?',[['were','did','was']],'be → were',{ref:'fragewoerter',tag:'Frage'}),
+ det('Finde den Fehler.','Did you [went|go] home?','Did + Grundform',{ref:'fehler'}),
+];
+window.TEST_EX.forEach(e=>{e.sec='Teil 4 · simple past: Verneinung & Fragen';});
+H.setRun({verneinung:6,'be-verneinung':7,fragen:9,fragewoerter:6,zeitangaben:4,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'race-neg':{type:'race',ic:'🚫',t:'didn’t, wasn’t oder weren’t?',secs:60,sub:'Welche Verneinung passt?',q:'Wähle:',opts:OPT,items:FB.map(r=>({p:r[0].replace('{0}','…'),a:r[1],why:r[2].replace(/<[^>]+>/g,'')}))},
+'race-dwv':{type:'race',ic:'❓',t:'Fragen-Rennen: Did, Was oder Were?',secs:60,sub:'Wie fängt die Frage an?',q:'Wähle den Anfang:',opts:['Did','Was','Were'],items:[...PS.map(r=>({p:`… ${r[0]} ${r[1]} ${r[2]}?`,a:'Did',why:'Vollverb → Did'})),...BS.filter(r=>r[0]!=='I').map(r=>({p:`… ${r[0]} ${r[1]}?`,a:cap(bw(r[0])),why:`${r[0]} → ${bw(r[0])}`}))]},
+'race-qq':{type:'race',ic:'🎯',t:'Welche Frage ist richtig?',secs:60,sub:'Wähle die richtige Frage.',q:'Welche Frage ist richtig?',items:[
+ {p:'Du fragst: Was hast du gestern gemacht?',a:'What did you do yesterday?',o:['What did you did yesterday?','What you did yesterday?']},{p:'Du fragst: Warst du spät dran?',a:'Were you late?',o:['Did you be late?','Was you late?']},
+ {p:'Du fragst: Hast du Hausaufgaben gemacht?',a:'Did you do homework?',o:['Did you did homework?','Do you did homework?']},{p:'Du fragst: Wo warst du?',a:'Where were you?',o:['Where did you were?','Where you were?']},
+ {p:'Du fragst: Wann bist du gegangen?',a:'When did you go?',o:['When did you went?','When you did go?']},{p:'Du fragst: War Ty beschäftigt?',a:'Was Ty busy?',o:['Did Ty be busy?','Were Ty busy?']},
+ {p:'Du fragst: Hat Lily gewonnen?',a:'Did Lily win?',o:['Did Lily won?','Was Lily win?']},{p:'Du fragst: Was hast du gekauft?',a:'What did you buy?',o:['What did you bought?','What bought you?']}]},
+'chat-yes':{type:'chat',ic:'💬',t:'Interview: Dein gestriger Tag',partner:'Ruby',sub:'Ruby macht ein Interview für die Schülerzeitung. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
+ {them:'Hi! Can I ask you a few questions about yesterday?'},
+ {them:'Were you busy yesterday?',opts:['Yes, I was. I had lots of homework.','Yes, I did. I had lots of homework.','Yes, I were. I had lots of homework.'],why:'Were you …? → <b>Yes, I was.</b>'},
+ {them:'Did you play football after school?',opts:['No, I didn’t. I stayed at home.','No, I wasn’t. I stayed at home.','No, I don’t. I stayed at home.'],why:'Did you …? → <b>No, I didn’t.</b>'},
+ {task:'Frag Ruby, was sie gestern gemacht hat.',opts:['What did you do yesterday?','What you did yesterday?','What did you did yesterday?'],why:'What + did + you + do.'},
+ {them:'I went to the cinema with Lily.'},
+ {task:'Frag Ruby, ob der Film gut war.',opts:['Was the film good?','Did the film good?','Did the film be good?'],why:'be → <b>Was</b> the film …?'},
+ {them:'No, it wasn’t. It was boring!'},
+ {task:'Frag Ruby, wann sie nach Hause gegangen ist.',opts:['What time did you go home?','What time you went home?','What time did you went home?'],why:'What time + did + you + go.'},
+ {them:'We went home at nine. Thanks for the interview!'}]}
+});
+H.setIntro({
+_lesson:{t:'simple past – Verneinung & Fragen',was:'So <b>verneinst</b> du und <b>fragst</b> du im simple past.',warum:'In der Arbeit musst du mit didn’t, wasn’t / weren’t und Did you …? / Were you …? arbeiten.',
+ schritte:['Verneinung: didn’t + Grundform','be: wasn’t / weren’t','Frage: Did + Subjekt + Grundform …?','be-Frage: Was / Were + Subjekt …?'],
+ bsp:[['Patrick didn’t go to work.','Patrick ist nicht zur Arbeit gegangen.','Ty'],['Did you do homework yesterday? – Yes, I did.','Hast du gestern Hausaufgaben gemacht? – Ja.',''],['Were you busy? – No, I wasn’t.','Warst du beschäftigt? – Nein.','']],
+ merk:'didn’t + Grundform · Was / Were ohne did',
+ fallen:[['He didn’t went.','He didn’t go.','Grundform nach didn’t.'],['Did you were late?','Were you late?','be ohne did.']]},
+verneinung:{rule:'didn’t + Grundform',t:'didn’t + Grundform',was:'Verneinung von Vollverben.',schritte:[[V.b('didn’t','v'),'Hilfsverb'],[V.b('go','v'),'Grundform']],bsp:[['Ty didn’t go to the cinema.','Ty ist nicht ins Kino gegangen.','Ty']],merk:'Das did zeigt die Vergangenheit',fallen:[['He didn’t went.','He didn’t go.','Grundform!']]},
+'be-verneinung':{rule:'wasn’t / weren’t bei be · didn’t bei Vollverben',t:'wasn’t / weren’t oder didn’t',was:'be hat eine eigene Verneinung.',schritte:[[V.b('wasn’t','v'),'I / he / she / it'],[V.b('weren’t','v'),'you / we / they'],[V.b('didn’t','v'),'Vollverb']],bsp:[['This quiz wasn’t difficult.','Das Quiz war nicht schwer.','']],merk:'sein → wasn’t / weren’t',fallen:[['didn’t difficult','wasn’t difficult','be!']]},
+fragen:{rule:'Did + Subjekt + Grundform? · Was / Were + Subjekt …?',t:'Fragen und Kurzantworten',was:'Ja/Nein-Fragen im simple past.',schritte:[[V.b('Did','v'),'Hilfsverb'],[V.b('you','s'),'Subjekt'],[V.b('go','v'),'Grundform']],bsp:[['Did you do homework yesterday? – Yes, I did.','Hast du gestern Hausaufgaben gemacht? – Ja.','']],merk:'Kurzantwort wiederholt did / was / were',fallen:[['Did you went?','Did you go?','Grundform.']]},
+fragewoerter:{rule:'Fragewort + did + Subjekt + Grundform',t:'Fragewörter',was:'What did you do yesterday?',schritte:[[E('🔎'),'Fragewort'],[V.b('did','v'),'Hilfsverb'],[V.b('you','s'),'Subjekt'],[V.b('do','v'),'Grundform']],bsp:[['What time did you go to bed last night?','Um wie viel Uhr bist du gestern ins Bett gegangen?','']],merk:'bei be: Where were you?',fallen:[['Where did you were?','Where were you?','be ohne did.']]},
+zeitangaben:{rule:'yesterday · last night · … ago · in 2020',t:'Zeitangaben',was:'Signalwörter für die Vergangenheit.',schritte:[[E('🔔'),'Signalwort'],[E('⏪'),'simple past']],merk:'Zeitangaben am Ende oder Anfang'},
+spiel:{rule:'didn’t-Blitz · Fragen-Rennen · Interview',t:'Spiele',was:'Vier Spiele.',schritte:['Start','spielen','Rekord knacken 🏆'],merk:'Did · Was · Were – blitzschnell!'},
+fehler:{rule:'didn’t go · wasn’t · Were you …? · Yes, I did.',t:'Fehlerdetektiv',was:'Typische Fehler finden.',schritte:['lesen','Fehler antippen','prüfen'],merk:'Nach did / didn’t immer die Grundform'},
+hoeren:{rule:'Did / Were / Was hören',t:'Hören',was:'Fragen und Antworten verstehen.',schritte:[[E('🔊'),'anhören'],[E('✅'),'antworten']],merk:'Kurzantwort = Hilfsverb'}
+});
+window.CT2&&window.CT2.fix();
+
+})();
+window.HUBCAP("ws-past-fragen");
+(function(){
+/* Lektion: going to future – Pläne, Fragen, Kurzantworten, Verneinung, Zeitangaben (Klassenarbeit-Vorbereitung, Dez 2026) */
+const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
+const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
+const {tf,tap}=GX;const B=BX;const {s3,ing,ed,TQ,tapw,pickN,pron,is3,cap,PAST}=WS;
+const E=e=>`<span class="big-ic">${e}</span>`;
+window.LESSON={slug:'ws-goingto',title:'going to future: Pläne & Vorhersagen',kicker:'Klassenarbeit-Vorbereitung · Zukunft',fr:'I’m going to … · Are you going to …? · She isn’t going to …',icon:'🚀',color:'#0d9488',testN:8,
+ intro:'Mit <b>going to</b> sprichst du über <b>Pläne</b> (<i>I’m going to see a movie next week.</i>) und über <b>Vorhersagen mit Anzeichen</b> (<i>Look at the clouds! It’s going to rain.</i>). Du übst <b>am / is / are + going to + Grundform</b>, <b>Fragen</b> (<i>What are you going to do tonight?</i>), <b>Kurzantworten</b>, <b>Verneinung</b> und <b>Zeitangaben</b>.'};
+const PL=s=>/^(you|we|they|the (girls|boys)|my parents)$/i.test(s);
+const bp=s=>s==='I'?'am':PL(s)?'are':'is';
+const qp=s=>s==='you'?'I':pron(s);
+/* [Subjekt, Grundform, Rest] */
+const G=[['I','see','a movie next week'],['Lily','visit','her gran tomorrow'],['we','play','football after school'],['Ty','cook','dinner tonight'],['my parents','travel','to Spain in the summer'],['Karam','buy','a new bike next month'],['the girls','watch','a film on Saturday'],['Ruby','study','for the test this weekend'],['they','have','a party on Friday'],['my brother','get','a puppy soon'],['you','do','your homework after class'],['Josh','take','the bus tomorrow morning'],['Ava','make','a cake for the party'],['we','go','to London next summer'],['my mum','call','the doctor in the morning']];
+const GQ=G.filter(r=>r[0]!=='I');
+const stm=r=>r[0]==='I'?B(`I am going to ${r[1]} ${r[2]}.`,`I’m going to ${r[1]} ${r[2]}.`):B(`${cap(r[0])} ${bp(r[0])} going to ${r[1]} ${r[2]}.`);
+const stmS=r=>r[0]==='I'?`I’m going to ${r[1]} ${r[2]}.`:`${cap(r[0])} ${bp(r[0])} going to ${r[1]} ${r[2]}.`;
+const negs=r=>{const be=bp(r[0]);if(r[0]==='I')return B(`I’m not going to ${r[1]} ${r[2]}.`,`I am not going to ${r[1]} ${r[2]}.`);const sh=be==='are'?'aren’t':'isn’t';return B(`${cap(r[0])} ${sh} going to ${r[1]} ${r[2]}.`,`${cap(r[0])} ${be} not going to ${r[1]} ${r[2]}.`,`${cap(r[0])}’${be==='are'?'re':'s'} not going to ${r[1]} ${r[2]}.`);};
+const negS=r=>negs(r)[0];
+const que=r=>`${cap(bp(r[0]))} ${r[0]} going to ${r[1]} ${r[2]}?`;
+const yes=r=>`Yes, ${qp(r[0])} ${bp(r[0])==='are'&&qp(r[0])==='I'?'am':bp(r[0])}.`;
+const no=r=>{const w=qp(r[0]);const b=w==='I'?'am':w==='we'||w==='they'?'are':'is';return b==='am'?B('No, I’m not.','No, I am not.'):B(`No, ${w} ${b==='are'?'aren’t':'isn’t'}.`,`No, ${w} ${b} not.`,`No, ${w}’${b==='are'?'re':'s'} not.`);};
+const yesA=r=>{const w=qp(r[0]);const b=w==='I'?'am':w==='we'||w==='they'?'are':'is';return `Yes, ${w} ${b}.`;};
+const noS=r=>no(r)[0];
+const QB=[['What are you going to do after class?','I’m going to play football.'],['What are you going to do tomorrow morning?','I’m going to sleep late.'],['What are you going to do tonight?','I’m going to watch a film.'],['How are you going to get home?','I’m going to take the bus.'],['Are you going to see a movie next week?','Yes, I am. I’m going to see a comedy.'],['Where are you going to go on Saturday?','I’m going to go to the park.'],['Who are you going to meet after school?','I’m going to meet my friend Karam.'],['What time are you going to leave?','I’m going to leave at six o’clock.'],['Why are you going to study tonight?','Because I’m going to write a test tomorrow.'],['When are you going to do your homework?','I’m going to do it after dinner.']];
+const DIS=a=>a.startsWith('Yes')?[a,'Yes, I did. I’m going to see a comedy.','Yes, I do. I’m going to see a comedy.']:[a,a.replace('I’m going to','I am going'),a.replace('Because I’m going to','Because I going to').replace('I’m going to','I going to')];
+const GS=['going to ist','tomorrow','tonight','next week','after class','this weekend','soon','in two days'];
+window.CHAPTERS=[
+{id:'regel',kind:'Regel',icon:'🚀',title:'am / is / are + going to + Grundform',sub:'I’m going to see a movie. · It’s going to rain.',lv:1,
+html:card('Pläne und Vorhersagen','🚀','<p>Mit <b>going to</b> sagst du, was du <b>vorhast</b> (Plan) oder was <b>gleich passieren wird</b>, weil man es schon sieht (Vorhersage):</p><ul><li>Plan: <i>I’m going to see a movie next week.</i></li><li>Vorhersage: <i>Look at the clouds! It’s going to rain.</i></li></ul>'+TQ([['I','am','going to','play','I’m going to play football.'],['he / she / it','is','going to','play','Ty is going to play football.'],['you / we / they','are','going to','play','We are going to play football.']],['Person','be','','Grundform','Beispiel']))
+ +attn(`<ul><li><s>I going to play.</s> → ${F('I’m going to play.')} (be nicht vergessen)</li><li><s>She is going to plays.</s> → ${F('She is going to play.')} (nach to: Grundform, kein -s)</li><li><s>We are going play.</s> → ${F('We are going to play.')} (to nicht vergessen)</li></ul>`),
+ex:[
+ mc('Welcher Satz ist richtig?',['I’m going to see a movie next week.','I going to see a movie next week.','I’m going to seeing a movie next week.','I’m go to see a movie next week.'],'<b>am</b> + going to + Grundform.',{lv:1,fr:true,must:true}),
+ mc('Welcher Satz ist richtig?',['Lily is going to visit her gran tomorrow.','Lily is going to visits her gran tomorrow.','Lily going to visit her gran tomorrow.','Lily are going to visit her gran tomorrow.'],'is + going to + <b>visit</b> (ohne -s).',{lv:1,fr:true}),
+ gap('Wähle am, is oder are.','We {0} going to play football after school.',[['are','is','am']],'we → are.',{lv:1}),
+ gap('Wähle am, is oder are.','My brother {0} going to get a puppy soon.',[['is','are','am']],'my brother = he → is.',{lv:1}),
+ gap('Wähle am, is oder are.','I {0} going to study tonight.',[['am','is','are']],'I → am.',{lv:1}),
+ gap('Wähle am, is oder are.','The girls {0} going to watch a film on Saturday.',[['are','is','am']],'the girls = they → are.',{lv:1}),
+ ...pickN(G,9,5).map((r,i)=>wr(`Schreibe den Satz mit going to: <i>${cap(r[0])} – ${r[1]} – ${r[2]}</i>`,stm(r),`${bp(r[0])} going to + ${r[1]}: <b>${stmS(r)}</b>`,{lv:i<4?1:2,must:i===0})),
+ mc('Vorhersage: Am Himmel sind dunkle Wolken. Welcher Satz passt?',['It’s going to rain.','It rains tomorrow.','It’s going to raining.','It going to rain.'],'Vorhersage mit Anzeichen → <b>is going to</b>.',{lv:2}),
+ mc('Vorhersage: Ein Mann auf dem Fahrrad sieht die Straße nicht und fährt auf eine Mauer zu. Welcher Satz passt?',['Look out! He’s going to crash!','Look out! He crashes!','Look out! He’s going to crashes!','Look out! He going to crash!'],'Anzeichen + gleich → <b>is going to</b>.',{lv:3}),
+ gapw('Ergänze going to + Verb.','Ty {0} (play) football and his sisters {1} (watch) TV.',[['is going to play'],['are going to watch']],'is going to play · are going to watch.',{lv:2}),
+ wr('Übersetze: <b>Ich werde morgen meine Oma besuchen.</b>',B('I am going to visit my gran tomorrow.','I’m going to visit my gran tomorrow.','I am going to visit my grandma tomorrow.','I’m going to visit my grandma tomorrow.','I am going to visit my grandmother tomorrow.','I’m going to visit my grandmother tomorrow.'),'am going to visit.',{lv:2}),
+ wr('Übersetze: <b>Wir werden nächste Woche nach London fliegen.</b>',B('We are going to fly to London next week.','We’re going to fly to London next week.'),'are going to fly.',{lv:2}),
+]},
+{id:'fragen',kind:'Regel ★★',icon:'❓',title:'Fragen & Kurzantworten mit going to',sub:'Are you going to see a movie next week? – Yes, I am.',lv:2,
+html:card('be nach vorne','❓','<p>Bei <b>going to</b> ziehst du <b>am / is / are</b> an den Satzanfang – <b>kein do / does</b>:</p>'+TQ([['Are','you','going to','see a movie next week?','Yes, I <b>am</b>. / No, I’m <b>not</b>.'],['Is','Lily','going to','visit her gran?','Yes, she <b>is</b>. / No, she <b>isn’t</b>.'],['Are','they','going to','play football?','Yes, they <b>are</b>. / No, they <b>aren’t</b>.']],['be','Subjekt','','Rest','Kurzantwort']))
+ +card('Mit Fragewort','🔎','<p><b>What</b> are you going to do after class? · <b>How</b> are you going to get home? · <b>Where</b> is she going to go? · <b>Who</b> are you going to meet? · <b>When</b> is he going to leave?</p>')
+ +attn(`<ul><li><s>Do you going to see a movie?</s> → ${F('Are you going to see a movie?')}</li><li><s>Yes, I do.</s> → ${F('Yes, I am.')}</li><li><s>No, I’m going not.</s> → ${F('No, I’m not.')}</li></ul>`),
+ex:[
+ mc('Welche Frage ist richtig?',['Are you going to see a movie next week?','Do you going to see a movie next week?','Are you going to seeing a movie next week?','You are going to see a movie next week?'],'<b>Are</b> + you + going to + Grundform.',{lv:1,fr:true,must:true}),
+ mc('Welche Frage ist richtig?',['What are you going to do tonight?','What do you going to do tonight?','What you are going to do tonight?','What are you go to do tonight?'],'What + <b>are</b> + you + going to + do.',{lv:1,fr:true}),
+ ...pickN(GQ,8,3).map((r,i)=>wr(`Mach eine Frage daraus: <i>${stmS(r)}</i>`,B(que(r)),`<b>${cap(bp(r[0]))}</b> ${r[0]} going to ${r[1]} …?`,{lv:i<4?2:3,must:i===0})),
+ ...pickN(GQ,5,7).map(r=>wr(`Antworte mit <b>Ja</b> (Kurzantwort): <i>${que(r)}</i>`,B(yesA(r)),`<b>${yesA(r)}</b>`,{lv:2})),
+ ...pickN(GQ,5,9).map(r=>wr(`Antworte mit <b>Nein</b> (Kurzantwort): <i>${que(r)}</i>`,no(r),`<b>${noS(r)}</b>`,{lv:2})),
+ seg('Welche Kurzantwort passt?',[],[['Are you going to see a movie? ✓','Yes, I am.','','',['Yes, I am.','Yes, I do.','Yes, I go.']],['Is Lily going to come? ✗','No, she isn’t.','','',['No, she isn’t.','No, she doesn’t.','No, she not.']],['Are they going to win? ✓','Yes, they are.','','',['Yes, they are.','Yes, they do.','Yes, they will.']],['Is Ty going to play? ✗','No, he isn’t.','','',['No, he isn’t.','No, he doesn’t.','No, he don’t.']]],'Kurzantwort = Yes / No + Pronomen + <b>be</b>.',{lv:2}),
+ ord('Bilde die Frage.',['What','are','you','going','to','do','after','class','?'],'What are you going to do after class?',[],{lv:2}),
+ ord('Bilde die Frage.',['How','are','you','going','to','get','home','?'],'How are you going to get home?',[],{lv:2}),
+ ord('Bilde die Frage.',['Are','you','going','to','see','a','movie','next','week','?'],'Are you going to see a movie next week?',[],{lv:2}),
+ ord('Bilde die Frage.',['What','are','you','going','to','do','tomorrow','morning','?'],'What are you going to do tomorrow morning?',[],{lv:2}),
+ ord('Bilde die Frage.',['Where','is','Ty','going','to','go','on','Saturday','?'],'Where is Ty going to go on Saturday?',[],{lv:3}),
+ wr('Übersetze: <b>Was wirst du heute Abend machen?</b>',B('What are you going to do tonight?','What are you going to do this evening?'),'What + are + you + going to + do.',{lv:2}),
+ wr('Übersetze: <b>Wie wirst du nach Hause kommen?</b>',B('How are you going to get home?','How are you going to go home?','How are you going to come home?'),'How + are + you + going to + get.',{lv:3}),
+ wr('Stell die Frage: <i>Du fragst Ruby, wen sie nach der Schule treffen wird.</i>',B('Who is Ruby going to meet after school?','Who is she going to meet after school?','Who are you going to meet after school?'),'Who + is + Ruby + going to + meet.',{lv:3}),
+]},
+{id:'verneinung',kind:'Regel',icon:'🚫',title:'Verneinung: isn’t / aren’t / I’m not going to',sub:'She isn’t going to come. · We aren’t going to play.',lv:2,
+html:card('not gehört hinter am / is / are','🚫',TQ([['I','I’m <b>not</b> going to','I’m not going to watch TV.'],['he / she / it','<b>isn’t</b> going to','Lily isn’t going to come.'],['you / we / they','<b>aren’t</b> going to','We aren’t going to play.']],['Person','Verneinung','Beispiel']))
+ +attn(`<ul><li><s>She doesn’t going to come.</s> → ${F('She isn’t going to come.')}</li><li><s>I amn’t going to watch.</s> → ${F('I’m not going to watch.')}</li></ul>`),
+ex:[
+ mc('Welcher Satz ist richtig?',['She isn’t going to come tomorrow.','She doesn’t going to come tomorrow.','She not going to come tomorrow.','She isn’t going to comes tomorrow.'],'is + not → <b>isn’t</b> going to + Grundform.',{lv:1,fr:true,must:true}),
+ mc('Welcher Satz ist richtig?',['We aren’t going to play football.','We don’t going to play football.','We aren’t going play football.','We aren’t going to playing football.'],'<b>aren’t</b> going to play.',{lv:1,fr:true}),
+ ...pickN(G,10,4).map((r,i)=>wr(`Verneine den Satz: <i>${stmS(r)}</i>`,negs(r),`be + not: <b>${negS(r)}</b>`,{lv:i<4?2:3,must:i===0})),
+ gap('Wähle.','Karam {0} going to buy a new bike this month.',[['isn’t','doesn’t','aren’t']],'Karam = he → <b>isn’t</b>.',{lv:2}),
+ gap('Wähle.','My parents {0} going to travel this summer.',[['aren’t','isn’t','don’t']],'my parents = they → <b>aren’t</b>.',{lv:2}),
+ gap('Wähle (du verneinst für dich selbst).','{0} going to study tomorrow.',[['I’m not','I don’t','I amn’t']],'I → <b>I’m not</b> going to.',{lv:2}),
+ wr('Übersetze: <b>Ich werde morgen nicht lernen.</b>',B('I’m not going to study tomorrow.','I am not going to study tomorrow.'),'I’m not going to study.',{lv:2}),
+ wr('Übersetze: <b>Er wird nicht kommen.</b>',B('He isn’t going to come.','He is not going to come.','He’s not going to come.'),'isn’t going to come.',{lv:2}),
+ wr('Übersetze: <b>Wir werden nicht mit dem Bus fahren.</b>',B('We aren’t going to take the bus.','We are not going to take the bus.','We’re not going to take the bus.','We aren’t going to go by bus.','We are not going to go by bus.','We’re not going to go by bus.'),'aren’t going to take.',{lv:3}),
+].filter(Boolean)},
+{id:'zeitangaben',kind:'Regel',icon:'🗓️',title:'Zeitangaben für die Zukunft',sub:'tomorrow · tonight · next week · after class · in two days',lv:1,
+html:card('Diese Wörter passen zu going to','🗓️',TQ([['tomorrow (morning / afternoon)','morgen (früh / Nachmittag)'],['tonight','heute Abend / heute Nacht'],['next week / month / year / summer','nächste Woche / …'],['after class / school / dinner','nach dem Unterricht / der Schule / dem Essen'],['this weekend · on Saturday','dieses Wochenende · am Samstag'],['in two days · soon','in zwei Tagen · bald']],['Englisch','Deutsch']))
+ +tip('Vorsicht: <b>last</b> week = letzte Woche (Vergangenheit), <b>next</b> week = nächste Woche (Zukunft).','⚠️'),
+ex:[
+ mul('Welche Zeitangaben passen zu <b>going to</b> (Zukunft)?',[['tomorrow',1],['next week',1],['tonight',1],['yesterday',0],['last night',0],['in two days',1]],'tomorrow, next …, tonight, in … days → Zukunft.',{lv:1,must:true}),
+ mt('Was gehört zusammen?',[['tomorrow','morgen'],['tonight','heute Abend'],['next week','nächste Woche'],['after class','nach dem Unterricht'],['soon','bald']],'Zeitangaben.',{lv:1}),
+ gap('Wähle.','We’re going to see a film {0}.',[['next week','last week','yesterday']],'going to → Zukunft: next week.',{lv:1}),
+ gap('Wähle.','I’m going to do my homework {0}.',[['after dinner','two days ago','last night']],'going to → Zukunft.',{lv:1}),
+ gap('Wähle.','Lily’s going to call you {0}.',[['tomorrow','yesterday','last year']],'going to → Zukunft.',{lv:1}),
+ seg('Zukunft oder Vergangenheit?',['Zukunft','Vergangenheit'],[['We’re going to fly to Rome next summer.','Zukunft'],['We flew to Rome last summer.','Vergangenheit'],['Ty is going to play tonight.','Zukunft'],['Ty played yesterday.','Vergangenheit'],['I’m going to visit my gran in two days.','Zukunft'],['I visited my gran two days ago.','Vergangenheit']],'going to / next / tomorrow → Zukunft · simple past + yesterday / last / ago → Vergangenheit.',{lv:2}),
+ wr('Übersetze: <b>Was wirst du morgen früh machen?</b>',B('What are you going to do tomorrow morning?'),'What + are + you + going to + do.',{lv:2}),
+ wr('Übersetze: <b>Ich werde heute Abend kochen.</b>',B('I’m going to cook tonight.','I am going to cook tonight.','I’m going to cook this evening.','I am going to cook this evening.'),'tonight → going to.',{lv:2}),
+ wr('Übersetze: <b>Sie werden bald ankommen.</b>',B('They are going to arrive soon.','They’re going to arrive soon.'),'soon → going to.',{lv:3}),
+]},
+{id:'antworten',kind:'Training',icon:'💬',title:'Fragen beantworten: Pläne ausdrücken',sub:'What are you going to do tonight? – I’m going to …',lv:2,
+html:card('Ganze Sätze mit I’m going to …','💬','<p>Auf Fragen mit <b>going to</b> antwortest du auch mit <b>going to</b> (oder kurz mit <b>Yes, I am. / No, I’m not.</b>).</p>'+TQ(QB.slice(0,6),['Frage','Antwort'])),
+ex:[
+ ...QB.map((q,i)=>mc(`Welche Antwort passt? <i>${q[0]}</i>`,DIS(q[1]),`Frage mit going to → <b>${q[1]}</b>`,{lv:2,must:i===0})),
+ wr('Antworte auf <i>What are you going to do tonight?</i> – du willst einen Film schauen.',B('I’m going to watch a film.','I am going to watch a film.','I’m going to watch a movie.','I am going to watch a movie.','I’m going to watch TV.','I am going to watch TV.'),'I’m going to watch …',{lv:2}),
+ wr('Antworte auf <i>How are you going to get home?</i> – du fährst mit dem Bus.',B('I’m going to take the bus.','I am going to take the bus.','I’m going to go by bus.','I am going to go by bus.','I’m going to take a bus.'),'I’m going to take the bus.',{lv:2}),
+ wr('Antworte auf <i>Are you going to see a movie next week?</i> – nein, du hast keine Zeit.',B('No, I’m not.','No, I am not.','No, I’m not. I don’t have time.','No, I’m not. I haven’t got time.','No, I’m not. I’m too busy.'),'No, I’m not.',{lv:2}),
+ wr('Antworte auf <i>Where are you going to go on Saturday?</i> – du gehst in den Park.',B('I’m going to go to the park.','I am going to go to the park.','I’m going to the park.','I am going to the park.'),'I’m going to go to the park.',{lv:3}),
+ ord('Bilde den Satz.',['I’m','going','to','play','football','after','class','.'],'I’m going to play football after class.',[],{lv:2}),
+ ord('Bilde den Satz.',['She','isn’t','going','to','come','tomorrow','.'],'She isn’t going to come tomorrow.',[],{lv:2}),
+]},
+{id:'spiel',kind:'Spiel',icon:'🎮',title:'Spiele: going-to-Blitz, Memory & Pläne-Chat',sub:'am – is – are · Fragen & Antworten finden',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="race-gtbe" style="--c:#0d9488"></div><div class="wg" data-wg="race-gtq" style="--c:#0d9488"></div><div class="wg" data-wg="mem-qa" style="--c:#0d9488"></div><div class="wg" data-wg="chat-plan" style="--c:#0d9488"></div>',
+ex:[seg('Schnell-Check',['am','is','are'],[['I … going to','am'],['she … going to','is'],['they … going to','are']],'I am · he / she / it is · you / we / they are.')]},
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'I going to · Do you going to · is going to plays',lv:2,
+html:attn(`<ul><li><s>I going to play.</s> → ${F('I’m going to play.')}</li><li><s>Do you going to see a film?</s> → ${F('Are you going to see a film?')}</li><li><s>She is going to plays.</s> → ${F('She is going to play.')}</li><li><s>We are going play.</s> → ${F('We are going to play.')}</li><li><s>He doesn’t going to come.</s> → ${F('He isn’t going to come.')}</li></ul>`,'Die häufigsten Fehler'),
+ex:[
+ det('Finde den Fehler.','[I going|I’m going] to see a movie next week.','be fehlt.',{lv:1,must:true}),
+ det('Finde den Fehler.','[Do you|Are you] going to see a movie?','Frage mit be.',{lv:1}),
+ det('Finde den Fehler.','Lily is going to [visits|visit] her gran.','nach to: Grundform.',{lv:1}),
+ det('Finde den Fehler.','We are going [play|to play] football.','to fehlt.',{lv:2}),
+ det('Finde den Fehler.','He [doesn’t|isn’t] going to come.','be + not.',{lv:2}),
+ det('Finde den Fehler.','Are you going to see a film? – Yes, I [do|am].','Kurzantwort mit be.',{lv:2}),
+ det('Finde den Fehler.','What [do you|are you] going to do tonight?','What + are + you.',{lv:2}),
+ det('Finde den Fehler.','They [is|are] going to win.','they → are.',{lv:1}),
+ wr('Verbessere: <i>Is they going to play?</i>',B('Are they going to play?'),'they → <b>Are</b>.',{lv:2}),
+ wr('Verbessere: <i>She is going to goes home.</i>',B('She is going to go home.'),'going to + Grundform.',{lv:2}),
+]},
+{id:'hoeren',kind:'Hören',icon:'🎧',title:'Hören: Pläne verstehen',sub:'Was werden sie tun?',lv:2,
+html:hoer('Achte auf <b>going to</b> und die Zeitangabe (tomorrow, tonight, next week).'),
+ex:[
+ mc('Hör zu: Was ist Tys Plan für heute Abend?',['Er wird kochen.','Er wird fernsehen.','Er wird lernen.','Er wird Fußball spielen.'],'«I’m going to cook dinner tonight.»',{au:[['Lily','What are you going to do tonight, Ty?'],['Ty','I’m going to cook dinner for my family.']],lv:1}),
+ mc('Hör zu: Wie kommt Karam nach Hause?',['mit dem Bus','zu Fuß','mit dem Fahrrad','mit dem Auto'],'«I’m going to take the bus.»',{au:[['Ruby','How are you going to get home, Karam?'],['Karam','I’m going to take the bus.']],lv:2}),
+ mc('Hör zu: Welche Frage hörst du?',['Are you going to see a movie next week?','Did you see a movie last week?','Do you see a movie every week?','Are you seeing a movie now?'],'🔊 «Are you going to see a movie next week?»',{au:'Are you going to see a movie next week?',say:false,lv:2}),
+ mc('Hör zu: Wann kommt Lily?',['morgen','heute','nächste Woche','gestern'],'«Lily is going to come tomorrow.»',{au:'Lily isn’t going to come today, but she is going to come tomorrow.',lv:2}),
+ gapw('Hör zu und ergänze.','We {0} going to play football {1} class.',[['are'],['after']],'are · after.',{au:'We are going to play football after class.',lv:2}),
+]},
+];
+window.TEST_EX=[
+ gapw('Ergänze going to + Verb.','Ty {0} (cook) dinner tonight.',[['is going to cook']],'is going to cook',{ref:'regel',tag:'going to'}),
+ gap('Wähle.','We {0} going to play football after school.',[['are','is','am']],'we → are',{ref:'regel',tag:'am / is / are'}),
+ wr('Mach eine Frage daraus: <i>Lily is going to visit her gran.</i>',B('Is Lily going to visit her gran?','Is she going to visit her gran?'),'Is + Lily + going to + visit',{ref:'fragen',tag:'Frage'}),
+ wr('Antworte (✓): <i>Are you going to see a movie next week?</i>',B('Yes, I am.'),'Yes, I am.',{ref:'fragen',tag:'Kurzantwort'}),
+ ord('Bilde die Frage.',['What','are','you','going','to','do','tonight','?'],'What are you going to do tonight?',[],{ref:'fragen',tag:'Frage'}),
+ wr('Verneine: <i>She is going to come tomorrow.</i>',B('She isn’t going to come tomorrow.','She is not going to come tomorrow.','She’s not going to come tomorrow.'),'isn’t going to come',{ref:'verneinung',tag:'Verneinung'}),
+ mul('Welche Zeitangaben passen zu <b>going to</b>?',[['tomorrow',1],['next week',1],['yesterday',0],['tonight',1]],'tomorrow, next week, tonight',{ref:'zeitangaben',tag:'Zeitangaben'}),
+ det('Finde den Fehler.','[Do you|Are you] going to see a film?','Frage mit be',{ref:'fehler'}),
+ wr('Übersetze: <b>Wie wirst du nach Hause kommen?</b>',B('How are you going to get home?','How are you going to go home?','How are you going to come home?'),'How are you going to get home?',{ref:'antworten',tag:'Frage'}),
+];
+window.TEST_EX.forEach(e=>{e.sec='Teil 5 · going to future';});
+H.setRun({regel:6,fragen:9,verneinung:6,zeitangaben:5,antworten:5,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'race-gtbe':{type:'race',ic:'🔤',t:'am – is – are – going to',secs:60,sub:'Welche Form von be fehlt?',q:'Wähle:',opts:['am','is','are'],items:[['I','play'],['Ty','cook'],['we','leave'],['my parents','travel'],['she','call'],['they','win'],['you','see'],['the bus','stop'],['Lily and Ruby','study'],['it','rain'],['my sister','buy'],['the girls','swim']].map(r=>({p:`${cap(r[0])} … going to ${r[1]}`,a:bp(r[0].replace('Lily and Ruby','they')),why:`${r[0]} → ${bp(r[0].replace('Lily and Ruby','they'))}`}))},
+'race-gtq':{type:'race',ic:'🎯',t:'Welcher Satz ist richtig?',secs:60,sub:'Wähle den richtigen Satz.',q:'Welcher Satz ist richtig?',items:[
+ {p:'Du hast vor, einen Film zu sehen.',a:'I’m going to see a film.',o:['I going to see a film.','I’m going to seeing a film.']},{p:'Du fragst: Wirst du heute Abend kochen?',a:'Are you going to cook tonight?',o:['Do you going to cook tonight?','Are you going cook tonight?']},
+ {p:'Lily wird morgen nicht kommen.',a:'Lily isn’t going to come tomorrow.',o:['Lily doesn’t going to come tomorrow.','Lily isn’t going to comes tomorrow.']},{p:'Du fragst: Wie wirst du nach Hause kommen?',a:'How are you going to get home?',o:['How do you going to get home?','How are you get home?']},
+ {p:'Sie werden bald gewinnen.',a:'They are going to win soon.',o:['They is going to win soon.','They are going to wins soon.']},{p:'Kurzantwort (Nein) auf: Is Ty going to play?',a:'No, he isn’t.',o:['No, he doesn’t.','No, he don’t.']},
+ {p:'Du fragst: Was wirst du morgen früh machen?',a:'What are you going to do tomorrow morning?',o:['What do you going to do tomorrow morning?','What are you going do tomorrow morning?']},{p:'Du wirst nicht lernen.',a:'I’m not going to study.',o:['I amn’t going to study.','I don’t going to study.']}]},
+'mem-qa':{type:'memory',ic:'🃏',t:'Memory: Frage ↔ Antwort',n:5,sub:'Finde die Paare: Frage ↔ passende Antwort.',pairs:QB.filter(q=>!q[1].startsWith('Yes')).map(q=>[q[0],q[1]])},
+'chat-plan':{type:'chat',ic:'💬',t:'Chat: Pläne fürs Wochenende',partner:'Karam',sub:'Karam und du planst das Wochenende. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
+ {them:'Hi! It’s Friday. I’ve got lots of plans for the weekend.'},
+ {task:'Frag Karam, was er am Samstag vorhat.',opts:['What are you going to do on Saturday?','What do you going to do on Saturday?','What are you going do on Saturday?'],why:'What + <b>are</b> + you + going <b>to</b> + do.'},
+ {them:'I’m going to play football in the morning and then I’m going to see a movie.'},
+ {task:'Frag Karam, ob Ryan auch Fußball spielt.',opts:['Is Ryan going to play football, too?','Does Ryan going to play football, too?','Is Ryan going to plays football, too?'],why:'<b>Is</b> + Ryan + going to + play.'},
+ {them:'No, he isn’t. He’s going to visit his gran.'},
+ {them:'And you? Are you going to do something nice?',opts:['Yes, I am. I’m going to ride my bike.','Yes, I do. I’m going to ride my bike.','Yes, I am. I going to ride my bike.'],why:'Are you …? → <b>Yes, I am.</b> + I’m going to …'},
+ {task:'Frag Karam, wie er nach Hause kommen wird.',opts:['How are you going to get home?','How do you going to get home?','How you are going to get home?'],why:'How + <b>are</b> + you + going to + get.'},
+ {them:'I’m going to take the bus. See you on Monday!'}]}
+});
+H.setIntro({
+_lesson:{t:'going to future',was:'Mit <b>going to</b> sprichst du über <b>Pläne</b> und <b>Vorhersagen</b>.',warum:'In der Arbeit musst du Fragen, Kurzantworten und Verneinungen mit going to bilden.',
+ schritte:['Aussage: am / is / are + going to + Grundform','Frage: Are you going to …? – Yes, I am.','Verneinung: isn’t / aren’t / I’m not going to','Zeitangaben: tomorrow, tonight, next week, after class'],
+ bsp:[['I’m going to see a movie next week.','Ich werde nächste Woche einen Film sehen.','Ty'],['What are you going to do after class?','Was wirst du nach dem Unterricht machen?',''],['Lily isn’t going to come.','Lily wird nicht kommen.','']],
+ merk:'be + going to + Grundform · Frage mit be, nicht mit do',
+ fallen:[['I going to play.','I’m going to play.','be fehlt.'],['Do you going to …?','Are you going to …?','be statt do.']]},
+regel:{rule:'am / is / are + going to + Grundform',t:'going to',was:'Pläne und Vorhersagen.',schritte:[[V.b('am / is / are','v'),'be'],[V.b('going to','v'),'going to'],[V.b('play','v'),'Grundform']],bsp:[['Ty is going to play football.','Ty wird Fußball spielen.','Ty']],merk:'nach to: Grundform',fallen:[['She is going to plays.','She is going to play.','Grundform.']]},
+fragen:{rule:'Are you going to …? – Yes, I am. · What are you going to do?',t:'Fragen & Kurzantworten',was:'Fragen mit be.',schritte:[[V.b('Are','v'),'be nach vorne'],[V.b('you','s'),'Subjekt'],[V.b('going to','v'),'going to']],bsp:[['Are you going to see a movie? – Yes, I am.','Wirst du einen Film sehen? – Ja.','']],merk:'Kurzantwort mit be',fallen:[['Yes, I do.','Yes, I am.','be.']]},
+verneinung:{rule:'I’m not going to · isn’t going to · aren’t going to',t:'Verneinung',was:'not hinter be.',schritte:[[V.b('isn’t','v'),'he / she / it'],[V.b('aren’t','v'),'you / we / they'],[V.b('I’m not','v'),'I']],bsp:[['She isn’t going to come.','Sie wird nicht kommen.','']],merk:'be + not + going to',fallen:[['doesn’t going to','isn’t going to','be.']]},
+zeitangaben:{rule:'tomorrow · tonight · next week · after class · in two days',t:'Zeitangaben',was:'Wörter für die Zukunft.',schritte:[[E('🔔'),'Signalwort'],[E('🚀'),'going to']],merk:'next ≠ last'},
+antworten:{rule:'Frage mit going to → Antwort mit going to',t:'Antworten',was:'Pläne beschreiben.',schritte:['Frage lesen','going to erkennen','ganzen Satz schreiben'],merk:'I’m going to …'},
+spiel:{rule:'am-is-are · Welcher Satz? · Memory · Chat',t:'Spiele',was:'Vier Spiele.',schritte:['Start','spielen','Rekord knacken 🏆'],merk:'be + going to'},
+fehler:{rule:'I’m going to · Are you going to · going to + Grundform',t:'Fehlerdetektiv',was:'Typische Fehler finden.',schritte:['lesen','Fehler antippen','prüfen'],merk:'be nicht vergessen'},
+hoeren:{rule:'going to hören',t:'Hören',was:'Pläne verstehen.',schritte:[[E('🔊'),'anhören'],[E('✅'),'antworten']],merk:'tomorrow / tonight → Zukunft'}
+});
+window.CT2&&window.CT2.fix();
+
+})();
+window.HUBCAP("ws-goingto");
+(function(){
+/* Lektion: as … as / not as … as und Komparativ + than, Umformen, Meinungsfragen (Klassenarbeit-Vorbereitung, Dez 2026) */
+const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
+const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
+const {tf,tap}=GX;const B=BX;const {CMP,TQ,tapw,pickN,pron,cap}=WS;
+const E=e=>`<span class="big-ic">${e}</span>`;
+window.LESSON={slug:'ws-asas',title:'as … as, not as … as und than',kicker:'Klassenarbeit-Vorbereitung · Vergleiche',fr:'as old as · not as cold as · colder than · than ≠ then',icon:'⚖️',color:'#7c3aed',testN:8,
+ intro:'Wenn zwei Dinge <b>gleich</b> sind, sagst du <b>as … as</b> (<i>This chair is as expensive as that chair.</i>). Wenn eins <b>weniger</b> ist, sagst du <b>not as … as</b> (<i>My brother isn’t as old as Patrick.</i>). Wenn eins <b>mehr</b> ist, brauchst du die <b>1. Steigerung + than</b> (<i>Iceland is colder than England.</i>). Du lernst, die drei zu unterscheiden und <b>Sätze umzuschreiben</b>.'};
+/* [A, be A, B, be B, Adjektiv]  (A ist mehr als B) */
+const CF=[['Iceland','is','England','is','cold'],['a cheetah','is','a horse','is','fast'],['the Nile','is','the Thames','is','long'],['a lion','is','a mouse','is','big'],['Mount Everest','is','Big Ben','is','high'],['gold','is','silver','is','expensive'],['maths','is','art','is','difficult'],['summer','is','winter','is','warm'],['a car','is','a bike','is','fast'],['action movies','are','comedies','are','interesting'],['my bag','is','your bag','is','heavy'],['elephants','are','mice','are','big'],['Ruby','is','Ty','is','tall'],['Lily’s dog','is','Karam’s cat','is','lazy']];
+const comp=r=>CMP[r[4]][1];
+const sC=r=>`${cap(r[0])} ${r[1]} ${comp(r)} than ${r[2]}.`;
+const sN=r=>`${cap(r[2])} ${r[3]==='is'?'isn’t':'aren’t'} as ${r[4]} as ${r[0]}.`;
+const sNL=r=>`${cap(r[2])} ${r[3]} not as ${r[4]} as ${r[0]}.`;
+const EQ=[['Carol','David','old','Carol and David are both ten.'],['This chair','that chair','expensive','This chair and that chair both cost 50 euros.'],['Ruby','Lily','tall','Ruby and Lily are both 1.55 metres tall.'],['The bus','the train','slow','The bus and the train are both slow.'],['Josh','Ava','fast','Josh and Ava both run 100 metres in 15 seconds.'],['Ty','Karam','strong','Ty and Karam are both very strong.'],['My phone','your phone','new','My phone and your phone are both from this year.']];
+const sE=r=>`${cap(r[0])} is as ${r[2]} as ${r[1]}.`;
+const sE2=r=>`${cap(r[1])} is as ${r[2]} as ${r[0]}.`;
+const eqA=r=>B(sE(r),sE2(r));
+const DE={dogs:'Hunde',are:'sind',cats:'Katzen',better:'besser',Ty:'Ty',is:'ist',go:'geht','the teacher':'der Lehrer',taller:'größer',reading:'Lesen','going online':'Online-Sein','more fun':'mehr Spaß macht',spiders:'Spinnen',bees:'Bienen','more dangerous':'gefährlicher',English:'Englisch',maths:'Mathe','more difficult':'schwieriger',football:'Fußball',tennis:'Tennis','more exciting':'spannender'};
+const sa=r=>r[1]==='is'?(r[0]==='Ty'?'he is':'it is'):'they are';
+const na=r=>r[1]==='is'?(r[0]==='Ty'?'he isn’t':'it isn’t'):'they aren’t';
+const nl=r=>r[1]==='is'?(r[0]==='Ty'?'he is not':'it is not'):'they are not';
+const Q=[['dogs','are','cats','better'],['Ty','is','the teacher','taller'],['reading','is','going online','more fun'],['spiders','are','bees','more dangerous'],['English','is','maths','more difficult'],['football','is','tennis','more exciting']];
+window.CHAPTERS=[
+{id:'gleich',kind:'Regel',icon:'🟰',title:'as … as – gleich',sub:'This chair is as expensive as that chair.',lv:1,
+html:card('as + Adjektiv + as','🟰','<p>Wenn zwei Dinge <b>gleich</b> sind, benutzt du <b>as + Grundform des Adjektivs + as</b>. Das Adjektiv wird <b>nicht gesteigert</b>:</p>'+TQ([['Carol and David are both ten.','Carol is <b>as old as</b> David.'],['This chair and that chair cost the same.','This chair is <b>as expensive as</b> that chair.'],['Ruby and Lily are both tall.','Ruby is <b>as tall as</b> Lily.']],['gleich','Satz mit as … as']))
+ +attn(`<ul><li><s>Carol is as older as David.</s> → ${F('Carol is as old as David.')}</li><li><s>Carol is as old than David.</s> → ${F('Carol is as old as David.')}</li><li><s>Carol is same old as David.</s> → ${F('Carol is as old as David.')}</li></ul>`),
+ex:[
+ mc('Welcher Satz ist richtig?',['Carol is as old as David.','Carol is as older as David.','Carol is as old than David.','Carol is as older than David.'],'as + <b>Grundform</b> + as.',{lv:1,fr:true,must:true}),
+ mc('Welcher Satz ist richtig?',['This chair is as expensive as that chair.','This chair is as more expensive as that chair.','This chair is as expensive than that chair.','This chair is as expensively as that chair.'],'as + expensive + as.',{lv:1,fr:true}),
+ ...pickN(EQ,7,3).map((r,i)=>wr(`Schreibe einen Satz mit <b>as … as</b>: <i>${r[3]}</i> (${r[2]})`,eqA(r),`as ${r[2]} as: <b>${sE(r)}</b>`,{lv:i<3?1:2,must:i===0})),
+ gap('Wähle.','Ty is as tall {0} Karam.',[['as','than','then']],'as … <b>as</b>.',{lv:1}),
+ gap('Wähle.','Ruby is as {0} as Lily.',[['tall','taller','tallest']],'zwischen as … as: Grundform.',{lv:1}),
+ gap('Wähle.','The bus is as {0} as the train.',[['slow','slower','more slow']],'Grundform slow.',{lv:1}),
+ gap('Wähle.','My phone is as {0} as yours.',[['new','newer','more new']],'Grundform new.',{lv:1}),
+ gapw('Ergänze das Wort.','This book is as {0} as that book. (interesting)',[['interesting']],'as interesting as.',{lv:2}),
+ gapw('Ergänze die zwei fehlenden Wörter.','Josh runs {0} fast {1} Ava.',[['as'],['as']],'as fast as.',{lv:2}),
+ wr('Übersetze: <b>Ty ist so groß wie Karam.</b>',B('Ty is as tall as Karam.'),'as tall as.',{lv:2}),
+ wr('Übersetze: <b>Mein Hund ist so alt wie dein Hund.</b>',B('My dog is as old as your dog.','My dog is as old as yours.'),'as old as.',{lv:2}),
+ wr('Übersetze: <b>Dieser Film ist so gut wie der andere.</b>',B('This film is as good as the other one.','This film is as good as the other.','This movie is as good as the other one.','This movie is as good as the other.'),'as good as (good bleibt!).',{lv:3}),
+]},
+{id:'nicht-so',kind:'Regel',icon:'➖',title:'not as … as – nicht so … wie',sub:'My brother isn’t as old as Patrick.',lv:2,
+html:card('not as + Adjektiv + as','➖','<p>Wenn das erste weniger ist als das zweite, sagst du <b>not as … as</b> (nicht so … wie). Das heißt dasselbe wie „B ist mehr als A“:</p>'+TQ([['My brother isn’t <b>as old as</b> Patrick.','Patrick is <b>older than</b> my brother.'],['England isn’t <b>as cold as</b> Iceland.','Iceland is <b>colder than</b> England.']],['not as … as','Komparativ + than']))
+ +attn(`<ul><li><s>He isn’t so tall as Ben.</s> → ${F('He isn’t as tall as Ben.')}</li><li><s>He isn’t as taller as Ben.</s> → ${F('He isn’t as tall as Ben.')}</li><li><s>He isn’t as tall than Ben.</s> → ${F('He isn’t as tall as Ben.')}</li></ul>`)
+ +tip('Nach <b>as … as</b> bleibt das Adjektiv immer in der <b>Grundform</b>. Nur nach <b>than</b> steht die 1. Steigerung.','💡'),
+ex:[
+ mc('Welcher Satz ist richtig?',['My brother isn’t as old as Patrick.','My brother isn’t so old as Patrick.','My brother isn’t as older as Patrick.','My brother isn’t as old than Patrick.'],'not <b>as</b> + Grundform + <b>as</b>.',{lv:1,fr:true,must:true}),
+ mc('Tom isn’t as tall as Ben. Wer ist größer?',['Ben','Tom','beide gleich','man weiß es nicht'],'Tom ist weniger groß → <b>Ben</b> ist größer.',{lv:2}),
+ mc('This phone isn’t as expensive as that phone. Welches Handy ist teurer?',['that phone','this phone','beide gleich','man weiß es nicht'],'Das erste ist weniger teuer → <b>that phone</b> ist teurer.',{lv:2}),
+ mc('Ruby is as old as Lily. Was stimmt?',['Beide sind gleich alt.','Ruby ist älter.','Lily ist älter.','Ruby ist jünger.'],'as … as = gleich.',{lv:2}),
+ mc('Welcher Satz bedeutet dasselbe wie „Mount Everest is higher than Big Ben“?',['Big Ben isn’t as high as Mount Everest.','Mount Everest isn’t as high as Big Ben.','Big Ben is as high as Mount Everest.','Big Ben is higher than Mount Everest.'],'Big Ben ist weniger hoch.',{lv:3}),
+ ...pickN(CF,8,5).map((r,i)=>wr(`Schreibe mit <b>not as … as</b> (gleiche Bedeutung): <i>${sC(r)}</i>`,B(sN(r),sNL(r)),`${cap(r[2])} → weniger: <b>${sN(r)}</b>`,{lv:i<4?2:3,must:i===0})),
+ gap('Wähle.','Ty isn’t as strong {0} Karam.',[['as','than','then']],'not as … <b>as</b>.',{lv:1}),
+ gap('Wähle.','My bag isn’t as {0} as your bag.',[['heavy','heavier','heaviest']],'Grundform heavy.',{lv:2}),
+ gapw('Ergänze das Wort.','England isn’t {0} cold as Iceland.',[['as']],'not <b>as</b> … as (nicht so!).',{lv:2}),
+ wr('Übersetze: <b>Mein Bruder ist nicht so alt wie Patrick.</b>',B('My brother isn’t as old as Patrick.','My brother is not as old as Patrick.'),'isn’t as old as.',{lv:2}),
+ wr('Übersetze: <b>Das Buch ist nicht so langweilig wie der Film.</b>',B('The book isn’t as boring as the film.','The book is not as boring as the film.','The book isn’t as boring as the movie.','The book is not as boring as the movie.'),'isn’t as boring as.',{lv:3}),
+]},
+{id:'than',kind:'Regel ★★',icon:'⬆️',title:'Komparativ + than',sub:'Iceland is colder than England. · Action movies are more interesting than comedies.',lv:2,
+html:card('1. Steigerung + than','⬆️','<p>Wenn das eine <b>mehr</b> ist als das andere, steigerst du das Adjektiv (<b>-er</b> oder <b>more …</b>) und benutzt <b>than</b> (= <b>als</b>):</p>'+TQ([['Iceland is <b>colder than</b> England.','kurz → -er'],['Action movies are <b>more interesting than</b> comedies.','lang → more'],['Gold is <b>more expensive than</b> silver.','lang → more'],['My phone is <b>better than</b> yours.','unregelmäßig']],['Satz','Regel']))
+ +card('than ≠ then','🔀',TQ([['than','als (beim Vergleich)','Iceland is colder <b>than</b> England.'],['then','dann, danach','First we ate, <b>then</b> we played.'],['as … as','so … wie (gleich)','Ty is <b>as</b> tall <b>as</b> Karam.']],['Wort','Bedeutung','Beispiel']))
+ +attn(`<ul><li><s>Iceland is more cold than England.</s> → ${F('Iceland is colder than England.')}</li><li><s>Iceland is colder as England.</s> → ${F('Iceland is colder than England.')}</li><li><s>Iceland is colder then England.</s> → ${F('Iceland is colder than England.')}</li><li><s>Action movies are interestinger than comedies.</s> → ${F('Action movies are more interesting than comedies.')}</li></ul>`),
+ex:[
+ mc('Welcher Satz ist richtig?',['Iceland is colder than England.','Iceland is colder as England.','Iceland is colder then England.','Iceland is more cold than England.'],'kurzes Adjektiv: cold → <b>colder than</b>.',{lv:1,fr:true,must:true}),
+ mc('Welcher Satz ist richtig?',['Action movies are more interesting than comedies.','Action movies are interestinger than comedies.','Action movies are more interesting as comedies.','Action movies are more interesting then comedies.'],'langes Adjektiv: <b>more interesting than</b>.',{lv:1,fr:true}),
+ ...pickN(CF,7,3).map((r,i)=>gap('Wähle than, as oder then.',`${cap(r[0])} ${r[1]} ${comp(r)} {0} ${r[2]}.`,[['than','as','then']],`Nach der 1. Steigerung (${comp(r)}) → <b>than</b>.`,{lv:i<3?1:2})),
+ gap('Wähle than, as oder then.','Ty is as tall {0} Karam.',[['as','than','then']],'as … as.',{lv:2}),
+ gap('Wähle than, as oder then.','First we ate pizza, {0} we played a game.',[['then','than','as']],'then = dann.',{lv:2}),
+ gap('Wähle than, as oder then.','My bag isn’t as heavy {0} yours.',[['as','than','then']],'not as … as.',{lv:2}),
+ ...pickN(CF,7,9).map((r,i)=>wr(`Schreibe den Vergleich: <i>${cap(r[0])} – ${r[1]} – ${r[4]} (mehr) – ${r[2]}</i>`,B(sC(r)),`${r[4]} → ${comp(r)} + than: <b>${sC(r)}</b>`,{lv:i<3?2:3})),
+ ord('Bilde den Satz.',['Iceland','is','colder','than','England','.'],'Iceland is colder than England.',[],{lv:1}),
+ ord('Bilde den Satz.',['Action','movies','are','more','interesting','than','comedies','.'],'Action movies are more interesting than comedies.',[],{lv:2}),
+ ord('Bilde den Satz.',['England','isn’t','as','cold','as','Iceland','.'],'England isn’t as cold as Iceland.',[],{lv:2}),
+ wr('Übersetze: <b>Island ist kälter als England.</b>',B('Iceland is colder than England.'),'colder than.',{lv:2}),
+ wr('Übersetze: <b>Actionfilme sind spannender als Komödien.</b>',B('Action movies are more exciting than comedies.','Action movies are more interesting than comedies.','Action films are more exciting than comedies.','Action films are more interesting than comedies.'),'more exciting than.',{lv:3}),
+]},
+{id:'umformen',kind:'Training',icon:'🔄',title:'Sätze umformen: as … as ↔ than',sub:'Iceland is colder than England. = England isn’t as cold as Iceland.',lv:3,
+html:card('Gleiche Bedeutung, andere Form','🔄',TQ([['A is <b>older than</b> B.','B isn’t <b>as old as</b> A.'],['A and B are both ten.','A is <b>as old as</b> B.'],['A is <b>not as tall as</b> B.','B is <b>taller than</b> A.']],['Satz 1','gleiche Bedeutung']))
+ +tip('Beim Umformen <b>tauschst du A und B</b> – und aus „mehr“ wird „nicht so … wie“.','💡'),
+ex:[
+ ...pickN(CF,6,2).map((r,i)=>wr(`Schreibe den Satz mit <b>than</b> um: <i>${sN(r)}</i>`,B(sC(r)),`Tauschen: <b>${sC(r)}</b>`,{lv:3,must:i===0})),
+ ...pickN(CF,6,6).map(r=>wr(`Schreibe den Satz mit <b>not as … as</b> um: <i>${sC(r)}</i>`,B(sN(r),sNL(r)),`Tauschen: <b>${sN(r)}</b>`,{lv:3})),
+ ...pickN(EQ,4,4).map(r=>wr(`Mach <b>einen</b> Satz mit as … as: <i>${r[3]}</i>`,eqA(r),`<b>${sE(r)}</b>`,{lv:2})),
+ wr('Schreibe mit <b>as … as</b>: <i>Carol and David are both ten.</i> (old)',B('Carol is as old as David.','David is as old as Carol.'),'as old as.',{lv:2,must:true}),
+ mc('Welcher Satz hat dieselbe Bedeutung wie „A is taller than B“?',['B isn’t as tall as A.','A isn’t as tall as B.','A is as tall as B.','B is taller than A.'],'Tauschen: B ist weniger groß.',{lv:3}),
+ mc('Welcher Satz hat dieselbe Bedeutung wie „My brother isn’t as old as Patrick“?',['Patrick is older than my brother.','My brother is older than Patrick.','Patrick isn’t as old as my brother.','They are both the same age.'],'Patrick ist älter.',{lv:3}),
+ seg('Was bedeutet der Satz?',['gleich','A mehr','B mehr'],[['A is as old as B.','gleich'],['A is older than B.','A mehr'],['A isn’t as old as B.','B mehr'],['B is older than A.','B mehr'],['B isn’t as old as A.','A mehr']],'as … as = gleich · A than B = A mehr · A not as … as B = B mehr.',{lv:3}),
+]},
+{id:'meinung',kind:'Training',icon:'🗣️',title:'Meinungsfragen: Is English more difficult than maths?',sub:'Do you think dogs are better than cats? – Yes, I do. / No, I don’t.',lv:2,
+html:card('Fragen mit Vergleichen','🗣️','<p>Mit Vergleichen kannst du <b>Meinungsfragen</b> stellen:</p><ul><li><b>Are</b> dogs <b>better than</b> cats? – Yes, they <b>are</b>. / No, they <b>aren’t</b>.</li><li><b>Is</b> reading <b>more fun than</b> going online? – Yes, it <b>is</b>. / No, it <b>isn’t</b>.</li><li><b>Do you think</b> English is <b>more difficult than</b> maths? – Yes, <b>I do</b>. / No, <b>I don’t</b>.</li></ul>')
+ +tip('Bei <b>Are / Is …?</b> antwortest du mit <b>are / is</b>, bei <b>Do you think …?</b> mit <b>do / don’t</b>.','💡'),
+ex:[
+ mc('Welche Frage ist richtig?',['Are spiders more dangerous than bees?','Are spiders more dangerous as bees?','Do spiders more dangerous than bees?','Are spiders dangerouser than bees?'],'Are + Subjekt + more dangerous + <b>than</b>.',{lv:2,fr:true,must:true}),
+ mc('Welche Frage ist richtig?',['Is English more difficult than maths?','Does English more difficult than maths?','Is English difficulter than maths?','Is English more difficult then maths?'],'Is + English + more difficult + than.',{lv:2,fr:true}),
+ mc('Welche Frage ist richtig?',['Do you think dogs are better than cats?','Do you think dogs better than cats?','Do you think dogs are gooder than cats?','Are you think dogs are better than cats?'],'Do you think + Aussagesatz.',{lv:2,fr:true}),
+ ...Q.map((r,i)=>wr(`Stell die Frage: <i>Du willst wissen, ob ${DE[r[0]]} ${r[0]==='reading'?DE[r[3]]:DE[r[3]]+' '+(r[1]==='is'?'ist':'sind')} als ${DE[r[2]]}.</i> (${r[0]} – ${r[3]} – ${r[2]})`,B(`${cap(r[1])} ${r[0]} ${r[3]} than ${r[2]}?`),`<b>${cap(r[1])}</b> ${r[0]} ${r[3]} <b>than</b> ${r[2]}?`,{lv:3,must:i===0})),
+ ...Q.slice(0,4).map(r=>wr(`Antworte mit <b>Ja</b> (Kurzantwort): <i>${cap(r[1])} ${r[0]} ${r[3]} than ${r[2]}?</i>`,B(`Yes, ${sa(r)}.`,`Yes, ${sa(r)}.`),`Yes, ${sa(r)}.`,{lv:2})),
+ ...Q.slice(2).map(r=>wr(`Antworte mit <b>Nein</b> (Kurzantwort): <i>${cap(r[1])} ${r[0]} ${r[3]} than ${r[2]}?</i>`,B(`No, ${na(r)}.`,`No, ${nl(r)}.`),`No, ${na(r)}.`,{lv:2})),
+ wr('Antworte (✓): <i>Do you think English is more difficult than maths?</i>',B('Yes, I do.'),'Yes, I <b>do</b>.',{lv:2}),
+ wr('Antworte (✗): <i>Do you think spiders are more dangerous than bees?</i>',B('No, I don’t.','No, I do not.'),'No, I <b>don’t</b>.',{lv:2}),
+ wr('Antworte (✓): <i>Are you taller than your teacher?</i>',B('Yes, I am.'),'Yes, I <b>am</b>.',{lv:2}),
+ wr('Antworte (✗): <i>Are you taller than your teacher?</i>',B('No, I’m not.','No, I am not.'),'No, I’m <b>not</b>.',{lv:2}),
+ ord('Bilde die Frage.',['Do','you','think','dogs','are','better','than','cats','?'],'Do you think dogs are better than cats?',[],{lv:2}),
+ ord('Bilde die Frage.',['Is','reading','more','fun','than','going','online','?'],'Is reading more fun than going online?',[],{lv:3}),
+]},
+{id:'spiel',kind:'Spiel',icon:'🎮',title:'Spiele: as – than – then & Umform-Memory',sub:'Blitz · Memory · Chat',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="race-ath" style="--c:#7c3aed"></div><div class="wg" data-wg="race-umf" style="--c:#7c3aed"></div><div class="wg" data-wg="mem-umf" style="--c:#7c3aed"></div><div class="wg" data-wg="chat-vgl" style="--c:#7c3aed"></div>',
+ex:[seg('Schnell-Check',['as','than'],[['as old … David','as'],['older … David','than'],['not as tall … Ben','as']],'as … as · Komparativ + than.')]},
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'as older as · colder as · so tall as · more cold',lv:2,
+html:attn(`<ul><li><s>He is as older as me.</s> → ${F('He is as old as me.')}</li><li><s>He isn’t so tall as me.</s> → ${F('He isn’t as tall as me.')}</li><li><s>Iceland is colder as England.</s> → ${F('Iceland is colder than England.')}</li><li><s>Iceland is colder then England.</s> → ${F('Iceland is colder than England.')}</li><li><s>Iceland is more cold than England.</s> → ${F('Iceland is colder than England.')}</li></ul>`,'Die häufigsten Fehler'),
+ex:[
+ det('Finde den Fehler.','Carol is as [older|old] as David.','as + Grundform + as.',{lv:1,must:true}),
+ det('Finde den Fehler.','My brother isn’t [so|as] old as Patrick.','nicht so … wie = not as … as.',{lv:1}),
+ det('Finde den Fehler.','Iceland is colder [as|than] England.','nach -er: than.',{lv:1}),
+ det('Finde den Fehler.','Iceland is colder [then|than] England.','than ≠ then.',{lv:1}),
+ det('Finde den Fehler.','Action movies are [more interesting|interestinger] than comedies.','langes Adjektiv → more.',{lv:2}),
+ det('Finde den Fehler.','Ty is as tall [than|as] Karam.','as … as.',{lv:2}),
+ det('Finde den Fehler.','England isn’t as [colder|cold] as Iceland.','Grundform.',{lv:2}),
+ det('Finde den Fehler.','Gold is more [expensive|expensiver] than silver.','more + Grundform.',{lv:2}),
+ wr('Verbessere: <i>This chair is as expensive than that chair.</i>',B('This chair is as expensive as that chair.'),'as … as.',{lv:2}),
+ wr('Verbessere: <i>Maths is more difficult as art.</i>',B('Maths is more difficult than art.'),'than.',{lv:2}),
+]},
+{id:'hoeren',kind:'Hören',icon:'🎧',title:'Hören: Wer ist größer, älter, schneller?',sub:'Vergleiche verstehen',lv:2,
+html:hoer('Achte auf <b>as … as</b>, <b>not as … as</b> und <b>than</b>.'),
+ex:[
+ mc('Hör zu: Wer ist älter?',['Patrick','der Bruder','beide gleich','man weiß es nicht'],'«My brother isn’t as old as Patrick.»',{au:'My brother isn’t as old as Patrick.',lv:2}),
+ mc('Hör zu: Was stimmt?',['Beide Stühle kosten gleich viel.','Der erste Stuhl ist teurer.','Der zweite Stuhl ist teurer.','Beide Stühle sind kaputt.'],'«This chair is as expensive as that chair.»',{au:'This chair is as expensive as that chair.',lv:1}),
+ mc('Hör zu: Wo ist es kälter?',['in Island','in England','überall gleich','in Spanien'],'«Iceland is colder than England.»',{au:'Iceland is colder than England.',lv:1}),
+ mc('Hör zu: Welches Wort hörst du?',['than','then','as','that'],'🔊 than – nach colder.',{au:'Maths is more difficult than art.',lv:2}),
+ gapw('Hör zu und ergänze.','Carol is {0} old {1} David.',[['as'],['as']],'as … as.',{au:'Carol is as old as David.',lv:2}),
+]},
+];
+window.TEST_EX=[
+ gap('Wähle.','Carol is as old {0} David.',[['as','than','then']],'as … as',{ref:'gleich',tag:'as … as'}),
+ wr('Schreibe mit as … as: <i>Ruby and Lily are both tall.</i>',B('Ruby is as tall as Lily.','Lily is as tall as Ruby.'),'as tall as',{ref:'gleich',tag:'as … as'}),
+ mc('Welcher Satz ist richtig?',['My brother isn’t as old as Patrick.','My brother isn’t as older as Patrick.','My brother isn’t so old as Patrick.','My brother isn’t as old than Patrick.'],'not as … as',{ref:'nicht-so',tag:'not as … as'}),
+ mc('Tom isn’t as tall as Ben. Wer ist größer?',['Ben','Tom','beide gleich','man weiß es nicht'],'Ben',{ref:'nicht-so',tag:'Bedeutung'}),
+ gap('Wähle.','Iceland is colder {0} England.',[['than','as','then']],'than',{ref:'than',tag:'than'}),
+ wr('Schreibe mit than: <i>Action movies are interesting. Comedies are less interesting.</i>',B('Action movies are more interesting than comedies.'),'more interesting than',{ref:'than',tag:'Komparativ + than'}),
+ wr('Schreibe mit not as … as: <i>Iceland is colder than England.</i>',B('England isn’t as cold as Iceland.','England is not as cold as Iceland.'),'England isn’t as cold as Iceland.',{ref:'umformen',tag:'umformen'}),
+ det('Finde den Fehler.','Iceland is colder [then|than] England.','than ≠ then',{ref:'fehler'}),
+ wr('Stell die Frage: <i>Sind Spinnen gefährlicher als Bienen?</i>',B('Are spiders more dangerous than bees?'),'Are … more dangerous than …?',{ref:'meinung',tag:'Meinungsfrage'}),
+];
+window.TEST_EX.forEach(e=>{e.sec='Teil 6 · as … as & than';});
+H.setRun({gleich:6,'nicht-so':7,than:8,umformen:6,meinung:6,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'race-ath':{type:'race',ic:'⚖️',t:'as – than – then',secs:60,sub:'Welches Wort fehlt?',q:'Wähle:',opts:['as','than','then'],items:[
+ {p:'Ty is as tall … Karam.',a:'as'},{p:'Iceland is colder … England.',a:'than'},{p:'First we ate, … we played.',a:'then'},{p:'Maths isn’t as easy … art.',a:'as'},{p:'A lion is bigger … a mouse.',a:'than'},{p:'Josh is as fast … Ava.',a:'as'},
+ {p:'Gold is more expensive … silver.',a:'than'},{p:'We went home and … we slept.',a:'then'},{p:'This chair is as cheap … that chair.',a:'as'},{p:'Summer is warmer … winter.',a:'than'},{p:'He isn’t as old … me.',a:'as'},{p:'Action movies are more exciting … comedies.',a:'than'}].map(x=>Object.assign(x,{why:x.a==='as'?'as … as':x.a==='than'?'nach der 1. Steigerung → than':'then = dann'}))},
+'race-umf':{type:'race',ic:'🔄',t:'Gleiche Bedeutung?',secs:60,sub:'Welcher Satz sagt dasselbe?',q:'Welcher Satz hat dieselbe Bedeutung?',items:CF.slice(0,8).map(r=>({p:sC(r),a:sN(r),o:[`${cap(r[2])} ${r[3]} ${comp(r)} than ${r[0]}.`,`${cap(r[0])} ${r[1]==='is'?'isn’t':'aren’t'} as ${r[4]} as ${r[2]}.`]}))},
+'mem-umf':{type:'memory',ic:'🃏',t:'Memory: than ↔ not as … as',n:5,sub:'Finde die Paare mit gleicher Bedeutung.',pairs:CF.slice(0,10).map(r=>[sC(r),sN(r)])},
+'chat-vgl':{type:'chat',ic:'💬',t:'Chat: Wer ist besser?',partner:'Josh',sub:'Josh und du vergleicht Tiere und Fächer. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
+ {them:'Hi! Let’s compare some things.'},
+ {task:'Frag Josh, ob Hunde besser sind als Katzen.',opts:['Are dogs better than cats?','Are dogs gooder than cats?','Do dogs better than cats?'],why:'good → <b>better</b> + than.'},
+ {them:'I think so. A dog is more friendly than a cat.'},
+ {task:'Sag: Mathe ist nicht so leicht wie Kunst.',opts:['Maths isn’t as easy as art.','Maths isn’t as easier as art.','Maths isn’t so easy than art.'],why:'not as + Grundform + as.'},
+ {them:'Really? I think art is more difficult than maths!'},
+ {task:'Sag: Du und Josh seid beide zwölf.',opts:['I’m as old as you.','I’m as older as you.','I’m as old than you.'],why:'as + Grundform + as.'},
+ {them:'Yes! And you’re as tall as me, too.'}]}
+});
+H.setIntro({
+_lesson:{t:'as … as und than',was:'<b>as … as</b> heißt „so … wie“ (gleich), <b>than</b> heißt „als“ (mehr).',warum:'In der Arbeit musst du die beiden unterscheiden und Sätze umschreiben.',
+ schritte:['gleich: as + Grundform + as','weniger: not as + Grundform + as','mehr: 1. Steigerung + than','umformen: A und B tauschen'],
+ bsp:[['This chair is as expensive as that chair.','Dieser Stuhl ist so teuer wie jener Stuhl.','Lily'],['My brother isn’t as old as Patrick.','Mein Bruder ist nicht so alt wie Patrick.',''],['Iceland is colder than England.','Island ist kälter als England.','']],
+ merk:'as … as: Grundform · than: nur nach der 1. Steigerung · than ≠ then',
+ fallen:[['as older as','as old as','Grundform!'],['colder as','colder than','than!']]},
+gleich:{rule:'as + Grundform + as',t:'as … as',was:'Zwei Dinge sind gleich.',schritte:[[V.b('as','v'),'as'],[V.b('old','v'),'Grundform'],[V.b('as','v'),'as']],bsp:[['Carol is as old as David.','Carol ist so alt wie David.','']],merk:'kein -er zwischen as … as',fallen:[['as older as','as old as','Grundform.']]},
+'nicht-so':{rule:'not as + Grundform + as',t:'not as … as',was:'Das erste ist weniger.',schritte:[[V.b('isn’t','v'),'not'],[V.b('as old as','v'),'as … as']],bsp:[['My brother isn’t as old as Patrick.','Mein Bruder ist nicht so alt wie Patrick.','']],merk:'nicht so … wie = not as … as',fallen:[['isn’t so old as','isn’t as old as','not as … as!']]},
+than:{rule:'1. Steigerung + than · than ≠ then',t:'Komparativ + than',was:'Das erste ist mehr.',schritte:[[V.b('colder','v'),'1. Steigerung'],[V.b('than','v'),'than']],bsp:[['Iceland is colder than England.','Island ist kälter als England.','']],merk:'than = als',fallen:[['colder as','colder than','than!']]},
+umformen:{rule:'A und B tauschen: than ↔ not as … as',t:'Umformen',was:'Gleiche Bedeutung.',schritte:['A und B tauschen','more ↔ not as … as'],merk:'A older than B = B not as old as A'},
+meinung:{rule:'Are dogs better than cats? · Do you think …?',t:'Meinungsfragen',was:'Fragen mit Vergleichen.',schritte:['Is / Are + Vergleich','Do you think + Aussage'],merk:'Yes, they are. / Yes, I do.'},
+spiel:{rule:'as-than-then · Gleiche Bedeutung · Memory · Chat',t:'Spiele',was:'Vier Spiele.',schritte:['Start','spielen','Rekord knacken 🏆'],merk:'as … as ≠ than'},
+fehler:{rule:'as old as · colder than · not as … as',t:'Fehlerdetektiv',was:'Typische Fehler finden.',schritte:['lesen','Fehler antippen','prüfen'],merk:'than ≠ then'},
+hoeren:{rule:'as … as · than hören',t:'Hören',was:'Vergleiche verstehen.',schritte:[[E('🔊'),'anhören'],[E('✅'),'antworten']],merk:'not as old as = jünger'}
+});
+window.CT2&&window.CT2.fix();
+
+})();
+window.HUBCAP("ws-asas");
+(function(){
+/* Lektion: Steigerung der Adjektive – high / higher / the highest, -er/-est, more/most, good/better/best (Klassenarbeit-Vorbereitung, Dez 2026) */
+const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
+const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
+const {tf,tap}=GX;const B=BX;const {AD,CMP,TQ,tapw,pickN,pron,cap}=WS;
+const E=e=>`<span class="big-ic">${e}</span>`;
+window.LESSON={slug:'ws-steigerung',title:'Steigerung: high – higher – the highest',kicker:'Klassenarbeit-Vorbereitung · Vergleiche',fr:'higher · the highest · bigger · happier · more famous · better · the best',icon:'📈',color:'#c2410c',testN:8,
+ intro:'Adjektive kann man <b>steigern</b>: <b>high – higher – the highest</b>. Du lernst, wann man <b>-er / -est</b> anhängt, wie man sie <b>schreibt</b> (big → bigger, happy → happier), wann man <b>more / the most</b> braucht und die <b>unregelmäßigen</b> Formen <b>good – better – the best</b> und <b>bad – worse – the worst</b>.'};
+const KN={er:'kurz → -er / -est',e:'endet auf -e → nur -r / -st',dbl:'kurzer Vokal + 1 Konsonant → verdoppeln',y:'Konsonant + y → -ier / -iest',more:'lang → more / the most',irr:'unregelmäßig'};
+const KL=['kurz: -er','-e: nur -r','verdoppeln','y → -ier','lang: more','unregelmäßig'];
+const kl=k=>({er:'kurz: -er',e:'-e: nur -r',dbl:'verdoppeln',y:'y → -ier',more:'lang: more',irr:'unregelmäßig'}[k]);
+const W1=a=>`${a} → <b>${CMP[a][1]}</b> → <b>${CMP[a][2]}</b> (${KN[CMP[a][3]]}).`;
+const K=k=>AD.filter(r=>r[3]===k).map(r=>r[0]);
+/* Drei Dinge: [Adjektiv, Einleitung, A (am meisten), B (mittel), ] */
+const T3=[['tall','Ruby is 1.70 m tall, Karam is 1.60 m tall and Ty is 1.50 m tall.','Ruby','Karam','Ty'],['old','Ava is 13, Josh is 12 and Lily is 11.','Ava','Josh','Lily'],['fast','A cheetah runs 110 km/h, a horse runs 70 km/h and a dog runs 50 km/h.','The cheetah','The horse','The dog'],['expensive','The gold ring costs 500 euros, the silver ring costs 100 euros and the plastic ring costs 2 euros.','The gold ring','The silver ring','The plastic ring'],['heavy','The elephant weighs 5,000 kg, the horse weighs 500 kg and the dog weighs 20 kg.','The elephant','The horse','The dog'],['long','The Nile is 6,650 km long, the Rhine is 1,230 km long and the Thames is 346 km long.','The Nile','The Rhine','The Thames'],['hot','On Monday it was 31 degrees, on Tuesday it was 27 degrees and on Wednesday it was 22 degrees.','Monday','Tuesday','Wednesday'],['big','Berlin has 3.7 million people, Hamburg has 1.9 million and Munich has 1.5 million.','Berlin','Hamburg','Munich'],['easy','Test A had two mistakes, test B had five mistakes and test C had nine mistakes.','Test A','Test B','Test C'],['interesting','Ty gave the film 5 stars, the book 3 stars and the game 1 star.','The film','The book','The game']];
+const SUP=[['high','Mount Everest is {0} mountain in the world.'],['long','The Nile is {0} river in Africa.'],['big','Russia is {0} country in the world.'],['fast','The cheetah is {0} animal on land.'],['cold','January is {0} month in Germany.'],['old','Granny is {0} person in our family.'],['funny','Josh is {0} boy in our class.'],['tall','The Eiffel Tower is {0} building in Paris.'],['expensive','This is {0} bike in the shop.'],['interesting','Geography is {0} subject for me.'],['beautiful','This is {0} beach in Spain.'],['easy','That was {0} test of all.'],['good','This is {0} pizza I have ever eaten.'],['bad','That was {0} film of the year.']];
+const COMP=[['difficult','Maths is {0} than art.'],['cold','Iceland is {0} than England.'],['big','A lion is {0} than a cat.'],['happy','I was {0} as a child than I am now.'],['good','My new phone is {0} than my old phone.'],['bad','The weather today is {0} than yesterday.'],['easy','English is {0} than maths for Ty.'],['fast','A car is {0} than a bike.'],['interesting','History is {0} than science for Lily.'],['high','The Eiffel Tower is {0} than Big Ben.'],['nice','Today’s weather is {0} than yesterday’s.'],['hot','July is {0} than May.']];
+window.CHAPTERS=[
+{id:'grundregel',kind:'Regel',icon:'📈',title:'high – higher – the highest',sub:'kurze Adjektive: -er und the -est',lv:1,
+html:card('Drei Stufen','📈',TQ([['Grundform','high','Mount Everest is high.'],['1. Steigerung (Komparativ)','high<b>er</b>','Mount Everest is <b>higher than</b> Big Ben.'],['2. Steigerung (Superlativ)','<b>the</b> high<b>est</b>','Mount Everest is <b>the highest</b> mountain in the world.']],['Stufe','Form','Beispiel']))
+ +card('Wann benutze ich was?','🧭',TQ([['Grundform','1 Sache beschreiben, oder gleich: <b>as … as</b>'],['1. Steigerung + than','2 Dinge vergleichen: höher <b>als</b>'],['the + 2. Steigerung','3 oder mehr Dinge: der / die / das <b>höchste</b> (in / of …)']],['Stufe','Wann?']))
+ +attn(`<ul><li><s>He is tallest.</s> → ${F('He is the tallest.')} (the nicht vergessen)</li><li><s>Ty is more tall than Karam.</s> → ${F('Ty is taller than Karam.')} (kurzes Adjektiv: -er)</li><li><s>the most tallest</s> → ${F('the tallest')} (nie more + -er)</li></ul>`),
+ex:[
+ mc('Welche Form ist richtig? Mount Everest is … than Big Ben.',['higher','more high','highest','the highest'],'Vergleich mit than → <b>higher</b>.',{lv:1,fr:true,must:true}),
+ mc('Welche Form ist richtig? Mount Everest is … mountain in the world.',['the highest','higher','the higher','most high'],'3 oder mehr → <b>the highest</b>.',{lv:1,fr:true}),
+ mc('Welche Form ist richtig? Karam is … than Ty.',['taller','more tall','tallest','the taller'],'kurzes Adjektiv → tall<b>er</b> than.',{lv:1,fr:true}),
+ ...K('er').slice(0,12).map((a,i)=>gapw('Schreibe die 1. und 2. Steigerung.',`${a} → {0} → {1}`,[[CMP[a][1]],[CMP[a][2],CMP[a][2].replace('the ','')]],W1(a),{lv:1,must:i===0})),
+ seg('Welche Stufe?',['Grundform','1. Steigerung','2. Steigerung'],[['high','Grundform'],['higher','1. Steigerung'],['the highest','2. Steigerung'],['taller','1. Steigerung'],['the oldest','2. Steigerung'],['fast','Grundform']],'high – higher – the highest.',{lv:1}),
+ gap('Wähle.','Ruby is 1.70 m, Karam is 1.60 m. Ruby is {0} than Karam.',[['taller','tall','the tallest']],'2 Personen + than → <b>taller</b>.',{lv:1}),
+ gap('Wähle.','Ruby is 1.70 m, Karam is 1.60 m and Ty is 1.50 m. Ruby is {0} of the three.',[['the tallest','taller','tall']],'3 Personen → <b>the tallest</b>.',{lv:2}),
+ wr('Übersetze: <b>Der Berg ist höher als das Haus.</b>',B('The mountain is higher than the house.'),'higher than.',{lv:1}),
+ wr('Übersetze: <b>Das ist der höchste Berg der Welt.</b>',B('That is the highest mountain in the world.','This is the highest mountain in the world.','It is the highest mountain in the world.','It’s the highest mountain in the world.'),'the highest … in the world.',{lv:2}),
+]},
+{id:'schreibung',kind:'Regel ★★',icon:'✏️',title:'-er / -est richtig schreiben',sub:'nice – nicer · big – bigger · happy – happier',lv:2,
+html:card('Vier Schreibregeln','✏️',TQ([['normal','+ er / + est','cold – colder – the coldest · tall – taller – the tallest'],['endet auf -e','nur + r / + st','nice – nicer – the nicest · large – larger – the largest'],['kurzer Vokal + 1 Konsonant','Konsonant <b>verdoppeln</b>','big – bigger – the biggest · hot – hotter – the hottest · thin – thinner'],['Konsonant + y','y → <b>ier / iest</b>','happy – happier – the happiest · easy – easier – the easiest · funny – funnier']],['Regel','Was passiert?','Beispiele']))
+ +tip('Die Regeln sind dieselben wie beim -ed und -ing: stummes e fällt weg · Konsonant verdoppeln · y → i.','💡'),
+ex:[
+ seg('Welche Regel gilt?',['+ er','nur + r','verdoppeln','y → ier'],[['cold','+ er'],['nice','nur + r'],['big','verdoppeln'],['happy','y → ier'],['hot','verdoppeln'],['large','nur + r'],['easy','y → ier'],['tall','+ er']],'cold → colder · nice → nicer · big → bigger · happy → happier.',{lv:2}),
+ mc('Welche Form ist richtig?',['bigger','biger','more big','biggerr'],'big → bi<b>gg</b>er.',{lv:1,fr:true,must:true}),
+ mc('Welche Form ist richtig?',['happier','happyer','happier than','more happy'],'happy → happ<b>ier</b>.',{lv:1,fr:true}),
+ mc('Welche Form ist richtig?',['nicer','niceer','nicier','more nice'],'nice → nic<b>er</b> (nur r).',{lv:1,fr:true}),
+ mc('Welche Form ist richtig?',['the hottest','the hotest','the most hot','the hottiest'],'hot → ho<b>tt</b>est.',{lv:2,fr:true}),
+ mc('Welche Form ist richtig?',['easier','easyer','more easy','easiter'],'easy → eas<b>ier</b>.',{lv:2,fr:true}),
+ ...[...K('e').slice(0,3),...K('dbl').slice(0,5),...K('y').slice(0,6)].map((a,i)=>gapw('Schreibe die 1. und 2. Steigerung.',`${a} → {0} → {1}`,[[CMP[a][1]],[CMP[a][2],CMP[a][2].replace('the ','')]],W1(a),{lv:K('e').includes(a)||K('dbl').includes(a)?2:3})),
+ gapw('Setze die richtige Form ein.','I was {0} (happy) as a child than I am now.',[['happier']],'happy → happier.',{lv:2}),
+ gapw('Setze die richtige Form ein.','Today is {0} (hot) than yesterday, and the weather is {1} (nice) than last week.',[['hotter'],['nicer']],'hot → hotter · nice → nicer.',{lv:3}),
+ wr('Übersetze: <b>Heute ist es heißer als gestern.</b>',B('It’s hotter today than yesterday.','Today it’s hotter than yesterday.','It is hotter today than yesterday.','Today it is hotter than yesterday.','It’s hotter than yesterday.','It is hotter than yesterday.'),'hot → hotter.',{lv:2}),
+ wr('Übersetze: <b>Ich hatte als Kind ein größeres Frühstück.</b>',B('I had a bigger breakfast when I was a child.','When I was a child, I had a bigger breakfast.','I had a bigger breakfast as a child.'),'big → bigger.',{lv:3}),
+]},
+{id:'more-most',kind:'Regel',icon:'🧮',title:'Lange Adjektive: more / the most',sub:'expensive – more expensive – the most expensive',lv:2,
+html:card('more und the most','🧮',TQ([['Grundform','<b>expensive</b>','This bike is expensive.'],['1. Steigerung','<b>more</b> expensive','Gold is <b>more expensive than</b> silver.'],['2. Steigerung','<b>the most</b> expensive','This is <b>the most expensive</b> bike in the shop.']],['Stufe','Form','Beispiel']))
+ +card('Welche Adjektive nehmen more / most?','🔢','<ul><li>Adjektive mit <b>drei oder mehr Silben</b>: beautiful, interesting, dangerous, expensive, important.</li><li>Viele <b>zweisilbige</b> auf -ful, -ing, -ous, -ed: boring, famous, careful.</li><li>Aber: zweisilbige auf <b>-y</b> → -ier (happy – happier).</li></ul>')
+ +attn(`<ul><li><s>more expensiver</s> → ${F('more expensive')} (nie more + -er)</li><li><s>interestinger</s> → ${F('more interesting')}</li><li><s>the most expensivest</s> → ${F('the most expensive')}</li></ul>`),
+ex:[
+ seg('-er oder more?',['-er / -est','more / most'],[['tall','-er / -est'],['expensive','more / most'],['cold','-er / -est'],['interesting','more / most'],['fast','-er / -est'],['dangerous','more / most'],['happy','-er / -est'],['beautiful','more / most']],'kurz und -y → -er · lang → more.',{lv:2,must:true}),
+ mc('Welche Form ist richtig?',['more interesting','interestinger','more interestinger','most interesting'],'lang → <b>more interesting</b>.',{lv:1,fr:true}),
+ mc('Welche Form ist richtig?',['the most expensive','the expensivest','the more expensive','most expensive'],'lang → <b>the most expensive</b>.',{lv:1,fr:true}),
+ mc('Welcher Satz ist richtig?',['Gold is more expensive than silver.','Gold is expensiver than silver.','Gold is more expensiver than silver.','Gold is the most expensive than silver.'],'more + Grundform + than.',{lv:1,fr:true}),
+ ...K('more').slice(0,11).map((a,i)=>gapw('Schreibe die 1. und 2. Steigerung.',`${a} → {0} → {1}`,[[CMP[a][1]],[CMP[a][2]]],W1(a),{lv:2,must:i===0})),
+ ...pickN(COMP.filter(r=>CMP[r[0]][3]==='more'),2,3).map(r=>gapw(`Setze die 1. Steigerung ein (${r[0]}).`,r[1],[[CMP[r[0]][1]]],`${r[0]} → ${CMP[r[0]][1]}.`,{lv:2})),
+ gapw('Setze die richtige Form ein.','Action movies are {0} (exciting) than comedies, and this is {1} (exciting) film of the year.',[['more exciting'],['the most exciting']],'more exciting than · the most exciting.',{lv:3}),
+ wr('Übersetze: <b>Englisch ist schwieriger als Mathe.</b>',B('English is more difficult than maths.','English is more difficult than math.','English is harder than maths.','English is harder than math.'),'more difficult than.',{lv:2}),
+ wr('Übersetze: <b>Das ist das interessanteste Buch.</b>',B('This is the most interesting book.','That is the most interesting book.','It is the most interesting book.','It’s the most interesting book.'),'the most interesting.',{lv:2}),
+ wr('Übersetze: <b>Lesen macht mehr Spaß als Online-Sein.</b>',B('Reading is more fun than going online.','Reading is more fun than being online.'),'more fun than.',{lv:3}),
+]},
+{id:'unregel',kind:'Regel',icon:'⭐',title:'Unregelmäßig: good – better – the best',sub:'bad – worse – the worst',lv:1,
+html:card('Zwei Sonderfälle','⭐',TQ([['good','<b>better</b>','<b>the best</b>','This is a good pizza. · It’s better than that one. · It’s the best pizza ever.'],['bad','<b>worse</b>','<b>the worst</b>','The weather is bad. · It’s worse than yesterday. · It’s the worst day of the year.']],['Grundform','1. Steigerung','2. Steigerung','Beispiele']))
+ +attn(`<ul><li><s>gooder / more good</s> → ${F('better')}</li><li><s>the goodest</s> → ${F('the best')}</li><li><s>badder / more bad</s> → ${F('worse')}</li><li><s>the baddest</s> → ${F('the worst')}</li></ul>`),
+ex:[
+ mc('Welche Form ist richtig? This phone is … than my old phone.',['better','gooder','more good','best'],'good → <b>better</b>.',{lv:1,fr:true,must:true}),
+ mc('Welche Form ist richtig? This is … pizza I have ever eaten.',['the best','the goodest','the most good','the better'],'good → <b>the best</b>.',{lv:1,fr:true}),
+ mc('Welche Form ist richtig? Today’s weather is … than yesterday’s.',['worse','badder','more bad','worst'],'bad → <b>worse</b>.',{lv:1,fr:true}),
+ mc('Welche Form ist richtig? That was … film of the year.',['the worst','the baddest','the most bad','the worse'],'bad → <b>the worst</b>.',{lv:2,fr:true}),
+ mt('Was gehört zusammen?',[['good','better'],['bad','worse'],['better','the best'],['worse','the worst']],'good – better – the best · bad – worse – the worst.',{lv:1}),
+ gapw('Ergänze.','good → {0} → {1}',[['better'],['the best']],'good – better – the best.',{lv:1}),
+ gapw('Ergänze.','bad → {0} → {1}',[['worse'],['the worst']],'bad – worse – the worst.',{lv:1}),
+ gapw('Setze ein.','My new phone is {0} (good) than my old phone.',[['better']],'better than.',{lv:1}),
+ gapw('Setze ein.','The weather today is {0} (bad) than yesterday.',[['worse']],'worse than.',{lv:1}),
+ gapw('Setze ein.','This is {0} (good) pizza in town.',[['the best']],'the best.',{lv:2}),
+ gapw('Setze ein.','That was {0} (bad) test of all.',[['the worst']],'the worst.',{lv:2}),
+ wr('Übersetze: <b>Hunde sind besser als Katzen.</b>',B('Dogs are better than cats.'),'better than.',{lv:2}),
+ wr('Übersetze: <b>Ich spreche besser Englisch als Karam.</b>',B('I speak English better than Karam.','I speak better English than Karam.'),'better than.',{lv:3}),
+ wr('Übersetze: <b>Das ist die schlechteste Idee.</b>',B('That is the worst idea.','This is the worst idea.','It is the worst idea.','It’s the worst idea.'),'the worst.',{lv:2}),
+]},
+{id:'superlativ',kind:'Regel',icon:'🏆',title:'Der / die / das … ste: the + Superlativ im Satz',sub:'the highest mountain in the world',lv:2,
+html:card('the + Superlativ + in / of','🏆','<p>Den Superlativ benutzt du für <b>das Höchste, Größte, Beste</b> – immer mit <b>the</b>. Danach kommt oft <b>in</b> (Ort / Gruppe) oder <b>of</b> (mehrere Dinge):</p>'+TQ([['Mount Everest is <b>the highest</b> mountain <b>in</b> the world.','in + Ort, Gruppe'],['Ruby is <b>the tallest</b> girl <b>in</b> the class.','in + Gruppe'],['This is <b>the best</b> film <b>of</b> the year.','of + Zeit, Menge']],['Satz','Wort danach']))
+ +tip('Fragen: <b>Which</b> mountain is the highest? · <b>Who</b> is the tallest in your class? · <b>What</b> is the biggest animal?','💡'),
+ex:[
+ ...pickN(SUP,12,5).map((r,i)=>gapw(`Setze die 2. Steigerung von „${r[0]}“ ein.`,r[1],[[CMP[r[0]][2]]],W1(r[0]),{lv:i<4?1:2,must:i===0})),
+ ...pickN(SUP,4,9).map(r=>gap('Wähle die richtige Form.',r[1],[[CMP[r[0]][2],CMP[r[0]][1],CMP[r[0]][3]==='more'||CMP[r[0]][3]==='irr'?CMP[r[0]][2].replace('the ','the most '):'the more '+r[0]].filter((x,j,a)=>a.indexOf(x)===j)],`${r[0]} → ${CMP[r[0]][2]}.`,{lv:2})),
+ gap('Wähle in oder of.','Ruby is the tallest girl {0} the class.',[['in','of','than']],'in + Gruppe.',{lv:2}),
+ gap('Wähle in oder of.','This is the best film {0} the year.',[['of','in','than']],'of + Zeitraum.',{lv:2}),
+ gap('Wähle in, of oder than.','Mount Everest is higher {0} Big Ben.',[['than','in','of']],'Komparativ → than.',{lv:2}),
+ ord('Bilde den Satz.',['Mount','Everest','is','the','highest','mountain','in','the','world','.'],'Mount Everest is the highest mountain in the world.',[],{lv:2}),
+ ord('Bilde die Frage.',['Which','mountain','is','the','highest','?'],'Which mountain is the highest?',[],{lv:3}),
+ ord('Bilde die Frage.',['Who','is','the','tallest','in','your','class','?'],'Who is the tallest in your class?',[],{lv:3}),
+ wr('Übersetze: <b>Das ist der größte Hund der Welt.</b>',B('That is the biggest dog in the world.','This is the biggest dog in the world.','It is the biggest dog in the world.','It’s the biggest dog in the world.'),'the biggest … in the world.',{lv:2}),
+ wr('Übersetze: <b>Karam ist der Schnellste in der Klasse.</b>',B('Karam is the fastest in the class.','Karam is the fastest boy in the class.'),'the fastest in the class.',{lv:3}),
+]},
+{id:'mix',kind:'Training ★★',icon:'🎯',title:'Alle Stufen mischen: Grundform – Komparativ – Superlativ',sub:'Ruby is 1.70 m, Karam 1.60 m, Ty 1.50 m – wer ist was?',lv:3,
+html:card('So entscheidest du','🎯','<ol><li><b>Wie viele Dinge</b> werden verglichen? 1 → Grundform · 2 → 1. Steigerung + than · 3 oder mehr → the + 2. Steigerung.</li><li><b>Welche Sorte Adjektiv?</b> kurz → -er / -est · lang → more / most · y → -ier · good / bad → unregelmäßig.</li></ol>'),
+ex:[
+ ...T3.slice(0,5).flatMap((t,i)=>{const a=t[0],c=CMP[a];return [gapw('Setze die richtige Form ein.',`${t[1]} ${t[2]} is {0} than ${t[3].replace(/^The /,'the ')}.`,[[c[1]]],`2 Dinge → ${c[1]} than.`,{lv:3,must:i===0}),gapw('Setze die richtige Form ein.',`${t[1]} ${t[2]} is {0} of the three. (${a})`,[[c[2],c[2].replace('the ','')]],`3 Dinge → ${c[2]}.`,{lv:3})];}),
+ ...T3.slice(5).map(t=>{const c=CMP[t[0]];return gap('Wähle die richtige Form.',`${t[1]} ${t[2]} is {0} of the three.`,[[c[2],c[1],c[3]==='more'?'the '+t[0]:'the more '+t[0]]],`3 Dinge → ${c[2]}.`,{lv:3});}),
+ ...COMP.slice(0,8).map((r,i)=>gapw(`Setze die 1. Steigerung von „${r[0]}“ ein.`,r[1],[[CMP[r[0]][1]]],`${r[0]} → ${CMP[r[0]][1]}.`,{lv:2})),
+ seg('Welche Stufe fehlt?',['Grundform','1. Steigerung','2. Steigerung'],[['Ty is as tall … Karam.','Grundform'],['Ty is taller … Karam.','1. Steigerung'],['Ty is the tallest … the class.','2. Steigerung'],['The cat is not as big … the dog.','Grundform'],['The dog is bigger … the cat.','1. Steigerung'],['The elephant is the biggest … all.','2. Steigerung']],'as … as → Grundform · than → 1. Steigerung · the … -est → 2. Steigerung.',{lv:3}),
+]},
+{id:'spiel',kind:'Spiel',icon:'🎮',title:'Spiele: Steigerungs-Duell, Memory & Chat',sub:'Grundform ↔ Steigerung gegen die Uhr',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="race-st" style="--c:#c2410c"></div><div class="wg" data-wg="race-mo" style="--c:#c2410c"></div><div class="wg" data-wg="mem-st" style="--c:#c2410c"></div><div class="wg" data-wg="chat-rek" style="--c:#c2410c"></div>',
+ex:[seg('Schnell-Check',['higher','the highest'],[['high → 1. Steigerung','higher'],['high → 2. Steigerung','the highest']],'high – higher – the highest.')]},
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'more tall · gooder · the most tallest · biger · the best of the class',lv:2,
+html:attn(`<ul><li><s>Ty is more tall than Karam.</s> → ${F('Ty is taller than Karam.')}</li><li><s>This phone is gooder.</s> → ${F('This phone is better.')}</li><li><s>the most tallest</s> → ${F('the tallest')}</li><li><s>biger / happyer</s> → ${F('bigger / happier')}</li><li><s>He is tallest in the class.</s> → ${F('He is the tallest in the class.')}</li></ul>`,'Die häufigsten Fehler'),
+ex:[
+ det('Finde den Fehler.','Ty is [more tall|taller] than Karam.','kurz → -er.',{lv:1,must:true}),
+ det('Finde den Fehler.','My new phone is [gooder|better] than my old phone.','good → better.',{lv:1}),
+ det('Finde den Fehler.','Ruby is [tallest|the tallest] girl in the class.','the fehlt.',{lv:1}),
+ det('Finde den Fehler.','Gold is [expensiver|more expensive] than silver.','lang → more.',{lv:2}),
+ det('Finde den Fehler.','A lion is [biger|bigger] than a cat.','verdoppeln.',{lv:2}),
+ det('Finde den Fehler.','I was [happyer|happier] as a child.','y → ier.',{lv:2}),
+ det('Finde den Fehler.','That was [the baddest|the worst] film of the year.','bad → worst.',{lv:2}),
+ det('Finde den Fehler.','This is the [most easy|easiest] test of all.','easy → easiest.',{lv:3}),
+ wr('Verbessere: <i>Mount Everest is the most highest mountain.</i>',B('Mount Everest is the highest mountain.'),'the highest.',{lv:2}),
+ wr('Verbessere: <i>English is more easy than maths.</i>',B('English is easier than maths.'),'easy → easier.',{lv:3}),
+]},
+{id:'hoeren',kind:'Hören',icon:'🎧',title:'Hören: Wer ist der Größte, Beste, Schnellste?',sub:'Steigerungsformen heraushören',lv:2,
+html:hoer('Achte auf <b>-er</b>, <b>-est</b>, <b>more</b> und <b>the most</b>.'),
+ex:[
+ mc('Hör zu: Welche Form hörst du?',['higher','high','highest','the highest'],'🔊 higher',{au:'Mount Everest is higher than Big Ben.',say:false,lv:1}),
+ mc('Hör zu: Welche Form hörst du?',['the highest','higher','high','the most high'],'🔊 the highest',{au:'Mount Everest is the highest mountain in the world.',say:false,lv:1}),
+ mc('Hör zu: Wer ist die Größte?',['Ruby','Lily','Ava','Ty'],'«Ruby is the tallest girl in our class.»',{au:[['Ty','Ruby is the tallest girl in our class. Lily is taller than Ava.']],lv:2}),
+ mc('Hör zu: Was ist am teuersten?',['der goldene Ring','der silberne Ring','das Fahrrad','das Handy'],'«The gold ring is the most expensive.»',{au:'The silver ring is expensive, but the gold ring is the most expensive.',lv:2}),
+ gapw('Hör zu und ergänze.','My new phone is {0} than my old phone. It is the {1} phone in the shop.',[['better'],['best']],'better · best.',{au:'My new phone is better than my old phone. It is the best phone in the shop.',lv:2}),
+]},
+];
+window.TEST_EX=[
+ gapw('Schreibe die 1. und 2. Steigerung.','high → {0} → {1}',[['higher'],['the highest','highest']],'higher · the highest',{ref:'grundregel',tag:'-er / -est'}),
+ gapw('Schreibe die 1. und 2. Steigerung.','big → {0} → {1}',[['bigger'],['the biggest','biggest']],'bigger · the biggest',{ref:'schreibung',tag:'Schreibung'}),
+ gapw('Schreibe die 1. und 2. Steigerung.','happy → {0} → {1}',[['happier'],['the happiest','happiest']],'happier · the happiest',{ref:'schreibung',tag:'Schreibung'}),
+ gapw('Schreibe die 1. und 2. Steigerung.','expensive → {0} → {1}',[['more expensive'],['the most expensive']],'more expensive · the most expensive',{ref:'more-most',tag:'more / most'}),
+ gapw('Setze ein.','good → {0} → {1} · bad → {2} → {3}',[['better'],['the best','best'],['worse'],['the worst','worst']],'better · best · worse · worst',{ref:'unregel',tag:'unregelmäßig'}),
+ gap('Wähle.','Mount Everest is {0} mountain in the world.',[['the highest','higher','highest']],'the highest',{ref:'superlativ',tag:'Superlativ'}),
+ gap('Wähle.','Ty is {0} than Karam.',[['taller','more tall','the tallest']],'taller',{ref:'grundregel',tag:'Komparativ'}),
+ gapw('Setze die richtige Form ein.','Ava is 13, Josh is 12 and Lily is 11. Ava is {0} (old) of the three.',[['the oldest','oldest']],'the oldest',{ref:'mix',tag:'Stufen mischen'}),
+ det('Finde den Fehler.','This phone is [gooder|better] than my old phone.','better',{ref:'fehler'}),
+];
+window.TEST_EX.forEach(e=>{e.sec='Teil 7 · Steigerung der Adjektive';});
+H.setRun({grundregel:6,schreibung:7,'more-most':7,unregel:6,superlativ:7,mix:6,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'race-st':{type:'race',ic:'⚔️',t:'Steigerungs-Duell',secs:60,sub:'Welche Form ist richtig geschrieben?',items:AD.flatMap((r,i)=>i%2?[{q:`<b>${r[0]}</b> · 1. Steigerung`,p:r[0]+' → ?',a:r[1],o:badC(r),why:W1(r[0]).replace(/<[^>]+>/g,''),say:r[1]}]:[{q:`<b>${r[0]}</b> · 2. Steigerung`,p:r[0]+' → ?',a:r[2],o:badS(r),why:W1(r[0]).replace(/<[^>]+>/g,''),say:r[2]}])},
+'race-mo':{type:'race',ic:'🔎',t:'-er oder more?',secs:60,sub:'Wie wird das Adjektiv gesteigert?',q:'Wähle:',opts:['-er / -est','more / most','unregelmäßig'],items:AD.map(r=>({p:r[0],a:r[3]==='more'?'more / most':r[3]==='irr'?'unregelmäßig':'-er / -est',why:KN[r[3]]}))},
+'mem-st':{type:'memory',ic:'🃏',t:'Memory: Grundform ↔ 2. Steigerung',n:6,sub:'Finde die Paare: Grundform ↔ 2. Steigerung.',pairs:pickN(AD,20,5).map(r=>[r[0],r[2]])},
+'chat-rek':{type:'chat',ic:'💬',t:'Chat: Rekorde',partner:'Ava',sub:'Ava und du sprecht über Rekorde. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
+ {them:'Do you know the highest mountain in the world?'},
+ {task:'Sag: Mount Everest ist der höchste Berg der Welt.',opts:['Mount Everest is the highest mountain in the world.','Mount Everest is highest mountain in the world.','Mount Everest is the most high mountain in the world.'],why:'the + highest.'},
+ {them:'Right! And it’s much higher than Big Ben.'},
+ {task:'Sag: Dein neues Handy ist besser als dein altes.',opts:['My new phone is better than my old phone.','My new phone is gooder than my old phone.','My new phone is more good than my old phone.'],why:'good → better.'},
+ {them:'Nice! Is it more expensive than mine?',opts:['No, it’s cheaper than yours.','No, it’s more cheap than yours.','No, it’s cheapper than yours.'],why:'cheap → cheaper.'},
+ {them:'Great. Last question: who is the funniest boy in our class?',opts:['I think Josh is the funniest.','I think Josh is the most funny.','I think Josh is funniest.'],why:'funny → the funniest (y → ie).'}]}
+});
+function badC(r){const a=r[0];return [...new Set([a+'er',a.replace(/y$/,'')+'er',a+a.slice(-1)+'er','more '+a,a.replace(/e$/,'')+'er',a.replace(/y$/,'ier'),a.replace(/y$/,'yer')])].filter(x=>x!==r[1]).slice(0,2);}
+function badS(r){const a=r[0];return [...new Set(['the '+a+'est','the '+a+a.slice(-1)+'est','the most '+a,'the '+a.replace(/y$/,'')+'est','the '+a.replace(/e$/,'')+'est','the '+a.replace(/y$/,'iest')])].filter(x=>x!==r[2]).slice(0,2);}
+H.setIntro({
+_lesson:{t:'Steigerung der Adjektive',was:'Mit der <b>Steigerung</b> vergleichst du: <b>high – higher – the highest</b>.',warum:'In der Arbeit musst du Adjektive steigern, richtig schreiben und in Sätze einsetzen.',
+ schritte:['kurz: -er / the -est','Schreibung: nice – nicer · big – bigger · happy – happier','lang: more / the most','unregelmäßig: good – better – the best · bad – worse – the worst'],
+ bsp:[['Mount Everest is the highest mountain in the world.','Der Mount Everest ist der höchste Berg der Welt.','Ty'],['Ty is taller than Karam.','Ty ist größer als Karam.',''],['This is the most expensive bike.','Das ist das teuerste Fahrrad.','']],
+ merk:'2 Dinge: Komparativ + than · 3 oder mehr: the + Superlativ',
+ fallen:[['more tall','taller','kurz → -er.'],['gooder','better','unregelmäßig!']]},
+grundregel:{rule:'high – higher – the highest',t:'-er / -est',was:'Kurze Adjektive.',schritte:[[V.b('high','v'),'Grundform'],[V.b('higher','v'),'+ er'],[V.b('the highest','v'),'the + est']],bsp:[['Ty is taller than Karam.','Ty ist größer als Karam.','Ty']],merk:'Superlativ mit the',fallen:[['He is tallest.','He is the tallest.','the!']]},
+schreibung:{rule:'nice – nicer · big – bigger · happy – happier',t:'Schreibung',was:'Vier Schreibregeln.',schritte:[[E('▶️'),'+ er'],[E('🤫'),'-e: nur r'],[E('✌️'),'verdoppeln'],[E('🔁'),'y → ier']],bsp:[['bigger','größer','',E('big')]],merk:'wie bei -ed und -ing',fallen:[['biger','bigger','verdoppeln.']]},
+'more-most':{rule:'more expensive – the most expensive',t:'more / most',was:'Lange Adjektive.',schritte:[[V.b('more','v'),'1. Steigerung'],[V.b('the most','v'),'2. Steigerung']],bsp:[['Gold is more expensive than silver.','Gold ist teurer als Silber.','']],merk:'Nie more + -er!',fallen:[['expensiver','more expensive','lang → more.']]},
+unregel:{rule:'good – better – the best · bad – worse – the worst',t:'good / bad',was:'Zwei Sonderfälle.',schritte:[[V.b('better','v'),'good'],[V.b('worse','v'),'bad']],bsp:[['This is the best pizza.','Das ist die beste Pizza.','']],merk:'better · best · worse · worst',fallen:[['gooder','better','unregelmäßig.']]},
+superlativ:{rule:'the + Superlativ + in / of',t:'Superlativ im Satz',was:'Das Höchste, Größte, Beste.',schritte:['the','2. Steigerung','in / of'],bsp:[['Ruby is the tallest girl in the class.','Ruby ist das größte Mädchen der Klasse.','']],merk:'the + -est + in the class',fallen:[['tallest in class','the tallest in the class','the!']]},
+mix:{rule:'1 Ding → Grundform · 2 → Komparativ + than · 3+ → the + Superlativ',t:'Stufen mischen',was:'Welche Stufe passt?',schritte:['Wie viele Dinge?','Welche Sorte Adjektiv?'],merk:'als = than'},
+spiel:{rule:'Steigerungs-Duell · -er oder more · Memory · Chat',t:'Spiele',was:'Vier Spiele.',schritte:['Start','spielen','Rekord knacken 🏆'],merk:'high – higher – the highest'},
+fehler:{rule:'taller · better · the tallest · bigger · happier',t:'Fehlerdetektiv',was:'Typische Fehler finden.',schritte:['lesen','Fehler antippen','prüfen'],merk:'nie more + -er'},
+hoeren:{rule:'-er / -est / more / most hören',t:'Hören',was:'Steigerungen verstehen.',schritte:[[E('🔊'),'anhören'],[E('✅'),'antworten']],merk:'the highest = der höchste'}
+});
+window.CT2&&window.CT2.fix();
+
+})();
+window.HUBCAP("ws-steigerung");
+(function(){
+/* Lektion: Mix – Zeiten erkennen, Fragen, Kurzantworten und Verneinung in allen vier Zeiten (Klassenarbeit-Vorbereitung, Dez 2026) */
+const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
+const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
+const {tf,tap}=GX;const B=BX;const {s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
+const E=e=>`<span class="big-ic">${e}</span>`;
+window.LESSON={slug:'ws-mix',title:'Alle Zeiten im Mix: Fragen, Antworten & Verneinung',kicker:'Klassenarbeit-Vorbereitung · Mix',fr:'plays · is playing · played · is going to play · Do / Is / Did / Are …?',icon:'🧩',color:'#be185d',testN:8,
+ intro:'Hier kommt alles zusammen: Du erkennst an <b>Signalwörtern</b>, welche Zeit gebraucht wird (<i>every day · right now · yesterday · tomorrow</i>), und bildest in allen vier Zeiten <b>Aussagen</b>, <b>Fragen</b>, <b>Kurzantworten</b> und <b>Verneinungen</b>: <b>simple present</b>, <b>present progressive</b>, <b>simple past</b> und <b>going to</b>.'};
+const PL=s=>/^(you|we|they|the girls|my parents)$/i.test(s);
+const be=s=>s==='I'?'am':PL(s)?'are':'is';
+const bn=s=>PL(s)?'aren’t':'isn’t';
+const qp=s=>pron(s);
+/* [Subjekt, Grundform, Objekt] */
+const R=[['Ty','play','football'],['Lily','watch','a film'],['Karam','eat','pizza'],['my parents','visit','London'],['Ruby','read','a book'],['the girls','ride','their bikes'],['Josh','write','an email'],['we','see','a film'],['Ava','make','a cake'],['Ryan','drink','milk'],['my mum','cook','dinner'],['they','take','photos']];
+const SIG={pres:'every day',prog:'right now',past:'yesterday',gt:'tomorrow'};
+const ZN={pres:'simple present',prog:'present progressive',past:'simple past',gt:'going to future'};
+const ZK=['pres','prog','past','gt'];
+const form=(r,z)=>{const [s,v,o]=r;return z==='pres'?(is3(s)?s3(v):v):z==='prog'?`${be(s)} ${ing(v)}`:z==='past'?ed(v):`${be(s)} going to ${v}`;};
+const st=(r,z)=>`${cap(r[0])} ${form(r,z)} ${r[2]} ${SIG[z]}.`;
+const stAlt=(r,z)=>z==='pres'?[`Every day ${r[0]} ${form(r,z)} ${r[2]}.`,`${cap(r[0])} ${form(r,z)} ${r[2]} every day.`]:z==='prog'?[`${cap(r[0])} ${form(r,z)} ${r[2]} right now.`,`${cap(r[0])} ${form(r,z)} ${r[2]} now.`,`${cap(r[0])} ${form(r,z)} ${r[2]} at the moment.`]:z==='past'?[`Yesterday ${r[0]} ${form(r,z)} ${r[2]}.`,`${cap(r[0])} ${form(r,z)} ${r[2]} yesterday.`]:[`Tomorrow ${r[0]} ${form(r,z)} ${r[2]}.`,`${cap(r[0])} ${form(r,z)} ${r[2]} tomorrow.`];
+const stB=(r,z)=>B(...stAlt(r,z));
+const qu=(r,z)=>{const [s,v,o]=r;return z==='pres'?`${is3(s)?'Does':'Do'} ${s} ${v} ${o} ${SIG[z]}?`:z==='prog'?`${cap(be(s))} ${s} ${ing(v)} ${o} ${SIG[z]}?`:z==='past'?`Did ${s} ${v} ${o} ${SIG[z]}?`:`${cap(be(s))} ${s} going to ${v} ${o} ${SIG[z]}?`;};
+const aux=(r,z)=>z==='pres'?(is3(r[0])?'does':'do'):z==='past'?'did':be(r[0]);
+const ayes=(r,z)=>`Yes, ${qp(r[0])} ${aux(r,z)}.`;
+const ano=(r,z)=>{const a=aux(r,z);const n={does:'doesn’t',do:'don’t',did:'didn’t',is:'isn’t',are:'aren’t'}[a];return B(`No, ${qp(r[0])} ${n}.`,`No, ${qp(r[0])} ${a} not.`);};
+const ngS=(r,z)=>{const [s,v,o]=r;return z==='pres'?`${cap(s)} ${is3(s)?'doesn’t':'don’t'} ${v} ${o} ${SIG[z]}.`:z==='prog'?`${cap(s)} ${bn(s)} ${ing(v)} ${o} ${SIG[z]}.`:z==='past'?`${cap(s)} didn’t ${v} ${o} ${SIG[z]}.`:`${cap(s)} ${bn(s)} going to ${v} ${o} ${SIG[z]}.`;};
+const ngL=(r,z)=>{const [s,v,o]=r;return z==='pres'?`${cap(s)} ${is3(s)?'does':'do'} not ${v} ${o} ${SIG[z]}.`:z==='prog'?`${cap(s)} ${be(s)} not ${ing(v)} ${o} ${SIG[z]}.`:z==='past'?`${cap(s)} did not ${v} ${o} ${SIG[z]}.`:`${cap(s)} ${be(s)} not going to ${v} ${o} ${SIG[z]}.`;};
+const SGW=[['every day','pres'],['always','pres'],['usually','pres'],['on Saturdays','pres'],['often','pres'],['right now','prog'],['at the moment','prog'],['Look!','prog'],['Listen!','prog'],['now','prog'],['yesterday','past'],['last week','past'],['two days ago','past'],['in 2019','past'],['last night','past'],['tomorrow','gt'],['next week','gt'],['tonight','gt'],['after class','gt'],['soon','gt']];
+const TW=Object.assign(Object.fromEntries(ZK.map(k=>[k,ZN[k]])),{gt:'going to'});
+window.CHAPTERS=[
+{id:'ueberblick',kind:'Überblick',icon:'🧩',title:'Die vier Zeiten auf einen Blick',sub:'plays · is playing · played · is going to play',lv:1,
+html:card('Vier Zeiten – vier Muster','🧩',TQ([['simple present','Gewohnheit','plays · doesn’t play · Does he play?','every day, always, usually, on Saturdays'],['present progressive','gerade jetzt','is playing · isn’t playing · Is he playing?','now, right now, at the moment, Look!'],['simple past','vorbei','played · didn’t play · Did he play?','yesterday, last week, … ago, in 2019'],['going to','Plan / Zukunft','is going to play · isn’t going to play · Is he going to play?','tomorrow, tonight, next week, soon']],['Zeit','Wann?','Muster','Signalwörter']))
+ +card('Hilfsverben bei Fragen & Verneinung','🔧',TQ([['simple present','do / does','don’t / doesn’t','Yes, I do. / No, he doesn’t.'],['present progressive','am / is / are','isn’t / aren’t / I’m not','Yes, she is. / No, they aren’t.'],['simple past','did','didn’t','Yes, I did. / No, I didn’t.'],['going to','am / is / are','isn’t / aren’t / I’m not','Yes, I am. / No, he isn’t.']],['Zeit','Frage mit','Verneinung','Kurzantwort']))
+ +tip('Nach <b>do / does / did / didn’t / doesn’t / don’t</b> steht immer die <b>Grundform</b>. Nach <b>to</b> (going to) auch.','💡'),
+ex:[
+ mt('Was gehört zusammen?',[['simple present','plays'],['present progressive','is playing'],['simple past','played'],['going to','is going to play']],'Die vier Muster.',{lv:1,must:true}),
+ mt('Welches Hilfsverb gehört zur Frage?',[['simple present','Do / Does'],['present progressive','Am / Is / Are'],['simple past','Did'],['going to','Am / Is / Are']].slice(0,3).concat([['Frage mit be','Is she …?']]),'Hilfsverben.',{lv:2}),
+ mc('Welcher Satz steht im present progressive?',['Ty is playing football right now.','Ty plays football every day.','Ty played football yesterday.','Ty is going to play football tomorrow.'],'is + -ing = gerade jetzt.',{lv:1}),
+ mc('Welcher Satz steht im simple past?',['Ty played football yesterday.','Ty plays football every day.','Ty is playing football now.','Ty is going to play football.'],'played + yesterday.',{lv:1}),
+ mc('Welcher Satz steht im going to future?',['Ty is going to play football tomorrow.','Ty plays football every day.','Ty is playing football now.','Ty played football yesterday.'],'is going to + Grundform.',{lv:1}),
+ seg('Welche Zeit?',['simple present','present progressive','simple past','going to'],[['She plays tennis.','simple present'],['She is playing tennis.','present progressive'],['She played tennis.','simple past'],['She is going to play tennis.','going to']],'Die vier Muster erkennen.',{lv:1}),
+ seg('Welche Zeit?',['simple present','present progressive','simple past','going to'],[['We watched a film.','simple past'],['We are watching a film.','present progressive'],['We watch a film.','simple present'],['We are going to watch a film.','going to']],'Die vier Muster erkennen.',{lv:1}),
+ seg('Welche Zeit?',['simple present','present progressive','simple past','going to'],[['Does he play?','simple present'],['Is he playing?','present progressive'],['Did he play?','simple past'],['Is he going to play?','going to']],'Frage: do / be / did / be + going to.',{lv:2}),
+ seg('Welche Zeit?',['simple present','present progressive','simple past','going to'],[['He doesn’t play.','simple present'],['He isn’t playing.','present progressive'],['He didn’t play.','simple past'],['He isn’t going to play.','going to']],'Verneinung: doesn’t / isn’t / didn’t / isn’t going to.',{lv:2}),
+]},
+{id:'signal',kind:'Regel',icon:'🔔',title:'Signalwörter: Welche Zeit steckt dahinter?',sub:'every day · right now · yesterday · tomorrow',lv:1,
+html:card('Das Signalwort verrät die Zeit','🔔',TQ([['every day, always, usually, often, on Saturdays','simple present'],['now, right now, at the moment, Look!, Listen!','present progressive'],['yesterday, last night / week / year, two days ago, in 2019','simple past'],['tomorrow, tonight, next week, after class, soon','going to future']],['Signalwörter','Zeit']))
+ +attn(`<ul><li><s>Yesterday I go to school.</s> → ${F('Yesterday I went to school.')}</li><li><s>Right now I play football.</s> → ${F('Right now I’m playing football.')}</li><li><s>Tomorrow I play football.</s> → ${F('Tomorrow I’m going to play football.')}</li></ul>`),
+ex:[
+ seg('Welche Zeit gehört zum Signalwort?',['simple present','present progressive','simple past','going to'],SGW.filter((x,i)=>i%2===0).map(x=>[x[0],TW[x[1]]]),'Signalwort → Zeit.',{lv:1,must:true}),
+ seg('Welche Zeit gehört zum Signalwort?',['simple present','present progressive','simple past','going to'],SGW.filter((x,i)=>i%2===1).map(x=>[x[0],TW[x[1]]]),'Signalwort → Zeit.',{lv:2}),
+ mul('Welche Signalwörter gehören zum <b>simple past</b>?',[['yesterday',1],['two days ago',1],['right now',0],['last night',1],['tomorrow',0],['usually',0]],'yesterday, … ago, last night.',{lv:2}),
+ mul('Welche Signalwörter gehören zum <b>present progressive</b>?',[['at the moment',1],['now',1],['yesterday',0],['Look!',1],['always',0],['next week',0]],'at the moment, now, Look!',{lv:2}),
+ mul('Welche Signalwörter gehören zu <b>going to</b>?',[['tomorrow',1],['next week',1],['tonight',1],['last week',0],['every day',0],['right now',0]],'tomorrow, next week, tonight.',{lv:2}),
+ ...pickN(R,12,3).map((r,i)=>{const z=ZK[i%4];const forms=ZK.map(k=>form(r,k));const ord=[form(r,z),...forms.filter(f=>f!==form(r,z))];return gap('Wähle die richtige Form.',`${cap(r[0])} {0} ${r[2]} ${SIG[z]}.`,[ord],`<b>${SIG[z]}</b> → ${ZN[z]}.`,{lv:i<4?1:2,must:i===0});}),
+]},
+{id:'formen',kind:'Training',icon:'🔁',title:'Sätze in eine andere Zeit setzen',sub:'Ty plays football every day. → Ty played football yesterday.',lv:2,
+html:card('Zeit wechseln: Signalwort + Verbform','🔁','<p>Beim Wechseln der Zeit änderst du <b>zwei Dinge</b>: das <b>Signalwort</b> und die <b>Verbform</b>. Das Muster kennst du jetzt:</p>'+TQ([['simple present','Ty plays football every day.'],['present progressive','Ty is playing football right now.'],['simple past','Ty played football yesterday.'],['going to','Ty is going to play football tomorrow.']],['Zeit','Beispielsatz'])),
+ex:[
+ ...pickN(R,4,5).map((r,i)=>wr(`Setze in das <b>simple past</b> (every day → yesterday): <i>${st(r,'pres')}</i>`,stB(r,'past'),`<b>${st(r,'past')}</b>`,{lv:2,must:i===0})),
+ ...pickN(R,3,7).map(r=>wr(`Setze in das <b>present progressive</b> (every day → right now): <i>${st(r,'pres')}</i>`,stB(r,'prog'),`<b>${st(r,'prog')}</b>`,{lv:2})),
+ ...pickN(R,3,9).map(r=>wr(`Setze in das <b>going to future</b> (yesterday → tomorrow): <i>${st(r,'past')}</i>`,stB(r,'gt'),`<b>${st(r,'gt')}</b>`,{lv:3})),
+ ...pickN(R,3,11).map(r=>wr(`Setze in das <b>simple present</b> (right now → every day): <i>${st(r,'prog')}</i>`,stB(r,'pres'),`<b>${st(r,'pres')}</b>`,{lv:2})),
+ ...pickN(R,2,13).map(r=>wr(`Setze in das <b>simple past</b> (tomorrow → yesterday): <i>${st(r,'gt')}</i>`,stB(r,'past'),`<b>${st(r,'past')}</b>`,{lv:3})),
+ gapw('Setze das Verb in die richtige Zeit.','Look! Karam {0} (run) to the bus stop. Yesterday he {1} (miss) the bus, but today he {2} (be) early.',[['is running'],['missed'],['is']],'Look! → is running · yesterday → missed · today he is early.',{lv:3}),
+ gapw('Setze das Verb in die richtige Zeit.','Every Saturday Ty {0} (play) football. Last Saturday he {1} (win) a match, and next Saturday he {2} (play) again.',[['plays'],['won'],['is going to play']],'every Saturday → plays · last Saturday → won · next Saturday → is going to play.',{lv:3}),
+]},
+{id:'fragen',kind:'Regel ★★',icon:'❓',title:'Fragen und Kurzantworten in allen Zeiten',sub:'Do you …? · Are you …ing? · Did you …? · Are you going to …?',lv:2,
+html:card('Frage = Hilfsverb vorne','❓',TQ([['simple present','<b>Do / Does</b> he play football every day?','Yes, he <b>does</b>. / No, he <b>doesn’t</b>.'],['present progressive','<b>Is</b> he playing football now?','Yes, he <b>is</b>. / No, he <b>isn’t</b>.'],['simple past','<b>Did</b> he play football yesterday?','Yes, he <b>did</b>. / No, he <b>didn’t</b>.'],['going to','<b>Is</b> he going to play football tomorrow?','Yes, he <b>is</b>. / No, he <b>isn’t</b>.']],['Zeit','Frage','Kurzantwort']))
+ +tip('Die Kurzantwort wiederholt das <b>Hilfsverb der Frage</b> (do / does / is / are / did) – nie das Vollverb!','💡'),
+ex:[
+ ...pickN(R,2,2).flatMap((r,i)=>ZK.map((z,j)=>wr(`Mach eine Frage daraus (${ZN[z]}): <i>${st(r,z)}</i>`,B(qu(r,z)),`<b>${qu(r,z)}</b>`,{lv:z==='pres'||z==='prog'?2:3,must:i===0&&j===0}))),
+ ...pickN(R,4,4).map((r,i)=>{const z=ZK[i%4];return wr(`Antworte mit <b>Ja</b> (Kurzantwort): <i>${qu(r,z)}</i>`,B(ayes(r,z)),`<b>${ayes(r,z)}</b>`,{lv:2});}),
+ ...pickN(R,4,6).map((r,i)=>{const z=ZK[(i+1)%4];return wr(`Antworte mit <b>Nein</b> (Kurzantwort): <i>${qu(r,z)}</i>`,ano(r,z),`<b>${ano(r,z)[0]}</b>`,{lv:2});}),
+ ...ZK.map(z=>gap('Wähle die richtige Frage.',`{0} Karam ${z==='pres'?'play':z==='prog'?'playing':z==='past'?'play':'going to play'} football ${SIG[z]}?`,[z==='pres'?['Does','Is','Did']:z==='prog'?['Is','Does','Did']:z==='past'?['Did','Does','Is']:['Is','Does','Did']],`${SIG[z]} → ${ZN[z]}.`,{lv:2})),
+ mc('Welche Frage passt zur Antwort <i>Yes, I did.</i>?',['Did you see the film?','Do you see the film?','Are you seeing the film?','Are you going to see the film?'],'Kurzantwort mit did → Frage mit Did.',{lv:2}),
+ mc('Welche Frage passt zur Antwort <i>No, she isn’t.</i>?',['Is she going to come?','Does she come?','Did she come?','Do you come?'],'isn’t → Frage mit Is (progressive oder going to).',{lv:3}),
+ mc('Welche Frage passt zur Antwort <i>Yes, they do.</i>?',['Do they play every day?','Are they playing now?','Did they play yesterday?','Are they going to play?'],'do → simple present.',{lv:2}),
+ ord('Bilde die Frage.',['What','do','you','do','on','weekends','?'],'What do you do on weekends?',[],{lv:2}),
+ ord('Bilde die Frage.',['What','are','you','doing','right','now','?'],'What are you doing right now?',[],{lv:2}),
+ ord('Bilde die Frage.',['What','did','you','do','yesterday','?'],'What did you do yesterday?',[],{lv:2}),
+ ord('Bilde die Frage.',['What','are','you','going','to','do','tomorrow','?'],'What are you going to do tomorrow?',[],{lv:2}),
+]},
+{id:'verneinung',kind:'Regel',icon:'🚫',title:'Verneinung in allen Zeiten',sub:'doesn’t play · isn’t playing · didn’t play · isn’t going to play',lv:2,
+html:card('Verneinung = Hilfsverb + not','🚫',TQ([['simple present','Ty <b>doesn’t play</b> football every day.','don’t / doesn’t + Grundform'],['present progressive','Ty <b>isn’t playing</b> football now.','isn’t / aren’t / I’m not + -ing'],['simple past','Ty <b>didn’t play</b> football yesterday.','didn’t + Grundform'],['going to','Ty <b>isn’t going to play</b> football tomorrow.','isn’t / aren’t + going to + Grundform']],['Zeit','Beispiel','Muster'])),
+ex:[
+ ...pickN(R,2,3).flatMap((r,i)=>ZK.map((z,j)=>wr(`Verneine (${ZN[z]}): <i>${st(r,z)}</i>`,B(ngS(r,z),ngL(r,z)),`<b>${ngS(r,z)}</b>`,{lv:z==='pres'||z==='past'?2:3,must:i===0&&j===0}))),
+ ...ZK.map(z=>gap('Wähle die richtige Verneinung.',`Karam {0} ${z==='pres'?'play':z==='prog'?'playing':z==='past'?'play':'going to play'} football ${SIG[z]}.`,[z==='pres'?['doesn’t','isn’t','didn’t']:z==='prog'?['isn’t','doesn’t','didn’t']:z==='past'?['didn’t','doesn’t','isn’t']:['isn’t','doesn’t','didn’t']],`${SIG[z]} → ${ZN[z]}.`,{lv:2})),
+ seg('Welche Verneinung passt?',['don’t / doesn’t','isn’t / aren’t','didn’t'],[['She … play tennis. (every day)','don’t / doesn’t'],['She … playing tennis. (right now)','isn’t / aren’t'],['She … play tennis. (yesterday)','didn’t'],['They … going to play. (tomorrow)','isn’t / aren’t'],['They … play tennis. (on Saturdays)','don’t / doesn’t'],['They … playing. (at the moment)','isn’t / aren’t']],'Signalwort → Zeit → Hilfsverb.',{lv:2}),
+ wr('Übersetze: <b>Ich spiele nicht jeden Tag Fußball.</b>',B('I don’t play football every day.','I do not play football every day.'),'don’t + Grundform.',{lv:2}),
+ wr('Übersetze: <b>Ich spiele gerade nicht Fußball.</b>',B('I’m not playing football right now.','I am not playing football right now.','I’m not playing football now.','I am not playing football now.','I’m not playing football at the moment.','I am not playing football at the moment.'),'I’m not + -ing.',{lv:3}),
+ wr('Übersetze: <b>Ich habe gestern nicht Fußball gespielt.</b>',B('I didn’t play football yesterday.','I did not play football yesterday.','Yesterday I didn’t play football.','Yesterday I did not play football.'),'didn’t + Grundform.',{lv:3}),
+ wr('Übersetze: <b>Ich werde morgen nicht Fußball spielen.</b>',B('I’m not going to play football tomorrow.','I am not going to play football tomorrow.','Tomorrow I’m not going to play football.','Tomorrow I am not going to play football.'),'I’m not going to + Grundform.',{lv:3}),
+]},
+{id:'text',kind:'Training ★★',icon:'📖',title:'Kleine Texte: Zeiten aus dem Zusammenhang',sub:'Every Saturday Ty plays … Last Saturday it rained … Right now …',lv:3,
+html:card('Im Text wechseln die Zeiten','📖','<p>In einem Text stehen oft <b>mehrere Zeiten</b> nebeneinander. Such bei <b>jeder Lücke</b> das <b>Signalwort</b>: every Saturday → plays · last Saturday → rained · right now → is watching · next Saturday → is going to play.</p>'),
+ex:[
+ gapw('Setze die Verben in die richtige Zeit.','Every Saturday Ty {0} (play) football with his friends. Last Saturday it {1} (rain), so they {2} (stay) at home. Look! Right now Ty {3} (watch) TV. Next Saturday the sun is going to shine, so the boys {4} (play) outside.',[['plays'],['rained'],['stayed'],['is watching'],['are going to play']],'plays · rained · stayed · is watching · are going to play.',{lv:3,must:true}),
+ gapw('Setze die Verben in die richtige Zeit.','Yesterday Lily {0} (go) to the cinema. She {1} (not / like) the film. Now she {2} (talk) to Ruby about it. Ruby {3} (not / watch) it, because she usually {4} (watch) comedies. Tomorrow they {5} (see) another film.',[['went'],['didn’t like','did not like'],['is talking'],['isn’t watching','is not watching','’s not watching'],['watches'],['are going to see']],'went · didn’t like · is talking · isn’t watching · watches · are going to see.',{lv:3}),
+ gapw('Setze die Verben in die richtige Zeit.','My parents usually {0} (drive) to work, but today they {1} (take) the bus. Yesterday they {2} (have) a flat tyre. Next week they {3} (buy) a new car.',[['drive'],['are taking'],['had'],['are going to buy']],'usually → drive · today (jetzt) → are taking · yesterday → had · next week → are going to buy.',{lv:3}),
+ gapw('Setze die Verben in die richtige Zeit.','A: What {0} you {1} (do) on weekends? B: I usually {2} (play) football. A: And what {3} you {4} (do) yesterday? B: I {5} (go) to the cinema.',[['do'],['do'],['play'],['did'],['do'],['went']],'do you do · play · did you do · went.',{lv:3}),
+ mc('Welche Zeit passt? <i>Last year my uncle … to Spain.</i>',['went','goes','is going','is going to go'],'last year → simple past.',{lv:2}),
+ mc('Welche Zeit passt? <i>Look! The cat … on the bench.</i>',['is sleeping','sleeps','slept','is going to sleep'],'Look! → present progressive.',{lv:2}),
+ mc('Welche Zeit passt? <i>We … to London next summer.</i>',['are going to fly','flew','fly every day','are flying yesterday'],'next summer → going to.',{lv:2}),
+ mc('Welche Zeit passt? <i>My brother … the guitar every evening.</i>',['plays','is playing','played','is going to play'],'every evening → simple present.',{lv:2}),
+]},
+{id:'spiel',kind:'Spiel',icon:'🎮',title:'Spiele: Zeiten-Sortieren, Hilfsverb-Blitz & Memory',sub:'Welche Zeit? Welches Hilfsverb?',lv:1,openHtml:true,
+html:'<div class="wg" data-wg="race-zeit" style="--c:#be185d"></div><div class="wg" data-wg="race-aux" style="--c:#be185d"></div><div class="wg" data-wg="mem-sig" style="--c:#be185d"></div><div class="wg" data-wg="chat-mix" style="--c:#be185d"></div>',
+ex:[seg('Schnell-Check',['do / does','is / are','did'],[['Frage im simple present','do / does'],['Frage im present progressive','is / are'],['Frage im simple past','did']],'Hilfsverben.')]},
+{id:'fehler',kind:'Fehlerdetektiv',icon:'🔍',title:'Fehlerdetektiv',sub:'falsche Zeit · falsches Hilfsverb · Vollverb in der Kurzantwort',lv:3,
+html:attn(`<ul><li><s>Yesterday I go to school.</s> → ${F('Yesterday I went to school.')}</li><li><s>Do you going to see a film?</s> → ${F('Are you going to see a film?')}</li><li><s>She doesn’t playing.</s> → ${F('She isn’t playing.')}</li><li><s>Did you went?</s> → ${F('Did you go?')}</li><li><s>Yes, she plays.</s> → ${F('Yes, she does.')}</li></ul>`,'Die häufigsten Fehler'),
+ex:[
+ det('Finde den Fehler.','Yesterday I [go|went] to the cinema.','yesterday → simple past.',{lv:1,must:true}),
+ det('Finde den Fehler.','Look! The cat [sleeps|is sleeping] on the bench.','Look! → progressive.',{lv:1}),
+ det('Finde den Fehler.','[Do you|Are you] going to see a movie?','going to → Are you.',{lv:2}),
+ det('Finde den Fehler.','She [doesn’t|isn’t] playing tennis now.','progressive → isn’t.',{lv:2}),
+ det('Finde den Fehler.','Did you [went|go] home?','Did + Grundform.',{lv:2}),
+ det('Finde den Fehler.','Does Ty play football? – Yes, he [plays|does].','Kurzantwort mit does.',{lv:2}),
+ det('Finde den Fehler.','Tomorrow I [play|am going to play] football.','tomorrow → going to.',{lv:2}),
+ det('Finde den Fehler.','Karam [didn’t went|didn’t go] to school.','didn’t + Grundform.',{lv:2}),
+ det('Finde den Fehler.','This quiz [didn’t|wasn’t] difficult.','be → wasn’t.',{lv:3}),
+ wr('Verbessere: <i>Right now I play football.</i>',B('Right now I’m playing football.','Right now I am playing football.'),'right now → progressive.',{lv:3}),
+]},
+{id:'hoeren',kind:'Hören',icon:'🎧',title:'Hören: Welche Zeit ist das?',sub:'Zeiten und Kurzantworten verstehen',lv:2,
+html:hoer('Achte auf die <b>Signalwörter</b> und auf das <b>Hilfsverb</b>.'),
+ex:[
+ mc('Hör zu: Welche Zeit ist das?',['simple past','simple present','present progressive','going to'],'🔊 «We went to Spain last summer.» → last summer + went.',{au:'We went to Spain last summer.',say:false,lv:1}),
+ mc('Hör zu: Welche Zeit ist das?',['present progressive','simple past','simple present','going to'],'🔊 «Look! The cat is sleeping.» → is + -ing.',{au:'Look! The cat is sleeping.',say:false,lv:1}),
+ mc('Hör zu: Welche Kurzantwort passt?',['Yes, I am.','Yes, I do.','Yes, I did.','Yes, I was.'],'🔊 «Are you going to see a movie?» → <b>Yes, I am.</b>',{au:'Are you going to see a movie next week?',say:false,lv:2}),
+ mc('Hör zu: Welche Kurzantwort passt?',['No, she doesn’t.','No, she isn’t.','No, she didn’t.','No, she wasn’t.'],'🔊 «Does Lily play tennis?» → <b>No, she doesn’t.</b>',{au:'Does Lily play tennis every Saturday?',say:false,lv:2}),
+ gapw('Hör zu und ergänze.','Yesterday Ty {0} football, but today he {1} TV.',[['played'],['is watching']],'played · is watching.',{au:'Yesterday Ty played football, but today he is watching TV.',lv:3}),
+]},
+];
+window.TEST_EX=[
+ seg('Welche Zeit?',['simple present','present progressive','simple past','going to'],[['She played tennis yesterday.','simple past'],['She is playing tennis now.','present progressive'],['She is going to play tennis tomorrow.','going to']],'Signalwörter',{ref:'signal',tag:'Zeit erkennen'}),
+ gap('Wähle die richtige Form.','Ty {0} football every Saturday.',[['plays','is playing','played']],'every Saturday → plays',{ref:'signal',tag:'Zeit erkennen'}),
+ gapw('Setze das Verb in die richtige Zeit.','Look! Karam {0} (run) to the bus stop. Yesterday he {1} (miss) the bus.',[['is running'],['missed']],'is running · missed',{ref:'formen',tag:'Zeit wechseln'}),
+ wr('Setze in das simple past: <i>Ty plays football every day.</i>',B('Ty played football yesterday.','Yesterday Ty played football.'),'played … yesterday',{ref:'formen',tag:'Zeit wechseln'}),
+ wr('Mach eine Frage (simple past): <i>Lily watched a film yesterday.</i>',B('Did Lily watch a film yesterday?'),'Did + watch',{ref:'fragen',tag:'Frage'}),
+ wr('Antworte (✗): <i>Is Ty going to play tomorrow?</i>',B('No, he isn’t.','No, he is not.'),'No, he isn’t.',{ref:'fragen',tag:'Kurzantwort'}),
+ wr('Verneine (present progressive): <i>The girls are playing now.</i>',B('The girls aren’t playing now.','The girls are not playing now.','The girls aren’t playing right now.','The girls are not playing right now.','The girls aren’t playing at the moment.','The girls are not playing at the moment.'),'aren’t playing',{ref:'verneinung',tag:'Verneinung'}),
+ gap('Wähle.','Karam {0} go to school yesterday.',[['didn’t','doesn’t','isn’t']],'yesterday → didn’t',{ref:'verneinung',tag:'Verneinung'}),
+ det('Finde den Fehler.','[Do you|Are you] going to see a film?','going to → Are you',{ref:'fehler'}),
+];
+window.TEST_EX.forEach(e=>{e.sec='Teil 8 · Zeiten im Mix';});
+H.setRun({ueberblick:5,signal:7,formen:7,fragen:8,verneinung:7,text:4,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
+window.WGAMES=Object.assign(window.WGAMES||{},{
+'race-zeit':{type:'race',ic:'🧩',t:'Zeiten-Sortieren',secs:60,sub:'Welche Zeit ist das?',q:'Welche Zeit?',opts:['present','progressive','past','going to'],items:[...R.slice(0,7).flatMap(r=>[{p:st(r,'pres'),a:'present'},{p:st(r,'prog'),a:'progressive'},{p:st(r,'past'),a:'past'},{p:st(r,'gt'),a:'going to'}])].map(x=>Object.assign(x,{why:'Signalwort und Verbform verraten die Zeit.'}))},
+'race-aux':{type:'race',ic:'🔧',t:'Hilfsverb-Blitz',secs:60,sub:'Welches Hilfsverb gehört in die Frage?',q:'Wähle:',opts:['do / does','am / is / are','did'],items:[...R.slice(0,6).flatMap(r=>[{p:`… ${r[0]} ${r[1]} ${r[2]} every day?`,a:'do / does'},{p:`… ${r[0]} ${ing(r[1])} ${r[2]} right now?`,a:'am / is / are'},{p:`… ${r[0]} ${r[1]} ${r[2]} yesterday?`,a:'did'},{p:`… ${r[0]} going to ${r[1]} ${r[2]} tomorrow?`,a:'am / is / are'}])].map(x=>Object.assign(x,{why:'Signalwort → Zeit → Hilfsverb.'}))},
+'mem-sig':{type:'memory',ic:'🃏',t:'Memory: Signalwort ↔ Zeit',n:6,sub:'Finde die Paare: Signalwort ↔ Zeit.',pairs:[['every day','present'],['right now','progressive'],['yesterday','past'],['tomorrow','going to'],['usually','present'],['at the moment','progressive'],['two days ago','past'],['next week','going to'],['always','present'],['Look!','progressive'],['last night','past'],['tonight','going to']]},
+'chat-mix':{type:'chat',ic:'💬',t:'Chat: Ein ganzer Tag',partner:'Ruby',sub:'Ruby fragt dich über deinen Tag. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
+ {them:'Hi! What are you doing right now?',opts:['I’m doing my homework.','I do my homework.','I did my homework.'],why:'right now → <b>I’m doing</b>.'},
+ {task:'Frag Ruby, was sie gestern gemacht hat.',opts:['What did you do yesterday?','What do you do yesterday?','What did you did yesterday?'],why:'yesterday → <b>did</b> + Grundform.'},
+ {them:'I went to the cinema. And you? What are you going to do tomorrow?',opts:['I’m going to visit my gran.','I going to visit my gran.','I visit my gran tomorrow going.'],why:'tomorrow → <b>am going to</b>.'},
+ {task:'Frag Ruby, ob sie jeden Tag Hausaufgaben macht.',opts:['Do you do your homework every day?','Are you doing your homework every day?','Did you do your homework every day?'],why:'every day → <b>Do you</b>.'},
+ {them:'No, I don’t. I usually do it on Sundays.'}]}
+});
+H.setIntro({
+_lesson:{t:'Zeiten im Mix',was:'Alle vier Zeiten zusammen – mit <b>Aussage, Frage, Kurzantwort und Verneinung</b>.',warum:'In der Arbeit mischen sich die Zeiten. Das Signalwort sagt dir, welche du brauchst.',
+ schritte:['Signalwort suchen','Zeit bestimmen','Hilfsverb wählen: do / does · am / is / are · did','Muster anwenden'],
+ bsp:[['Ty plays football every day.','Ty spielt jeden Tag Fußball.','Ty'],['Ty is playing football now.','Ty spielt gerade Fußball.',''],['Did Ty play football yesterday? – No, he didn’t.','Hat Ty gestern Fußball gespielt? – Nein.','']],
+ merk:'every day / now / yesterday / tomorrow',
+ fallen:[['Yesterday I go.','Yesterday I went.','yesterday → past.'],['Do you going to …?','Are you going to …?','going to → be.']]},
+ueberblick:{rule:'plays · is playing · played · is going to play',t:'Überblick',was:'Die vier Zeiten.',schritte:[[V.b('plays','v'),'present'],[V.b('is playing','v'),'progressive'],[V.b('played','v'),'past'],[V.b('is going to play','v'),'going to']],bsp:[['Ty plays football every day.','Ty spielt jeden Tag Fußball.','Ty']],merk:'Signalwort → Zeit',fallen:[['Yesterday I go.','Yesterday I went.','past.']]},
+signal:{rule:'every day · right now · yesterday · tomorrow',t:'Signalwörter',was:'Das Signalwort verrät die Zeit.',schritte:[[E('🔔'),'Signalwort suchen'],[E('🧩'),'Zeit zuordnen']],merk:'every day · now · yesterday · tomorrow'},
+formen:{rule:'Signalwort + Verbform wechseln',t:'Zeit wechseln',was:'Zwei Dinge ändern.',schritte:['Signalwort','Verbform'],merk:'Muster der vier Zeiten'},
+fragen:{rule:'Do / Does · Am / Is / Are · Did · Are … going to',t:'Fragen',was:'Fragen in allen Zeiten.',schritte:[[V.b('Do','v'),'present'],[V.b('Is','v'),'progressive'],[V.b('Did','v'),'past'],[V.b('Is … going to','v'),'going to']],merk:'Kurzantwort wiederholt das Hilfsverb'},
+verneinung:{rule:'doesn’t · isn’t · didn’t · isn’t going to',t:'Verneinung',was:'Verneinung in allen Zeiten.',schritte:[[V.b('doesn’t','v'),'present'],[V.b('isn’t','v'),'progressive'],[V.b('didn’t','v'),'past'],[V.b('isn’t going to','v'),'going to']],merk:'Hilfsverb + not'},
+text:{rule:'bei jeder Lücke das Signalwort suchen',t:'Texte',was:'Zeiten im Text.',schritte:['Lücke','Signalwort','Zeit'],merk:'jede Lücke einzeln'},
+spiel:{rule:'Zeiten-Sortieren · Hilfsverb-Blitz · Memory · Chat',t:'Spiele',was:'Vier Spiele.',schritte:['Start','spielen','Rekord knacken 🏆'],merk:'Signalwort → Zeit'},
+fehler:{rule:'falsche Zeit · falsches Hilfsverb',t:'Fehlerdetektiv',was:'Typische Fehler finden.',schritte:['lesen','Fehler antippen','prüfen'],merk:'Hilfsverb statt Vollverb in der Kurzantwort'},
+hoeren:{rule:'Signalwörter und Hilfsverben hören',t:'Hören',was:'Zeiten erkennen.',schritte:[[E('🔊'),'anhören'],[E('✅'),'antworten']],merk:'Welche Zeit?'}
+});
+window.CT2&&window.CT2.fix();
+
+})();
+window.HUBCAP("ws-mix");
+/* <<< Klassenarbeit-Vorbereitung */
 (function(){var W=window,ALL=[],TR={};W.HUB_WRITERS={};W.HUB_ORDER.forEach(function(slug){var h=W.HUBL[slug];Object.assign(TR,h.TR);Object.assign(W.HUB_WRITERS,h.WR);
  var tag=function(e){e._slug=slug;e._L=h.L;if(e.ref)e.ref=slug+':'+e.ref;};
  h.C.forEach(function(c){c.lid=c.id;c.id=slug+':'+c.id;c.slug=slug;c.c=c.c||h.L.color;c.ex.forEach(tag);ALL.push(c);});
