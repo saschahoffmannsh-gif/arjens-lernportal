@@ -3485,6 +3485,47 @@ H.setIntro(KT.intro(D,window.TEST_EX.length));
 })();
 window.HUBCAP("kt-tag6");
 /* <<< Klassenarbeit-Training */
+/* >>> Lückentext-Training (Dez 2026) */
+(function(){
+/* Lückentext-Training: Tag 1 von 3 – Mehrfach-Lücken-Aufgaben zu allen Klassenarbeits-Themen (Dez 2026); Aufgaben kommen aus shared/lt.js */
+const D=0;
+window.LESSON={slug:'lt-tag1',title:'Tag 1 · Lückentexte',kicker:'Lückentext-Training · Tag 1 von 3',fr:'Teil A–H · Punkte pro Lücke · Note',icon:'✍️',color:'#0e7490',testN:6,
+ intro:'Das ist das <b>Lückentext-Training von Tag 1</b> (ca. 40–45 Minuten, alles in dieser App lösbar): kurze Texte und Gespräche mit mehreren Lücken zu <b>allen Themen der Klassenarbeit</b>. Du erkennst die Zeit, bildest die Verbform und schreibst bei Fragen auch die passende Kurzantwort. Am Ende siehst du <b>Punkte, Prozent und Note</b>. Vorher kannst du unten kurz die Regeln wiederholen.<div class="toolbar center" style="margin-top:12px"><a class="btn green big" href="../training/#mini-lt-3-tage__lt-tag1">✍️ Lückentext-Arbeit Tag 1 starten</a></div>'};
+window.CHAPTERS=LT.chapters(D);
+window.TEST_EX=LT.day(D);
+window.CT2&&window.CT2.fix();
+H.setRun({present:2,progressive:2,past:2,pastneg:2,goingto:2,asas:2,steigerung:2,mix:2},{});
+H.setIntro(LT.intro(D,window.TEST_EX.length,window.TEST_EX.reduce((a,e)=>a+e.ans.length,0)));
+
+})();
+window.HUBCAP("lt-tag1");
+(function(){
+/* Lückentext-Training: Tag 2 von 3 – Mehrfach-Lücken-Aufgaben zu allen Klassenarbeits-Themen (Dez 2026); Aufgaben kommen aus shared/lt.js */
+const D=1;
+window.LESSON={slug:'lt-tag2',title:'Tag 2 · Lückentexte',kicker:'Lückentext-Training · Tag 2 von 3',fr:'Teil A–H · Punkte pro Lücke · Note',icon:'✍️',color:'#7c3aed',testN:6,
+ intro:'Das ist das <b>Lückentext-Training von Tag 2</b> (ca. 40–45 Minuten, alles in dieser App lösbar): kurze Texte und Gespräche mit mehreren Lücken zu <b>allen Themen der Klassenarbeit</b>. Du erkennst die Zeit, bildest die Verbform und schreibst bei Fragen auch die passende Kurzantwort. Am Ende siehst du <b>Punkte, Prozent und Note</b>. Vorher kannst du unten kurz die Regeln wiederholen.<div class="toolbar center" style="margin-top:12px"><a class="btn green big" href="../training/#mini-lt-3-tage__lt-tag2">✍️ Lückentext-Arbeit Tag 2 starten</a></div>'};
+window.CHAPTERS=LT.chapters(D);
+window.TEST_EX=LT.day(D);
+window.CT2&&window.CT2.fix();
+H.setRun({present:2,progressive:2,past:2,pastneg:2,goingto:2,asas:2,steigerung:2,mix:2},{});
+H.setIntro(LT.intro(D,window.TEST_EX.length,window.TEST_EX.reduce((a,e)=>a+e.ans.length,0)));
+
+})();
+window.HUBCAP("lt-tag2");
+(function(){
+/* Lückentext-Training: Tag 3 von 3 – Mehrfach-Lücken-Aufgaben zu allen Klassenarbeits-Themen (Dez 2026); Aufgaben kommen aus shared/lt.js */
+const D=2;
+window.LESSON={slug:'lt-tag3',title:'Tag 3 · Lückentexte',kicker:'Lückentext-Training · Tag 3 von 3',fr:'Teil A–H · Punkte pro Lücke · Note',icon:'✍️',color:'#c2410c',testN:6,
+ intro:'Das ist das <b>Lückentext-Training von Tag 3</b> (ca. 40–45 Minuten, alles in dieser App lösbar): kurze Texte und Gespräche mit mehreren Lücken zu <b>allen Themen der Klassenarbeit</b>. Du erkennst die Zeit, bildest die Verbform und schreibst bei Fragen auch die passende Kurzantwort. Am Ende siehst du <b>Punkte, Prozent und Note</b>. Vorher kannst du unten kurz die Regeln wiederholen.<div class="toolbar center" style="margin-top:12px"><a class="btn green big" href="../training/#mini-lt-3-tage__lt-tag3">✍️ Lückentext-Arbeit Tag 3 starten</a></div>'};
+window.CHAPTERS=LT.chapters(D);
+window.TEST_EX=LT.day(D);
+window.CT2&&window.CT2.fix();
+H.setRun({present:2,progressive:2,past:2,pastneg:2,goingto:2,asas:2,steigerung:2,mix:2},{});
+H.setIntro(LT.intro(D,window.TEST_EX.length,window.TEST_EX.reduce((a,e)=>a+e.ans.length,0)));
+
+})();
+window.HUBCAP("lt-tag3");
+/* <<< Lückentext-Training */
 (function(){var W=window,ALL=[],TR={};W.HUB_WRITERS={};W.HUB_ORDER.forEach(function(slug){var h=W.HUBL[slug];Object.assign(TR,h.TR);Object.assign(W.HUB_WRITERS,h.WR);
  var tag=function(e){e._slug=slug;e._L=h.L;if(e.ref)e.ref=slug+':'+e.ref;};
  h.C.forEach(function(c){c.lid=c.id;c.id=slug+':'+c.id;c.slug=slug;c.c=c.c||h.L.color;c.ex.forEach(tag);ALL.push(c);});

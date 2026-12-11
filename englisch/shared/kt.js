@@ -144,5 +144,5 @@ function intro(d,N){const n=d+1;const o={_lesson:{t:'Klassenarbeit Tag '+n,was:`
   schritte:['Unten die Wiederholungs-Kapitel anschauen (optional, 10 Min.)','Klassenarbeit starten und in Ruhe durcharbeiten','Fehler ansehen und die genannten Kapitel wiederholen'],bsp:[['Ty plays football every day.','Ty spielt jeden Tag Fußball.','Ty'],['Did Ty play football yesterday? – No, he didn’t.','Hat Ty gestern Fußball gespielt? – Nein.','']],merk:'Signalwort suchen → Zeit bestimmen → Hilfsverb wählen',fallen:[['Yesterday I go.','Yesterday I went.','yesterday → simple past.'],['Ty is more tall than Karam.','Ty is taller than Karam.','kurzes Adjektiv → -er']]}};
  KAP.forEach(k=>{o[k[0]]={rule:k[3],t:k[2],was:k[7],schritte:['Tabelle lesen','Beispiele ansehen','zwei kurze Aufgaben'],merk:k[3]};});return o;}
 
-W.KT={chapters,intro,day,ROWS,SECS,REFS,ZK,ZN,st,qu,ayes,ano,ngS,ngL,form,be,bn,qp,aux,stB,SIG,PL,CF,CMPW,adOf,KIND,opts3};
+W.KT={KAP,LNK,SGW,chapters,intro,day,ROWS,SECS,REFS,ZK,ZN,st,qu,ayes,ano,ngS,ngL,form,be,bn,qp,aux,stB,SIG,PL,CF,CMPW,adOf,KIND,opts3};
 })();
