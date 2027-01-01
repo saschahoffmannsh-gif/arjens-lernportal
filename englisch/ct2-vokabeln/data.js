@@ -96,16 +96,16 @@ ex:[
 ]},
 /* 5 – Buchstabensalat & Schreiben */
 {id:'buchstaben',kind:'Rechtschreibung',icon:'🔤',title:'Richtig schreiben',sub:'Buchstabensalat · Wörter mit Tücken',lv:2,
-html:tip('In der Arbeit zählt die <b>Rechtschreibung</b>. Achte auf: <b>beautiful</b> (b-e-a-u), <b>Thames</b> (mit h, gesprochen „Tems“), <b>souvenir</b>, <b>expensive</b>, <b>interesting</b>, <b>weather</b> (Wetter) ≠ <b>whether</b>.','🔤')+reveal('🧠 Merktricks',`<ul><li><b>beautiful</b>: <b>B</b>ig <b>E</b>lephants <b>A</b>re <b>U</b>gly → b-e-a-u + tiful</li><li><b>Thames</b>: man spricht „Tems“, schreibt aber T-h-a-m-e-s</li><li><b>Wednesday</b>: „Wed-nes-day“ denken</li><li><b>interesting</b>: inter + est + ing</li></ul>`),
+html:tip('Hier zählen die Bedeutungen. Die richtige Schreibweise kannst du nebenbei üben. Achte auf: <b>beautiful</b> (b-e-a-u), <b>Thames</b> (mit h, gesprochen „Tems“), <b>souvenir</b>, <b>expensive</b>, <b>interesting</b>, <b>weather</b> (Wetter) ≠ <b>whether</b>.','🔤')+reveal('🧠 Merktricks',`<ul><li><b>beautiful</b>: <b>B</b>ig <b>E</b>lephants <b>A</b>re <b>U</b>gly → b-e-a-u + tiful</li><li><b>Thames</b>: man spricht „Tems“, schreibt aber T-h-a-m-e-s</li><li><b>Wednesday</b>: „Wed-nes-day“ denken</li><li><b>interesting</b>: inter + est + ing</li></ul>`),
 ex:[
  ord('Buchstabensalat: Bilde das Wort (schön).',['b','e','a','u','t','i','f','u','l'],'b-e-a-u-t-i-f-u-l.',[],{lv:2}),
  ord('Buchstabensalat: Bilde das Wort (Brücke).',['b','r','i','d','g','e'],'b-r-i-d-g-e.',[],{lv:1}),
  ord('Buchstabensalat: Bilde das Wort (Themse).',['T','h','a','m','e','s'],'T-h-a-m-e-s – gesprochen „Tems“.',[],{lv:2}),
  ord('Buchstabensalat: Bilde das Wort (Andenken).',['s','o','u','v','e','n','i','r'],'s-o-u-v-e-n-i-r.',[],{lv:2}),
  ord('Buchstabensalat: Bilde das Wort (Wetter).',['w','e','a','t','h','e','r'],'w-e-a-t-h-e-r.',[],{lv:2}),
- mc('Welches Wort ist richtig geschrieben?',['interesting','intresting','interresting','interessting'],'inter + est + ing.',{lv:2}),
- mc('Welches Wort ist richtig geschrieben?',['expensive','expansive','expencive','expenssive'],'ex-pen-sive.',{lv:2}),
- mc('Welches Wort ist richtig geschrieben?',['Wednesday','Wensday','Wendsday','Wednsday'],'Wed-nes-day.',{lv:2}),
+ mc('Was heißt „interessant“?',['interesting','boring','expensive','quiet'],'Ein interessantes Buch heißt auf Englisch <b>an interesting book</b>.',{lv:2}),
+ mc('Was ist das Gegenteil von <b>cheap</b>?',['expensive','exciting','popular','busy'],'Cheap bedeutet günstig, expensive bedeutet teuer.',{lv:2}),
+ mc('Welcher Tag kommt direkt nach Tuesday?',['Wednesday','Thursday','Monday','Friday'],'Auf Tuesday (Dienstag) folgt Wednesday (Mittwoch).',{lv:2}),
  W2('schön',['beautiful'],'b-e-a-u-t-i-f-u-l.'),
  W2('der Fremdenführer',['the guide','a guide','guide']),
  W2('ein Andenken',['a souvenir','souvenir']),
@@ -165,7 +165,7 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
 'race-vok':{type:'race',ic:'⚡',t:'Vokabel-Rennen',secs:75,sub:'Deutsch → Englisch: Tippe so schnell wie möglich das richtige Wort.',q:'Wie heißt das auf Englisch?',items:[
  {p:'die U-Bahn',a:'the Underground',o:['the subway train','the metro']},{p:'Fotos machen',a:'take photos',o:['make photos','do photos'],why:'take photos!'},{p:'am Wochenende',a:'at the weekend',o:['in the weekend','on weekend']},
  {p:'teuer',a:'expensive',o:['cheap','exciting']},{p:'berühmt',a:'famous',o:['funny','foggy']},{p:'bekommen',a:'get',o:['become','give'],why:'become = werden'},{p:'neblig',a:'foggy',o:['windy','cloudy']},
- {p:'vor zwei Tagen',a:'two days ago',o:['before two days','two days before']},{p:'die Themse',a:'the River Thames',o:['the Thames River','the River Thems']},{p:'aussteigen',a:'get off',o:['get on','get out of']},
+ {p:'vor zwei Tagen',a:'two days ago',o:['before two days','two days before']},{p:'die Themse',a:'the River Thames',o:['the River Rhine','the River Seine']},{p:'aussteigen',a:'get off',o:['get on','get out of']},
  {p:'ein Stadtplan',a:'a map',o:['a card','a plan']},{p:'aufgeregt (vor Freude)',a:'excited',o:['exciting','nervous']},{p:'Sehenswürdigkeiten besichtigen',a:'go sightseeing',o:['make sightseeing','see sightseeing']},
  {p:'übermorgen',a:'the day after tomorrow',o:['tomorrow','the day before yesterday']},{p:'laut',a:'noisy',o:['quiet','busy']},{p:'ein Andenken',a:'a souvenir',o:['a present card','a ticket']},{p:'riesig',a:'huge',o:['high','tall']},{p:'langweilig',a:'boring',o:['tired','scared']}]}
 });

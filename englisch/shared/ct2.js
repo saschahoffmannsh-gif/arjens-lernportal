@@ -124,7 +124,7 @@ W.CT2={IRR,P2B,B2P,dx,fix,prep,vars,tfn,EXP};
 (function(W){if(typeof document==='undefined')return;
 const BE=/^(am|is|are|not|isn’t|aren’t|isn't|aren't|was|were)$|(’m|’s|’re|'m|'s|'re)$/i;
 const OKED=/^(need|feed|speed|bleed|bed|red|shed|seed|breed|proceed|succeed)$/i;
-function warn(v){const out=[];const t=v.replace(/\s+/g,' ');
+function warn(v){const out=[];const t=W.LPAnswers.english(v).replace(/\s+/g,' ');
  const tk=t.split(' ');const P2B=(W.CT2&&W.CT2.P2B)||{};
  for(let i=1;i<tk.length-2;i++){if(tk[i].toLowerCase()!=='going'||tk[i+1].toLowerCase()!=='to')continue;const cl=x=>(x||'').replace(/[^A-Za-z’']/g,'');
   let ok=false;for(let j=i-1;j>=Math.max(0,i-5);j--){const x=cl(tk[j]);if(BE.test(x)||/^(be)$/i.test(x)){ok=true;break;}if(/[.!?]$/.test(tk[j]))break;}

@@ -13,7 +13,7 @@ const AD=[['hard','harder','the hardest',0],['tall','taller','the tallest',0],['
  ['simple','simpler','the simplest',4],['narrow','narrower','the narrowest',4],['clever','cleverer','the cleverest',4],
  ['awful','more awful','the most awful',5],['interesting','more interesting','the most interesting',5],['beautiful','more beautiful','the most beautiful',5],['famous','more famous','the most famous',5],['expensive','more expensive','the most expensive',5],['exciting','more exciting','the most exciting',5],['boring','more boring','the most boring',5],['difficult','more difficult','the most difficult',5],['popular','more popular','the most popular',5],['modern','more modern','the most modern',5],['dangerous','more dangerous','the most dangerous',5],
  ['good','better','the best',6],['bad','worse','the worst',6]];
-const RN=['-er / -est','Konsonant verdoppeln','stummes -e weg','y → i','-le / -ow / -er + -er / -est','more / most','unregelmäßig'];
+
 const WHY=r=>[`${r[0]} → einfach <b>-er / -est</b>${r[0]==='shy'?' (Ausnahme: das y bleibt!)':''}.`,`kurzer Vokal + ein Konsonant → <b>verdoppeln</b>: ${r[1]}.`,`stummes -e fällt weg → nur <b>-r / -st</b>: ${r[1]}.`,`Konsonant + y → <b>i</b>: ${r[1]}.`,`zweisilbig auf -le / -ow / -er → <b>-er / -est</b>: ${r[1]}.`,`lang (zwei oder mehr Silben) → <b>more / most</b>: ${r[1]}.`,`<b>unregelmäßig</b>: ${r[0]} – ${r[1]} – ${r[2]}.`][r[3]];
 const by=k=>AD.filter(r=>r[3]===k);
 const TAB=`<table class="t"><tr><th>Grundform</th><th>1. Steigerung</th><th>2. Steigerung</th><th>Besonderheiten</th></tr>
@@ -21,9 +21,9 @@ const TAB=`<table class="t"><tr><th>Grundform</th><th>1. Steigerung</th><th>2. S
 <tr><td colspan="4"><i>zweisilbige Adjektive auf -y</i></td></tr><tr><td>easy</td><td>eas<b>ier</b></td><td>the eas<b>iest</b></td><td rowspan="2">y wird zu i, wenn das Adjektiv auf Konsonant + y endet (außer: shy – shyer – shyest)</td></tr><tr><td>funny</td><td>funn<b>ier</b></td><td>the funn<b>iest</b></td></tr>
 <tr><td colspan="4"><i>andere zweisilbige sowie mehrsilbige Adjektive</i></td></tr><tr><td>awful</td><td><b>more</b> awful</td><td>the <b>most</b> awful</td><td>–</td></tr><tr><td>interesting</td><td><b>more</b> interesting</td><td>the <b>most</b> interesting</td><td>–</td></tr></table>`;
 const pickN=(arr,n,seed)=>{const a=arr.slice();let s=seed;const out=[];while(out.length<n&&a.length){s=(s*9301+49297)%233280;out.push(a.splice(s%a.length,1)[0]);}return out;};
-const dbl=b=>b+b.slice(-1);
-const wrongC=r=>{const b=r[0],k=r[3];const c=k===0?['more '+b,r[2].replace(/^the /,'')]:k===1?[b+'er','more '+b]:k===2?[b+'er','more '+b]:k===3?[b+'er','more '+b]:k===4?[(b.endsWith('e')?b+'er':dbl(b)+'er'),b.replace(/e$/,'')+'ier']:k===5?[b+'er','most '+b]:[b+'er','more '+b];return [...new Set(c.filter(x=>x!==r[1]))];};
-const wrongS=r=>{const b=r[0],k=r[3];const c=k===0?['the most '+b,r[2].replace(/^the /,'')]:k===1?['the '+b+'est','the most '+b]:k===2?['the '+b+'est','the most '+b]:k===3?['the '+b+'est','the most '+b]:k===4?['the '+(b.endsWith('e')?b+'est':dbl(b)+'est'),r[2].replace(/^the /,'')]:k===5?['the '+b+'est','the more '+b]:['the '+b+'est','the most '+b];return [...new Set(c.filter(x=>x!==r[2]))];};
+
+const wrongC=r=>[r[0],r[2]];
+const wrongS=r=>[r[0],r[1]];
 window.CHAPTERS=[
 /* 1 – -er / -est */
 {id:'kurz',kind:'Regel',icon:'📏',title:'Kurze Adjektive: -er / -est',sub:'hard – harder – the hardest',lv:1,
@@ -33,7 +33,7 @@ ex:[
  ...pickN(by(0),8,7).map((r,i)=>gapw('Bilde die 1. Steigerung (Komparativ).',`${r[0]} → {0}`,[[r[1]]],WHY(r),{lv:1,must:i===0})),
  ...pickN(by(0),6,11).map(r=>gapw('Bilde die 2. Steigerung (Superlativ) mit the.',`${r[0]} → {0}`,[[r[2]]],WHY(r)+' Vor den Superlativ kommt <b>the</b>.',{lv:1})),
  ...by(4).map(r=>gapw('Bilde beide Steigerungen.',`${r[0]} → {0} → {1}`,[[r[1]],[r[2]]],WHY(r),{lv:2})),
- mc('Welche Form ist richtig?',['shyer','shier','more shy','shyier'],'⭐ Ausnahme: <b>shy – shyer – the shyest</b>.',{lv:2}),
+ mc('Was ist die 1. Steigerung von <b>shy</b>?',['shyer','shy','the shyest','as shy as'],'⭐ Ausnahme: <b>shy – shyer – the shyest</b>.',{lv:2}),
  gapw('Ergänze den Vergleich.','Karam is {0} (old) than Ryan and Ruby.',[['older']],'old → old<b>er</b> than.',{lv:1}),
  gapw('Ergänze den Vergleich.','The Shard is {0} (tall) building in London.',[['the tallest']],'Superlativ: <b>the tallest</b>.',{lv:2}),
 ]},
@@ -42,7 +42,7 @@ ex:[
 html:card('Drei Schreibregeln','✏️',`<table class="t"><tr><th>Regel</th><th>Beispiele</th></tr><tr><td>✌️ <b>kurzer Vokal + ein Konsonant</b> → Konsonant verdoppeln</td><td>big – bi<b>gg</b>er – the bi<b>gg</b>est · hot – ho<b>tt</b>er · sad – sa<b>dd</b>er · thin – thi<b>nn</b>er</td></tr><tr><td>🤫 <b>stummes -e</b> → nur -r / -st</td><td>nice – nice<b>r</b> – the nice<b>st</b> · large – large<b>r</b> · late – late<b>r</b></td></tr><tr><td>🔁 <b>Konsonant + y</b> → y wird zu i</td><td>easy – eas<b>ier</b> – the eas<b>iest</b> · funny – funn<b>ier</b> · happy – happ<b>ier</b></td></tr><tr><td>⭐ Ausnahme</td><td><b>shy – shyer – the shyest</b></td></tr></table>`)
  +attn(`<ul><li><s>biger</s> → ${F('bigger')}</li><li><s>niceer</s> → ${F('nicer')}</li><li><s>easyer</s> → ${F('easier')}</li></ul>`),
 ex:[
- seg('Welche Schreibregel gilt?',RN.slice(0,4),pickN(AD.filter(r=>r[3]<4&&r[0]!=='shy'),10,3).map(r=>[`${r[0]} → ${r[1]}`,RN[r[3]]]),'Vokal + Konsonant → verdoppeln · -e → weg · Konsonant + y → i · sonst nur -er.',{lv:2,must:true}),
+ seg('Wähle die 1. Steigerung für einen Vergleich mit <b>than</b>.',[],pickN(AD.filter(r=>r[3]<4&&r[0]!=='shy'),10,3).map(r=>{const choices=[r[0],r[2],'as '+r[0]+' as'];choices.splice(r[3],0,r[1]);return [r[0],r[1],'','',choices];}),'Mit der 1. Steigerung und than vergleichst du zwei Dinge, zum Beispiel bigger than.',{lv:2,must:true}),
  ...by(1).map(r=>gapw('Bilde die 1. Steigerung.',`${r[0]} → {0}`,[[r[1]]],WHY(r),{lv:2})),
  ...by(2).map(r=>gapw('Bilde die 2. Steigerung mit the.',`${r[0]} → {0}`,[[r[2]]],WHY(r),{lv:2})),
  ...by(3).slice(0,7).map(r=>gapw('Bilde die 1. Steigerung.',`${r[0]} → {0}`,[[r[1]]],WHY(r),{lv:2})),
@@ -126,10 +126,10 @@ ex:[
  det('Finde den Fehler.','My dog is [more bigger|bigger] than your dog.','Nie beides → <b>bigger</b>.',{lv:2}),
  det('Finde den Fehler.','This is the [goodest|best] pizza in London.','good → <b>the best</b>.',{lv:2}),
  det('Finde den Fehler.','Maths is [difficulter|more difficult] than English.','lang → <b>more difficult</b>.',{lv:2}),
- det('Finde den Fehler.','Today is [hoter|hotter] than yesterday.','hot → ho<b>tt</b>er.',{lv:2}),
+ det('Finde den Fehler.','Today is [hot|hotter] than yesterday.','Mit than brauchst du die 1. Steigerung von hot, also hotter.',{lv:2}),
  det('Finde den Fehler.','Ruby is as [taller|tall] as Lily.','as + <b>Grundform</b> + as.',{lv:2}),
- det('Finde den Fehler.','Ty is the [funnyest|funniest] boy in our class.','y → i: <b>funniest</b>.',{lv:2}),
- det('Finde die zwei Fehler.','First we went to the zoo, [than|then] we had lunch. The zoo was [nicer than|nicer then] the museum.','dann → then · als → than.',{lv:3}),
+ det('Finde den Fehler.','Ty is the [funnier|funniest] boy in our class.','Für den Vergleich mit der ganzen Klasse passt der Superlativ the funniest.',{lv:2}),
+ det('Finde die zwei Fehler.','First we went to the zoo, [than|then] we had lunch. The zoo was [nicer then|nicer than] the museum.','dann → then · als → than.',{lv:3}),
  wr('Verbessere: <i>Big Ben is older as Tower Bridge.</i>',B('Big Ben is older than Tower Bridge.'),'Komparativ + <b>than</b>.',{lv:2}),
  wr('Verbessere: <i>The Shard is tallest building in London.</i>',B('The Shard is the tallest building in London.'),'Superlativ mit <b>the</b>.',{lv:2}),
 ]},

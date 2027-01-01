@@ -95,10 +95,12 @@ const FD=[
 const BOXN=['','Personalpronomen','bestimmter Artikel','passende Information'];
 const kb=n=>`<span class="kb kb${n}">${n}</span>`;
 /* Lücke bewerten: '*' = jede sinnvolle Angabe (nicht leer, kein „à la maison“) */
-function gapScore(given,ans){const g=String(given||'').trim();if(!g)return 0;if(ans[0]==='*')return /maison|^(a|à|de|la|le|en)$/i.test(g)?0:1;return word(g,ans);}
+function gapScore(given,ans){const g=W.LPAnswers.clean(given);if(!g)return 0;if(ans[0]==='*')return /maison|^(a|à|de|la|le|en)$/i.test(g)?0:1;return word(given,ans);}
 function gapTip(given,ans,box){const g=NRM(given),a=NRM(ans[0]);if(box===1&&/^elles?$/.test(a)&&/^ils?$/.test(g))return '👧 Mädchen / Frauen → <b>'+ans[0].toLowerCase()+'</b> (nicht '+g+').';if(box===3&&a==='nouveau'&&/nouvelle/.test(g))return '👦 Junge → <b>nouveau</b>.';if(box===3&&a==='nouvelle'&&/nouveau/.test(g))return '👧 Mädchen → <b>nouvelle</b>.';if(box===2&&/^l'$/.test(a)&&/^(le|la)$/.test(g))return 'Vokal am Anfang → <b>l’</b>.';if(box===2&&a==='les'&&g!=='les')return 'Mehrere → <b>les</b>.';return '';}
-function singScore(given,right){const g=NRM(given).replace(/^l'\s*/,"l' "),r=NRM(right).replace(/^l'\s*/,"l' ");const m=g.match(/^(le|la|les|l')\s*(.+)$/),mr=r.match(/^(le|la|les|l')\s*(.+)$/);
- const art=m&&m[1]===mr[1]?.5:0;const noun=(m?m[2]:g);const ws=[mr[2]].concat(mr[2]==='professeur'?['professeure','prof']:[]);return art+word(noun,ws)*.5;}
+function singScore(given,right){
+ const [,article,noun]=right.match(/^(les |le |la |l[’'])(.+)$/i);
+ return nounScore(given,['',article.trim(),noun,null,noun==='professeur'?['professeure','prof']:[]]).pts;
+}
 /* zuletzt benutzte Aufgaben meiden */
 const used=get('fr_probe_used',[]);
 const pick=(arr,n,key)=>{const fresh=shuffle(arr.filter(x=>!used.includes(key(x)))),old=shuffle(arr.filter(x=>used.includes(key(x))));return fresh.concat(old).slice(0,n);};
@@ -126,22 +128,35 @@ function genExam(){const E=HUB.E;const X={id:hash(Date.now()+Math.random()),part
  return X;}
 /* ---------- Bewerten ---------- */
 const NRM=s=>String(s||'').toLowerCase().replace(/[’'`´ʼ]/g,"'").replace(/[«»"“”„?!.,:;–—]/g,' ').replace(/'\s+/g,"'").replace(/\s+/g,' ').trim();
-const NOACC=s=>NRM(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function word(given,right){const g=NRM(given),r=[].concat(right).map(NRM);if(r.includes(g))return 1;if(r.map(x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'')).includes(NOACC(given)))return .5;return 0;}
-function tokErr(g,r){const a=NRM(g).split(' ').filter(Boolean),b=NRM(r).split(' ').filter(Boolean);const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
- for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);return Math.max(n,m)-d[0][0];}
-function sentence(g,r){if(!String(g).trim())return 0;if(word(g,r)===1)return 2;if(word(g,r)===.5)return 1.5;const e=tokErr(g,r);return e<=1?1:0;}
-function nounScore(given,n){const g=NRM(given).replace(/^l'\s*/,"l' ");const m=g.match(/^(le|la|les|l')\s*(.+)$/);const art=n[1].replace('’',"'");
- const a=m&&m[1]===art?.5:0;const w=m?m[2]:g;const ws=[n[2]].concat(n[4]||[]);const sw=word(w,ws)===1?.5:0;return {pts:a+sw,art:!!a,w:!!sw,acc:!sw&&word(w,ws)===.5};}
+const answers=W.LPAnswers;
+function word(given,right){return Number(answers.match(given,[].concat(right))>=0);}
+function tokErr(g,r){const a=answers.clean(g).split(' ').filter(Boolean),b=answers.clean(r).split(' ').filter(Boolean);const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=answers.sameWord(a[i],b[j])?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);return Math.max(n,m)-d[0][0];}
+function sentence(g,r){
+ if(!answers.clean(g))return 0;
+ if(word(g,r))return 2;
+ return tokErr(g,r)<=1?1:0;
+}
+function nounScore(given,n){
+ const article=answers.clean(n[1]), nouns=[n[2]].concat(n[4]||[]);
+ const g=answers.clean(given);
+ // Das l in l’école gehört zum Artikel. „lecole“ und „l ecole“ sind gleichwertig.
+ const parts=g.match(/^(les|le|la|l|un|une|des|du|de)(?: |$)(.*)$/);
+ let art=parts?.[1]||'', body=parts?parts[2]:g;
+ if(!parts && g.startsWith('l') && !word(g,nouns)){
+   const prefix=['l','les','le','la'].find(p=>g.startsWith(p)&&word(g.slice(p.length),nouns)) ||
+     (/^l[’‘'ʼ`´]/i.test(String(given).trim())||/^l[aeiouh]/.test(g)&&article==='l'?'l':'');
+   if(prefix){art=prefix;body=g.slice(prefix.length);}
+ }
+ const a=art===article, w=!!word(body,nouns);
+ return {pts:(Number(a)+Number(w))/2,art:a,w,acc:false};
+}
 /* ---------- Text-Bewertung (Checkliste) ---------- */
 const CONTENT={A:[['Begrüßung und Schluss',t=>/\b(bonjour|salut|coucou)\b/i.test(t)&&/(au revoir|salut|à bientôt|a bientot)[^a-z]*$/i.test(t.trim())],['Name',t=>/m['’]?\s?appelle/i.test(t)||/je suis [A-ZÀ-Ý][a-zà-ÿ]+/.test(t)],['Herkunft (je suis de …)',t=>/je suis (de|d['’])/i.test(t)],['Schule / Klasse',t=>/(sixi[eè]me|cinqui[eè]me|classe|[ée]cole|coll[eè]ge|[ée]l[eè]ve)/i.test(t)],['Freund/in oder Lehrer/in',t=>/\b(ami|amie|amis|professeur|surveillant|nous sommes|on est|et moi)\b/i.test(t)],['mindestens 7 Sätze',(t,n)=>n>=7]],
  B:[['Einleitung (Voilà ma chambre …)',t=>/((voil[àa]|c['’]est) ma chambre|dans ma chambre)/i.test(t)],['il y a + mind. 3 Sachen mit un / une / des',t=>/il y a/i.test(t)&&(t.match(/\b(un|une|des)\s+\S+/gi)||[]).length>=3],['Wo? (dans le coin, là …)',t=>/(dans le coin|dans l['’]|dans la |dans le |\blà\b|partout)/i.test(t)],['Was ist super?',t=>/(super|cool|pas mal)/i.test(t)],['Verb: j’écoute / je regarde / … est',t=>/(j['’]\s?[ée]coute|je regarde|je parle|je t[ée]l[ée]phone|\best\b|\bsont\b)/i.test(t)],['mindestens 7 Sätze',(t,n)=>n>=7]]};
-const ERRS=[['etre',/\bje (es|est|sont|sommes)\b/gi,'je → suis'],['etre',/\btu (est|suis|sont)\b/gi,'tu → es'],['etre',/\b(il|elle|on) (es|suis|sont|sommes)\b/gi,'il / elle / on → est'],['etre',/\bnous (est|sont|es|somme)\b/gi,'nous → sommes'],['etre',/\bvous (etes|est|sont)\b/gi,'vous → êtes'],['etre',/\b(ils|elles) (est|es|sommes)\b/gi,'ils / elles → sont'],
+const ERRS=[['etre',/\bje (es|est|sont|sommes)\b/gi,'je → suis'],['etre',/\btu (est|suis|sont)\b/gi,'tu → es'],['etre',/\b(il|elle|on) (es|suis|sont|sommes)\b/gi,'il / elle / on → est'],['etre',/\bnous (est|sont|es|somme)\b/gi,'nous → sommes'],['etre',/\bvous (est|sont)\b/gi,'vous → êtes'],['etre',/\b(ils|elles) (est|es|sommes)\b/gi,'ils / elles → sont'],
  ['er',/\btu (regarde|[ée]coute|parle|t[ée]l[ée]phone|pr[ée]sente|appelle)\b/gi,'tu → -es'],['er',/\b(ils|elles) (regarde|[ée]coute|parle|t[ée]l[ée]phone|pr[ée]sente|appelle|regardes|[ée]coutes|parles)\b/gi,'ils / elles → -ent'],['er',/\bnous (regard|[ée]cout|parl|t[ée]l[ée]phon|pr[ée]sent|appel+)(e|es|ent|ez)\b/gi,'nous → -ons'],['er',/\bje (écoute|ecoute|appelle)\b/gi,'je + Vokal → j’'],['er',/\bje (regardes|parles|[ée]coutes)\b/gi,'je → -e'],['er',/\b(nous appellons|vous appellez|j['’]apelle|m['’]apelle)\b/gi,'appeler: ll nur, wenn die Endung stumm ist'],
- ['art',/\b(le|la) (armoire|[ée]tag[eè]re|ordinateur|[ée]cole|ami|amie|effaceur|[ée]l[eè]ve)\b/gi,'Vokal → l’'],['art',/\bun (lampe|chaise|table|guitare|armoire|[ée]tag[eè]re|photo|figurine|minicha[iî]ne|collection|pierre|chambre|maison|classe|r[eè]gle|fille)\b/gi,'weiblich → une'],['art',/\bune (lit|globe|poster|livre|ordinateur|hamac|cahier|stylo|crayon|classeur|cd|gar[cç]on)\b/gi,'männlich → un'],['art',/\bil y a (le|la|les|l['’])\s/gi,'il y a + un / une / des'],
- ['acc',/\b(eleve|ecole|etagere|francais|regle|minichaine|cinquieme|sixieme|telephone|ca va|voila|recreation|garcon)\b/gi,'Akzent fehlt']];
-const SPR=[['etre','être richtig (je suis, tu es …)',2],['er','Verb-Endungen richtig (-e, -es, -ons …)',1],['art','Artikel richtig (le / la / l’ / les, un / une / des)',2],['acc','Rechtschreibung & Akzente',1]];
-const sents=t=>String(t).split(/[.!?]+/).map(s=>s.trim()).filter(s=>s.split(/\s+/).length>=2).length;
+ ['art',/\b(le|la) (armoire|[ée]tag[eè]re|ordinateur|[ée]cole|ami|amie|effaceur|[ée]l[eè]ve)\b/gi,'Vokal → l’'],['art',/\bun (lampe|chaise|table|guitare|armoire|[ée]tag[eè]re|photo|figurine|minicha[iî]ne|collection|pierre|chambre|maison|classe|r[eè]gle|fille)\b/gi,'weiblich → une'],['art',/\bune (lit|globe|poster|livre|ordinateur|hamac|cahier|stylo|crayon|classeur|cd|gar[cç]on)\b/gi,'männlich → un'],['art',/\bil y a (le|la|les|l['’])\s/gi,'il y a + un / une / des']];
 function findErrs(t){const out=[];ERRS.forEach(([c,re,m])=>{const mm=String(t).match(re);if(mm)mm.slice(0,3).forEach(x=>out.push({c,x,m}));});return out;}
 /* ---------- Zustand ---------- */
 let PR=null;let tick=null;
@@ -155,12 +170,12 @@ HUB.views.probe=function(){stopTick();const h=$('#hubTitle');if(h)h.textContent=
  <div class="paper cover"><div class="pp-head"><div><b>1<sup>er</sup> contrôle de français</b><br><span class="legend">Probe-Klassenarbeit · Klasse 6</span></div><div class="pp-name">Name: <u>Arjen</u><br>Zeit: 45 Min.</div></div>
  <ol class="pp-parts">${PARTS.map(p=>`<li><span class="pp-ic">${p.ic}</span><b>${p.k}</b> ${p.t}<span class="pp-pts">${p.max} P.</span></li>`).join('')}</ol>
  <div class="pp-sum">Gesamt: <b>${TOTAL} Punkte</b> · ca. 40–45 Minuten</div>
- ${V.hint('⏸️','Die Uhr läuft – du kannst aber <b>pausieren</b>.')}${V.hint('🎧','Hörtext: <b>2× hören</b>, Diktat: <b>3×</b> – wie in der Arbeit.')}${V.hint('✍️','Akzente zählen! Ohne Akzent gibt es nur einen halben Punkt.')}${V.hint('🎲','Jedes Mal <b>neue Aufgaben</b>.')}
+ ${V.hint('⏸️','Die Uhr läuft – du kannst aber <b>pausieren</b>.')}${V.hint('🎧','Hörtext: <b>2× hören</b>, Diktat: <b>3×</b> – wie in der Arbeit.')}${V.hint('✍️','Schreibfehler, Akzente und Satzzeichen kosten keine Punkte. Achte auf Artikel und Verbformen.')}${V.hint('🎲','Jedes Mal <b>neue Aufgaben</b>.')}
  <div class="toolbar center"><button class="btn big red" id="pStart">📝 Probe-Arbeit beginnen</button></div></div>
  ${prev.length?`<div class="card"><h3>Deine letzten Probe-Arbeiten</h3><table class="rp"><tr><th>Datum</th><th>Punkte</th><th>Note</th></tr>${prev.map(p=>`<tr><td>${new Date(p.ts).toLocaleDateString('de-DE')}</td><td>${fmtP(p.total)} / ${p.max}</td><td><b>${p.grade}</b></td></tr>`).join('')}</table></div>`:''}
  ${HUB.howBox('So läuft die Probe-Arbeit',{vis:`<div class="mplan">${PARTS.map(p=>`<div class="mp-c"><span>${p.ic}</span><b>${p.k}</b><small>${p.max} P.</small></div>`).join('')}</div>`,was:'Eine Klassenarbeit zum Üben – Aufbau, Zeit und Punkte wie in echt.',warum:'Wer die Arbeit schon einmal „geschrieben“ hat, ist am Freitag ruhiger.',
   schritte:[['👀','Erst alles kurz <b>durchlesen</b>'],['🎧','<b>Teil A</b> zuerst: Hörtext 2×, Diktat 3×'],['✍️','dann B–F schreiben, zum Schluss den <b>Text</b>'],['✅','<b>Abgeben</b> → Text selbst prüfen → Punkte + Note']],
-  merk:'Akzente und Artikel immer mitschreiben!',fallen:[['l’armoire',"l'armoire",'Apostroph darf auch \' sein.'],'Nicht hängen bleiben: Erst was du kannst, dann den Rest.']})}`;
+  merk:'Achte auf Artikel und Verbformen.',fallen:[['l’armoire',"l'armoire",'Apostroph darf auch \' sein.'],'Nicht hängen bleiben: Erst was du kannst, dann den Rest.']})}`;
  $('#pStart').onclick=()=>{PR={X:genExam(),acc:0,since:Date.now(),run:true,pauses:0,ans:{},t0:Date.now()};HUB.E.go('probeRun');};};
 /* ---------- Arbeitsblatt ---------- */
 const inp=(k,w,ph)=>`<input class="xin" data-k="${k}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:${w||7}em" placeholder="${ph||''}" aria-label="Antwort">`;

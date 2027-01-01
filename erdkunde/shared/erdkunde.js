@@ -22,7 +22,7 @@ function perm(n,seed,notIdentity){const r=rng(seed),a=[...Array(n).keys()];for(l
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuffle=A=>{const a=A.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 /* ---------- Text normalisieren (Schlüsselwort-Suche): Umlaute egal, Groß/Klein egal ---------- */
-const norm=s=>' '+String(s||'').toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/[.,;:!?()„“"'’\-–—\/*]/g,' ').replace(/\s+/g,' ')+' ';
+const norm=s=>' '+W.LPAnswers.german(s)+' ';
 /* ---------- Stand ---------- */
 const store=()=>get(SK,{l:{},t:null,g:{}});
 const remote=()=>get(RK,{l:{},t:null,g:{}});
@@ -94,9 +94,28 @@ T.order={html:(t,k)=>`<div class="er-ord" data-n="${t.items.length}"><div class=
  mark:(el,t,v)=>optsOf(el,'.eo-a li').forEach((l,i)=>{l.classList.toggle('ok',v[i]===i);l.classList.toggle('bad',v[i]!==i);})};
 function ordPlace(el,i){const b=el.querySelector(`.er-op[data-i="${i}"]`);if(!b)return;b.hidden=true;const li=document.createElement('li');li.dataset.i=i;li.className='er-oa';li.innerHTML=b.innerHTML;el.querySelector('.eo-a').appendChild(li);}
 /* free: Schlüsselwort-Prüfung */
-const words=s=>String(s||'').trim().split(/\s+/).filter(Boolean).length;
-function freeCheck(t,txt){const n=norm(txt);return t.keys.map(k=>k.w.some(w=>{const nw=norm(w);const pad=/^\s|\s$/.test(w);return n.indexOf(pad?nw:nw.trim())>=0;}));}
-T.free={html:()=>`<textarea class="er-ta" rows="3" placeholder="Schreibe deine Antwort in ganzen Sätzen …" aria-label="Deine Antwort"></textarea><div class="er-hint">Du wirst nach <b>Schlüsselwörtern</b> geprüft – schreibe also die wichtigen Fachwörter hin.</div>`,
+const words=s=>norm(s).split(' ').filter(Boolean).length;
+function freeCheck(t,txt){
+ const n=norm(txt), tokens=n.split(' ').filter(Boolean);
+ const joined=norm(String(txt||'').replace(/[-‐‑–—]/g,''));
+ return t.keys.map(k=>k.w.some(w=>{
+   const term=norm(w).trim();
+   if(!term)return false;
+   if(/^\s|\s$/.test(w))return n.includes(' '+term+' ');
+   if(n.includes(term) || joined.includes(term))return true; // Bisherige Wortstämme und zusammengesetzte Wörter
+   const parts=term.split(' ');
+   return tokens.some((_,i)=>parts.every((piece,j)=>{
+     const token=tokens[i+j];
+     if(!token || piece.length<5)return token===piece;
+     const limit=piece.length>=9?2:1;
+     if(W.LPAnswers.near(token,piece,limit))return true;
+     // Schlagwörter sind oft Wortstämme, etwa „abholz“ in „Abholzung“.
+     return piece.length>=6 && token.length>piece.length &&
+       W.LPAnswers.near(token.slice(0,piece.length),piece,1);
+   }));
+ }));
+}
+T.free={html:()=>`<textarea class="er-ta" rows="3" placeholder="Schreibe deine Antwort in ganzen Sätzen …" aria-label="Deine Antwort"></textarea><div class="er-hint">Verwende die passenden <b>Fachwörter</b>. Kleine Schreibfehler und Satzzeichen kosten keine Punkte.</div>`,
  read:el=>el.querySelector('.er-ta').value,fill:(el,v)=>{el.querySelector('.er-ta').value=v||'';},
  empty:v=>words(v)<3?'Schreibe mindestens einen kurzen Satz (ein paar Wörter).':'',
  grade:(t,v)=>{const hit=freeCheck(t,v);const found=hit.filter(Boolean).length;let p=Math.min(1,found/t.need);p=Math.round(p*2)/2;
@@ -325,7 +344,7 @@ function gWort(les){const ov=overlay();const P=shuffle(pool(D.games.wort,les,6))
   ov.querySelector('.ov-x').onclick=close;const inp=ov.querySelector('.wo-in');inp.focus();
   const nrm=s=>norm(s).replace(/ /g,'');
   const next=()=>{ix++;if(ix>=P.length)end();else show();};
-  const check=()=>{const v=inp.value;if(!v.trim())return;if(nrm(v)===nrm(w)){score+=Math.max(1,2-(hint?1:0)-(tries?1:0));ov.querySelector('.wo-h').innerHTML=`✅ Richtig: <b>${esc(w)}</b>`;setTimeout(next,700);}
+  const check=()=>{const v=inp.value;if(!v.trim())return;if(nrm(v) && W.LPAnswers.near(nrm(v),nrm(w),nrm(w).length>=9?2:nrm(w).length>=4?1:0)){score+=Math.max(1,2-(hint?1:0)-(tries?1:0));ov.querySelector('.wo-h').innerHTML=`✅ Richtig: <b>${esc(w)}</b>`;setTimeout(next,700);}
    else{tries++;inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),400);ov.querySelector('.wo-h').innerHTML='❌ Noch nicht. Versuch es noch einmal oder nimm einen Tipp.';}};
   ov.querySelector('#woOk').onclick=check;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();}});
   ov.querySelector('#woHint').onclick=()=>{hint=Math.min(hint+1,w.length);ov.querySelector('.wo-h').innerHTML=`💡 Das Wort beginnt mit: <b>${esc(w.slice(0,hint))}</b>`;};};

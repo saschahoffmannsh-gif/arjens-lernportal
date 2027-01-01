@@ -3,7 +3,7 @@
    und der Trainings-Seite (Mini-Probearbeit) geladen – nach kit.js / vis.js, vor data.js.
    1) Figuren aus dem Buch (Yann, Clément, Nora …) als Avatare/Stimmen
    2) WO.dx – erkennt Arjens typische Fehler und erklärt sie kindgerecht
-   3) WO.fix – Akzente zählen als Fehler (strict), „oe“ statt „œ“ wird akzeptiert
+   3) WO.fix – „oe“ statt „œ“ wird akzeptiert
    4) Mini-Spiele (Zeitrennen, Memory, Stammbaum, Chat) in den Kapiteln: <div class="wg" data-wg="id"></div> */
 (function(W){
 'use strict';
@@ -62,10 +62,10 @@ function dx(raw,r){const out=[];const add=(t,m)=>{if(!out.some(x=>x.t===t))out.p
  // à plus
  if(has(s,/ a plus /)&&has(g,/ plus /)&&!has(g,/ a plus /))add('Bis später → <b>À plus!</b> (mit à).','À plus! = Bis später!');
  return out;}
-/* 3 · Aufgaben vorbereiten: Akzente zählen (strict), oe statt œ erlaubt, Fehler-Erkenner anhängen */
+/* 3 · Aufgaben vorbereiten: oe statt œ erlaubt, Fehler-Erkenner anhängen */
 const oe=a=>[].concat(a).flatMap(x=>typeof x==='string'&&/œ/.test(x)?[x,x.replace(/œ/g,'oe')]:[x]);
-function prep(e){if(e.type==='write'){e.strict=e.strict!==false;e.ans=oe(e.ans);}
- if(e.type==='gapw'){e.strict=e.strict!==false;e.ans=e.ans.map(oe);}
+function prep(e){if(e.type==='write'){e.ans=oe(e.ans);}
+ if(e.type==='gapw'){e.ans=e.ans.map(oe);}
  if(e.type==='order'&&e.alts)e.alts=oe(e.alts);
  if(!e.dx)e.dx=dx;return e;}
 function fix(){(W.CHAPTERS||[]).forEach(c=>c.ex.forEach(prep));(W.TEST_EX||[]).forEach(prep);}

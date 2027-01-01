@@ -212,9 +212,9 @@ html:attn(`<table class="t"><tr><th>✗ falsch</th><th>✓ richtig</th></tr>
  <tr><td><s>des poster</s></td><td>${F('des posters')}</td></tr><tr><td><s>une ordinateur</s></td><td>${F('un ordinateur')}</td></tr></table>`,'Attention! Typische Fehler in Texten')
  +tip('<b>Korrektur-Runde für deinen Text:</b> 1. Jeder Satz mit Großbuchstabe und Punkt? 2. être richtig (suis, es, est, sommes, êtes, sont)? 3. Verben auf -er mit richtiger Endung? 4. un/une/des passt zum Nomen? 5. Akzente und j’ / m’ / l’?','🔍'),
 ex:[
- det('Fehlerdetektiv: Finde die Fehler in Samiras Text.','Salut! Je [mapelle|m’appelle] Samira. Je suis de Berlin. Je [et|suis] en sixième A. Jade et moi, nous [sont|sommes] ensemble dans la classe. À la maison, [je écoute|j’écoute] des CD.','m’appelle · suis · sommes · j’écoute.'),
+ det('Fehlerdetektiv: Finde die Fehler in Samiras Text.','Salut! Je [m’appelles|m’appelle] Samira. Je suis de Berlin. Je [et|suis] en sixième A. Jade et moi, nous [sont|sommes] ensemble dans la classe. À la maison, [je écoute|j’écoute] des CD.','m’appelle · suis · sommes · j’écoute.'),
  det('Fehlerdetektiv: Finde die Fehler in Karims Text.','Voilà ma chambre! Dans ma chambre, il y a [une|un] lit et [un|une] armoire. Il y a des [poster|posters] partout. Dans le coin, il y a [une|un] ordinateur.','un lit · une armoire · des posters · un ordinateur.'),
- det('Fehlerdetektiv: Finde die Fehler.','Le professeur de français, c’est Monsieur Martel. Il [et|est] très cool. Clara et Yasmine [est|sont] dans la cour. Et toi? Tu [tapelles|t’appelles] comment?','est · sont · t’appelles.'),
+ det('Fehlerdetektiv: Finde die Fehler.','Le professeur de français, c’est Monsieur Martel. Il [et|est] très cool. Clara et Yasmine [est|sont] dans la cour. Et toi? Tu [t’appelle|t’appelles] comment?','est · sont · t’appelles.'),
  mc('Welcher Satz ist richtig?',['Lucas et moi, nous sommes ensemble dans la classe.','Lucas et moi, nous sont ensemble dans la classe.','Lucas et moi, nous est ensemble dans la classe.','Lucas et moi, nous êtes ensemble dans la classe.'],'… et moi = nous → nous sommes.',{fr:true}),
  wr('Verbessere: «Je suis von Strasbourg.»',['Je suis de Strasbourg.'],'Herkunft: Je suis de …',{strict:true}),
  wr('Verbessere: «Il y a une ordinateur.»',['Il y a un ordinateur.'],'l’ordinateur ist männlich → un ordinateur.',{strict:true}),
@@ -274,7 +274,7 @@ ex:[
 ]},
 ];
 window.TEST_EX=[
- det('Fehlerdetektiv: Korrigiere Lucas’ Text (5 Fehler).','Bonjour! Je [mapelle|m’appelle] Lucas. Je suis [von|de] Berlin. Je suis en sixième A. Léo et moi, nous [sont|sommes] ensemble dans la classe. Dans ma chambre, il y a [une|un] lit et des [poster|posters].','m’appelle · de · sommes · un lit · des posters.',{ref:'fehler',tag:'Texte korrigieren'}),
+ det('Fehlerdetektiv: Korrigiere Lucas’ Text (5 Fehler).','Bonjour! Je [m’appelles|m’appelle] Lucas. Je suis [von|de] Berlin. Je suis en sixième A. Léo et moi, nous [sont|sommes] ensemble dans la classe. Dans ma chambre, il y a [une|un] lit et des [poster|posters].','m’appelle · de · sommes · un lit · des posters.',{ref:'fehler',tag:'Texte korrigieren'}),
  gap('Ergänze den Text.','Salut! Je {0} Yasmine. Je {1} de Berlin. À la maison, {2} des CD. Dans ma chambre, il y a {3} armoire et {4} hamac. Et toi? {5} il y a dans ta chambre?',[['m’appelle','suis','est'],['suis','es','m’appelle'],['j’écoute','je écoute','j’écoutes'],['une','un','des'],['un','une','des'],['Qu’est-ce qu’','C’est qui','Comment']],'m’appelle · suis · j’écoute · une armoire · un hamac · Qu’est-ce qu’il y a …?',{ref:'moi-bausteine',tag:'Redemittel'}),
  wr('Übersetze: „Ich bin Schülerin in Straßburg. Ich bin in der 6B.“',['Je suis élève à Strasbourg. Je suis en sixième B.','Je suis élève à Strasbourg. Je suis en 6e B.'],'Je suis élève à Strasbourg. Je suis en sixième B.',{strict:true,ref:'moi-schreiben',tag:'Sich vorstellen'}),
  wr('Übersetze: „In der Ecke gibt es eine Lampe.“',['Dans le coin, il y a une lampe.','Dans le coin il y a une lampe.','Il y a une lampe dans le coin.'],'Dans le coin, il y a une lampe.',{strict:true,ref:'chambre-bausteine',tag:'Zimmer beschreiben'}),

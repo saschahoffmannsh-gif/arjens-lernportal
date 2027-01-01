@@ -6,7 +6,7 @@ const L=window.LESSON, CHAPTERS=window.CHAPTERS, TRACKS=window.TRACKS||{}, WRITE
 const {esc,strip,ttsText,akey,H,diagnose,hlDiff,DN}=window;
 const main=$('#main');
 /* Sprache der Lektion (Standard Französisch; Englisch-Lektionen setzen window.LANG vorher) */
-const LANG=Object.assign({name:'Französisch',tts:'fr-FR',acc:['é','è','ê','à','ç','’'],accHint:'Akzente bitte mitschreiben – die Knöpfe helfen dir.',orderTip:'Im Französischen steht meist <b>wer</b> (Subjekt) → <b>Verb</b> → <b>Rest</b> – wie im Deutschen.',praise:['Super, richtig!','Très bien!','Genau!','Bravo!','Parfait!','Klasse!','Excellent!'],end:['Excellent! Das sitzt!','Très bien! Schon richtig gut.','Pas mal! Noch ein bisschen üben.','Courage! Schau dir die Kapitel noch einmal an.'],allOk:'Alles richtig – fantastique!',tfSub:'Tippe bei jedem Satz auf <b>vrai</b> (richtig) oder <b>faux</b> (falsch).'},window.LANG||{});
+const LANG=Object.assign({name:'Französisch',tts:'fr-FR',acc:['é','è','ê','à','ç','’'],orderTip:'Im Französischen steht meist <b>wer</b> (Subjekt) → <b>Verb</b> → <b>Rest</b> – wie im Deutschen.',praise:['Super, richtig!','Très bien!','Genau!','Bravo!','Parfait!','Klasse!','Excellent!'],end:['Excellent! Das sitzt!','Très bien! Schon richtig gut.','Pas mal! Noch ein bisschen üben.','Courage! Schau dir die Kapitel noch einmal an.'],allOk:'Alles richtig – fantastique!',tfSub:'Tippe bei jedem Satz auf <b>vrai</b> (richtig) oder <b>faux</b> (falsch).'},window.LANG||{});
 const KEY='fr_lekt_'+L.slug+'_v2', OLDKEY='fr_lekt_'+L.slug+'_v1', WKEY=OLDKEY; // WKEY: eigene Texte bleiben unter dem alten Schlüssel
 let P=load();
 function blank(){return {v:2,ch:{},asked:{},test:{best:null,stars:0,runs:0,pts:null}};}
@@ -78,18 +78,23 @@ function audioOf(au){if(!au)return null;
 const playBig=(a,label='Anhören')=>`<div class="player"><button type="button" class="play-big" data-count="0" data-say="${esc(a.lines.map(l=>ttsText(l[1])).join('||'))}" data-who="${esc(a.lines.map(l=>l[0]||'').join('||'))}"><span class="pb-ic">▶</span><span>${label}</span></button><span class="cnt">0× gehört</span></div>`;
 const transcript=a=>`<div class="trans-lines">${a.lines.map(l=>`<div class="tl">${l[0]&&window.CHARS[l[0]]?`<b>${window.NAMES[l[0]]||l[0]}:</b> `:''}<span class="fr">${l[1]}</span>${spk(l[1],l[0])}${l[2]?`<span class="deu">${l[2]}</span>`:''}</div>`).join('')}</div>`;
 
-/* ---------- Vergleichen (tolerant bei Groß/klein, Satzzeichen; Akzente → Hinweis) ---------- */
-function norm(s,keepAcc){
- s=String(s).toLowerCase().replace(/[’'`´ʼ]/g,"'").replace(/[«»"“”„?!.,:;–—]/g,' ').replace(/\s*-\s*/g,'-');
- s=s.replace(/'\s+/g,"'").replace(/\s+/g,' ').trim();
- if(!keepAcc)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- return s;}
-function compare(input,answers){
- const a=answers.map(x=>norm(strip(x),true)), i=norm(input,true);
- if(a.includes(i))return {ok:true};
- const al=answers.map(x=>norm(strip(x),false)), il=norm(input,false);
- const k=al.indexOf(il); if(k>=0)return {ok:true,acc:strip(answers[k])};
- return {ok:false};}
+/* Eingaben in Lektionen, Hausaufgaben, Training und Tests gleich bewerten. */
+const answers=window.LPAnswers;
+for(const e of ALLEX){
+  const examples=e.type==='lines'?e.lines.flatMap(line=>line.sol):
+    ['write','gapw','wk'].includes(e.type)?Object.values(e.ans).flat():e.tok||[];
+  answers.learn(examples.map(strip));
+  if(Array.isArray(e.bank))answers.learn(e.bank.map(strip));
+}
+if(window.CT2)answers.learn(window.CT2.IRR.flatMap(([base,past])=>[base,past]));
+function norm(value,keepAcc){return keepAcc?DN(value):answers.clean(value);}
+function compare(input,options,typos=true){
+ const choices=options.map(strip);
+ const k=answers.match(input,choices,typos);
+ if(k<0)return {ok:false};
+ const solution=choices[k];
+ return {ok:true,solution,showSol:DN(input)!==DN(solution)};
+}
 
 /* ---------- Toast & Konfetti ---------- */
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
@@ -184,7 +189,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.gl-cover');
 document.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;const box=t.closest('.tabs');const i=+t.dataset.tab;
  $$('.tab',box).forEach((x,k)=>{x.classList.toggle('on',k===i);});[...box.children].filter(x=>x.classList.contains('tabpane')).forEach((p,k)=>p.hidden=k!==i);stopAudio();});
 function mountWriter(el,w,id){if(!w)return;const sk=WKEY+'_w_'+id;let txt='';try{txt=localStorage.getItem(sk)||'';}catch(e){}
- el.innerHTML=`<div class="wr-head">✍️ ${w.title}</div><p class="legend">${w.hint||''}</p>
+ el.innerHTML=`<div class="wr-head">✍️ ${w.title}</div><p class="legend">${w.hint||''} Ohne Satzzeichen kannst du für jeden Satz eine neue Zeile anfangen.</p>
  <div class="wr-frame"><div class="wr-ft">🧱 Schreibrahmen – tippe auf einen Baustein, dann wird er in deinen Text eingefügt:</div>${w.listen?`<div class="wr-listen">${H.spkLines(w.frame.map(f=>[w.who||'',f[0]]),'','Mustertext anhören')}<span>Mustertext anhören</span></div>`:''}${w.frame.map(([fr,de])=>`<button type="button" class="wr-b" data-ins="${esc(fr)}"><span class="fr">${fr}</span><small>${de}</small></button>`).join('')}</div>
  <textarea class="wr-ta" rows="9" autocapitalize="sentences" spellcheck="false" placeholder="Schreibe hier deinen Text auf ${LANG.name} …">${esc(txt)}</textarea>
  <div class="acc">${['é','è','ê','à','ç','ô','î','’'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>
@@ -193,9 +198,20 @@ function mountWriter(el,w,id){if(!w)return;const sk=WKEY+'_w_'+id;let txt='';try
  <details class="reveal sample"><summary><span>👀 Beispiellösung zum Vergleichen</span><span class="rv-hint">erst selbst schreiben!</span></summary><div class="rv-a">${H.spkLines(w.sample.map(s=>[w.who||'',s]),'','Beispieltext anhören')} ${w.sample.map(s=>`<span class="fr">${s}</span>`).join(' ')}${w.sampleNote?`<div class="legend" style="margin-top:8px">${w.sampleNote}</div>`:''}</div></details>`;
  const ta=$('.wr-ta',el);
  const upd=()=>{const v=ta.value;try{localStorage.setItem(sk,v);}catch(e){}
-  const sents=v.split(/[.!?]+/).map(s=>s.trim()).filter(s=>s.split(/\s+/).length>=2).length;
+  const sents=v.split(/[.!?\n]+/).map(s=>s.trim()).filter(s=>s.split(/\s+/).length>=2).length;
   $('.wr-n',el).textContent=`· ${sents} Sätze`;
-  w.checks.forEach((c,i)=>{const li=$(`li[data-i="${i}"]`,el);const ok=c[1]==='SENT'?sents>=c[2]:((v.match(new RegExp(c[1],'gi'))||[]).length>=(c[2]||1));li.classList.toggle('ok',ok);});};
+  const plain=answers.clean(v);
+  const expanded=LANG.tts.startsWith('en')?answers.english(plain):
+    plain.replace(/\b([jltmc])\s?(?=appell|est\b|ecout|etag|armoire)/g,"$1'");
+  const asksQuestion=/\?/.test(v) || (LANG.tts.startsWith('en')
+    ? /\b(what|where|when|who|why|how|are you|do you|is she|is he|are we|can you|will you)\b/.test(expanded)
+    : /\b(et toi|et vous|comment|est ce que|qui|qu est ce|quest ce|tu aimes)\b/.test(plain));
+  w.checks.forEach((c,i)=>{
+    const ok=c[1]==='SENT'?sents>=c[2]:c[1]==='\\?'?asksQuestion:
+      [v,window.LS.N(v),expanded].some(t=>(t.match(new RegExp(c[1],'gi'))||[]).length>=(c[2]||1));
+    $(`li[data-i="${i}"]`,el).classList.toggle('ok',ok);
+  });
+ };
  ta.addEventListener('input',upd);upd();
  let last=0;ta.addEventListener('blur',()=>{last=ta.selectionStart;});
  const ins=s=>{const p=document.activeElement===ta?ta.selectionStart:(last||ta.value.length);const e2=document.activeElement===ta?ta.selectionEnd:p;ta.value=ta.value.slice(0,p)+s+ta.value.slice(e2);const np=p+s.length;ta.focus();try{ta.setSelectionRange(np,np);}catch(x){}last=np;upd();};
@@ -273,7 +289,7 @@ function promptOf(e){const t=e.prompt||e.text||(e.lines?e.lines.map(l=>(window.N
 function logAnswer(e,r,first){if(!S)return;S.att[S.i]=(S.att[S.i]||0)+1;const C=LG?LG.clip:(x=>x);
  lg({kind:'answer',mode:S.mode,lesson2:e._slug,gid:HUB?gidOf(e):undefined,ch:e.ref||e.ch,chIn:e.ch,run:S.run||null,task:e.id,type:e.type,lv:e.lv,
   prompt:C(promptOf(e),240),given:C(strip(String(r.given!=null?r.given:'').replace(/<br\s*\/?>/g,' / ')),240),correct:C(strip(String(r.sol||'').replace(/<br\s*\/?>/g,' / ')),240),
-  ok:!!r.ok,pts:r.pts,max:r.max,accent:r.acc?true:undefined,attempt:S.att[S.i],first,pos:S.i+1,of:S.list.length,ms:Math.min(600000,Date.now()-(S.tt[S.i]||Date.now())),...(r.log||{})});}
+  ok:!!r.ok,pts:r.pts,max:r.max,attempt:S.att[S.i],first,pos:S.i+1,of:S.list.length,ms:Math.min(600000,Date.now()-(S.tt[S.i]||Date.now())),...(r.log||{})});}
 function feedback(e,r,a){
  const fb=$('#fb');const first=!S.res[S.i];
  if(first)S.res[S.i]={e,ok:r.ok,pts:r.pts,max:r.max,sol:r.sol,given:r.given,raw:r.raw};
@@ -306,7 +322,7 @@ function feedback(e,r,a){
   else if(say)h+=`<div class="sol-say">${spk(say.map(x=>x[1]),say.map(x=>x[0]),'mini','Anhören')} <span class="legend">Zum Nachsprechen anhören</span></div>`;
   h+=`<div class="why okwhy">👍 <b>Richtig, weil:</b> ${why||c.rule||''}${onOK?' <br><span class="legend">Denk dran: <b>on</b> heißt oft „wir“, hat aber die Form von il / elle → <b>on est</b>, on parl<b>e</b>.</span>':''}</div>`;
  }
- if(r.acc)h+=`<div class="warnacc">✍️ ${e.strict?'Hier zählen die Akzente mit! Richtig geschrieben':'Fast perfekt! Achte auf die <b>Akzente</b>'}: <span class="fr">${esc(r.acc)}</span> – in der Klassenarbeit ist ein fehlender Akzent ein Fehler.</div>`;
+
  h+=`${a?`<details class="trans"><summary>📄 Transkript anzeigen</summary>${transcript(a)}</details>`:''}</div>`;
  fb.innerHTML=h;
 }
@@ -344,12 +360,12 @@ RENDER.gapw=(e,el)=>{const KB=['','Pronomen','Artikel','Info'];
  ins.forEach(i=>{i.addEventListener('input',upd);i.addEventListener('focus',()=>lastI=i);i.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const k=ins.indexOf(i);if(k<ins.length-1)ins[k+1].focus();else{const cb=$('#checkBtn');if(cb&&!cb.disabled)cb.click();}}});});
  $$('.acc button',el).forEach(b=>b.onclick=()=>{const i=lastI;const s=i.selectionStart??i.value.length,t=i.selectionEnd??s;i.value=i.value.slice(0,s)+b.dataset.c+i.value.slice(t);i.focus();i.setSelectionRange(s+1,s+1);upd();});
  const solT=e.text.replace(/\{(\d+)\}( ?)/g,(m,k,sp)=>{const a=[].concat(e.ans[+k])[0];return '<u>'+a+'</u>'+(/[’']$/.test(a)?'':sp);});
- return {check(){if(!ins.every(i=>i.value.trim()))return null;let n=0;const accs=[];
-  const pairs=[],vals={};ins.forEach(i=>{const A=[].concat(e.ans[+i.dataset.g]);const r=compare(i.value,A);if(r.acc&&e.strict)r.ok=false;vals[i.dataset.g]=[i.value,r.ok];i.classList.add(r.ok?'ok':'bad');if(r.ok)n++;else pairs.push([i.value,r.acc||A[0],gapCtx(i)]);if(r.acc)accs.push(r.acc);i.disabled=true;});$$('.acc button',el).forEach(b=>b.disabled=true);
-  return {ok:n===ins.length,pts:n,max:ins.length,acc:accs.join(' · '),sol:solT,pairs,given:givenFill(e.text,vals),showSol:accs.length>0,say:sayOf(e,strip(solT))};}};};
+ return {check(){if(!ins.every(i=>i.value.trim()))return null;let n=0,showSol=false;
+  const pairs=[],vals={};ins.forEach(i=>{const A=[].concat(e.ans[+i.dataset.g]);const r=compare(i.value,A);vals[i.dataset.g]=[i.value,r.ok];i.classList.add(r.ok?'ok':'bad');if(r.ok)n++;else pairs.push([i.value,A[0],gapCtx(i)]);if(r.showSol)showSol=true;i.disabled=true;});$$('.acc button',el).forEach(b=>b.disabled=true);
+  return {ok:n===ins.length,pts:n,max:ins.length,sol:solT,pairs,given:givenFill(e.text,vals),showSol,say:sayOf(e,strip(solT))};}};};
 /* Wortkasten-Lückentext (wie Cornelsen-Leistungsmessung): Wörter antippen → Lücke; benutzte Wörter werden abgehakt (e.mark), e.tap=false: selbst schreiben.
    e.ans[k] = erlaubte Wörter, e.bank = Wortkasten (mit übrigen Wörtern), e.distinct = Lücken-Gruppen, die verschiedene Wörter brauchen, e.tip[k] = Begründung je Lücke, e.xtip[wort] = Falle (übrige Wörter) */
-RENDER.wk=(e,el)=>{const tap=e.tap!==false,mark=e.mark!==false;const K=w=>norm(strip(w),false);
+RENDER.wk=(e,el)=>{const tap=e.tap!==false,mark=e.mark!==false;const K=w=>answers.compact(strip(w));
  const bank=e.order===false?shuffle(e.bank.slice()):e.bank.slice();
  el.innerHTML=`<div class="ex-sub">${e.sub||(tap?'Tippe eine Lücke an und dann das passende Wort im Wortkasten. Benutzte Wörter werden abgehakt – <b>'+(e.bank.length-Object.keys(e.ans).length)+' Wörter bleiben übrig</b>. Nochmal auf eine Lücke tippen macht sie leer.':'Schreibe die Wörter selbst in die Lücken. Im Wortkasten wird <b>nichts</b> abgehakt – <b>'+(e.bank.length-Object.keys(e.ans).length)+' Wörter bleiben übrig</b>.')}</div>
  <div class="kb-bank wk-bank${mark?'':' nomark'}"><span class="lbl">🧺 Wortkasten:</span> ${bank.map(w=>tap?`<button type="button" class="kb-w wk-w" data-w="${esc(w)}">${w}</button>`:`<span class="kb-w wk-w" data-w="${esc(w)}">${w}</span>`).join('')}</div>
@@ -367,7 +383,7 @@ RENDER.wk=(e,el)=>{const tap=e.tap!==false,mark=e.mark!==false;const K=w=>norm(s
  ins.forEach(i=>i.addEventListener('input',paint));paint();
  const solT=e.text.replace(/\{(\d+)\}( ?)/g,(m,k,sp)=>{const a=[].concat(e.ans[+k])[0];return '<u>'+a+'</u>'+(/[’']$/.test(a)?'':sp);});
  return {check(){if(!ins.every(i=>i.value.trim()))return null;let n=0;const pairs=[],vals={},tips=[];const okv={};
-  ins.forEach(i=>{const k=+i.dataset.g;const A=[].concat(e.ans[k]);const r=compare(i.value,A);okv[k]=r.ok?K(i.value):null;vals[k]=[i.value,r.ok];});
+  ins.forEach(i=>{const k=+i.dataset.g;const A=[].concat(e.ans[k]);const r=compare(i.value,A,!tap);okv[k]=r.ok?K(r.solution):null;vals[k]=[i.value,r.ok];});
   (e.distinct||[]).forEach(g=>{const s={};g.forEach(k=>{const v=okv[k];if(v==null)return;if(s[v]){okv[k]=null;vals[k][1]=false;tips.push({t:`✌️ <b>${esc(ins[0]&&vals[k][0])}</b> hast du schon benutzt. Jedes Wort aus dem Wortkasten kommt nur <b>einmal</b> dran – hier passt das andere Wort.`});}s[v]=1;});});
   ins.forEach(i=>{const k=+i.dataset.g;const ok=vals[k][1];const A=[].concat(e.ans[k]);i.classList.add(ok?'ok':'bad');i.disabled=true;if(ok){n++;return;}
    const exp=A.find(a=>!Object.entries(okv).some(([j,v])=>+j!==k&&v===K(a)))||A[0];pairs.push([i.value,exp,'']);
@@ -379,7 +395,7 @@ RENDER.wk=(e,el)=>{const tap=e.tap!==false,mark=e.mark!==false;const K=w=>norm(s
 RENDER.lines=(e,el)=>{const LS=window.LS;
  el.innerHTML=(e.ctx?`<div class="zl-ctx">${e.ctx}</div>`:'')+`<ol class="zl">${e.lines.map((L,i)=>`<li class="zl-li"><div class="zl-de">${L.de} <span class="zl-p">${L.max||2} P.</span></div>${L.who?`<span class="zl-who">${L.who}:</span>`:''}<input class="inp zl-in" data-i="${i}" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="Auf ${LANG.name} …" aria-label="Zeile ${i+1}"><div class="zl-fb" hidden></div></li>`).join('')}</ol>
  <div class="acc">${LANG.acc.map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>
- <div class="legend">Groß-/Kleinschreibung und Satzzeichen sind egal. Wichtig sind die <b>Kernteile</b> jedes Satzes.</div>`;
+ <div class="legend">Wichtig sind die <b>Kernteile</b> jedes Satzes. Schreibfehler, Akzente und Satzzeichen kosten keine Punkte.</div>`;
  const ins=$$('.zl-in',el);let lastI=ins[0];const upd=()=>ready(ins.every(i=>i.value.trim().length>0));
  ins.forEach((i,k)=>{i.addEventListener('input',upd);i.addEventListener('focus',()=>lastI=i);i.addEventListener('keydown',ev=>{if(ev.key==='Enter'){if(k<ins.length-1)ins[k+1].focus();else{const cb=$('#checkBtn');if(cb&&!cb.disabled)cb.click();}}});});
  $$('.acc button',el).forEach(b=>b.onclick=()=>{const i=lastI;const s=i.selectionStart??i.value.length,t=i.selectionEnd??s;i.value=i.value.slice(0,s)+b.dataset.c+i.value.slice(t);i.focus();i.setSelectionRange(s+1,s+1);upd();});
@@ -402,19 +418,21 @@ RENDER.order=(e,el)=>{
  el.innerHTML=`<div class="ex-sub">Tippe die Bausteine in der richtigen Reihenfolge an. Antippen im oberen Feld legt einen Baustein zurück.</div>
  <div class="zone empty" id="zone" data-ph="Hier entsteht dein Satz …"></div><div class="pool" id="pool">${sh.map(x=>`<button class="tok" data-i="${x.i}">${x.t}</button>`).join('')}</div>`;
  const zone=$('#zone',el),pool=$('#pool',el);
- const upd=()=>{zone.classList.toggle('empty',!zone.children.length);ready(pool.children.length===0);};
+ const letters=e.tok.every(t=>/^[a-z]$/i.test(t));
+ const complete=()=>!$$('.tok',pool).some(b=>answers.clean(b.textContent));
+ const upd=()=>{zone.classList.toggle('empty',!zone.children.length);ready(complete());};
  el.addEventListener('click',ev=>{const b=ev.target.closest('.tok');if(!b||b.disabled)return;(b.parentElement===pool?zone:pool).appendChild(b);upd();});
- return {check(){if(pool.children.length)return null;const got=$$('.tok',zone).map(b=>b.textContent);$$('.tok',el).forEach(b=>{b.disabled=true;});
-  const r=compare(joinTok(got),[joinTok(e.tok),...e.alts]);zone.classList.add(r.ok?'ok':'bad');return {ok:r.ok,pts:r.ok?1:0,max:1,sol:joinTok(e.tok),given:esc(joinTok(got)),raw:joinTok(got),orderHint:!r.ok,say:sayOf(e,joinTok(e.tok))};}};};
+ return {check(){if(!complete())return null;const got=$$('.tok',zone).map(b=>b.textContent);$$('.tok',el).forEach(b=>{b.disabled=true;});
+  const r=letters?compare(got.join(''),[e.tok.join('')]):compare(joinTok(got),[joinTok(e.tok),...e.alts],false);zone.classList.add(r.ok?'ok':'bad');return {ok:r.ok,pts:r.ok?1:0,max:1,sol:joinTok(e.tok),given:esc(joinTok(got)),raw:joinTok(got),orderHint:!r.ok&&!letters,showSol:letters&&r.showSol,say:sayOf(e,joinTok(e.tok))};}};};
 RENDER.write=(e,el)=>{
  el.innerHTML=(e.img?`<div class="ex-img">${e.img}</div>`:'')+(e.prompt?`<div class="prompt">${e.prompt}</div>`:'')+`<input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${e.ph||'Schreibe hier auf '+LANG.name+' …'}" aria-label="Antwort">
  <div class="acc">${LANG.acc.map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>
- <div class="legend">Groß-/Kleinschreibung ist egal. ${LANG.accHint}</div>`;
+ <div class="legend">Schreibfehler, Akzente und Satzzeichen kosten keine Punkte. Achte auf die richtigen Wörter und Formen.</div>`;
  const inp=$('#inp',el);inp.addEventListener('input',()=>ready(inp.value.trim().length>0));
  inp.addEventListener('keydown',ev=>{const cb=$('#checkBtn');if(ev.key==='Enter'&&inp.value.trim().length>0&&cb)cb.click();});
  $$('.acc button',el).forEach(b=>b.onclick=()=>{const s=inp.selectionStart??inp.value.length,t=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+b.dataset.c+inp.value.slice(t);inp.focus();inp.setSelectionRange(s+1,s+1);ready(inp.value.trim().length>0);});
- return {check(){if(!inp.value.trim())return null;const r=compare(inp.value,e.ans);if(r.acc&&e.strict)r.ok=false;inp.classList.add(r.ok?'ok':'bad');inp.disabled=true;$$('.acc button',el).forEach(b=>b.disabled=true);
-  const best=r.acc||closest(inp.value,e.ans);return {ok:r.ok,pts:r.ok?1:0,max:1,acc:r.acc,sol:r.ok?e.ans[0]:best,showSol:!!r.acc,given:esc(inp.value),raw:inp.value,pairs:r.ok?[]:[[inp.value,best,e.prompt||'']],say:sayOf(e,strip(r.ok?e.ans[0]:best))};}};};
+ return {check(){if(!inp.value.trim())return null;const r=compare(inp.value,e.ans);inp.classList.add(r.ok?'ok':'bad');inp.disabled=true;$$('.acc button',el).forEach(b=>b.disabled=true);
+  const best=r.solution||closest(inp.value,e.ans);return {ok:r.ok,pts:r.ok?1:0,max:1,sol:best,showSol:r.showSol,given:esc(inp.value),raw:inp.value,pairs:r.ok?[]:[[inp.value,best,e.prompt||'']],say:sayOf(e,strip(best))};}};};
 const PCOL=['#2563eb','#c8102e','#16a34a','#d97706','#7c3aed','#0891b2'];
 RENDER.match=(e,el)=>{
  const Ls=shuffle(e.pairs.map((p,i)=>({t:p[0],i}))),Rs=shuffle(e.pairs.map((p,i)=>({t:p[1],i})));

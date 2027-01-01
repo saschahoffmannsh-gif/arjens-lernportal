@@ -57,14 +57,14 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
 const spk=(k,cls='')=>k&&AF.has(k)?`<button type="button" class="en-spk ${cls}" data-a="${k}" aria-label="Anhören">🔊</button>`:'';
 /* ---------- Antworten vergleichen (Toleranz bei Kleinigkeiten) ---------- */
 const norm=t=>String(t||'').toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?…,]/g,' ').replace(/\s+/g,' ').trim();
-const lev=(a,b)=>{const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i].concat(Array(n).fill(0)));for(let j=1;j<=n;j++)d[0][j]=j;
- for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];};
-const deacc=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function judge(w,inp){const x=norm(inp);if(!x)return {ok:false,exact:false};const acc=w.acc.map(norm).concat(w.acc.map(a=>norm(a).replace(/^to /,'')));
- if(acc.includes(x)||acc.includes(x.replace(/^to /,'')))return {ok:true,exact:true};
- if(LG.code==='fr'&&acc.map(deacc).includes(deacc(x)))return {ok:true,exact:false,acc:true};
- const y=x.replace(/^to /,'');let best=99;acc.forEach(a=>{best=Math.min(best,lev(y,a.replace(/^to /,'')));});
- const L=norm(w.bt).length;if(best<=1&&L>=4||best<=2&&L>=9)return {ok:true,exact:false};return {ok:false,exact:false};}
+const answers=W.LPAnswers;
+answers.learn(E.words.flatMap(w=>w.acc));
+function judge(w,inp){
+ const optionalTo=value=>LG.code==='en'?answers.clean(value).replace(/^to /,''):answers.clean(value);
+ const choices=w.acc.map(optionalTo), value=optionalTo(inp);
+ const k=answers.match(value,choices);
+ return {ok:k>=0,exact:k>=0 && norm(inp)===norm(w.acc[k])};
+}
 W.ENC={E,LG,WM,SLUG,esc,now,openDate,isOpen,fmt,todayN,events,log,load,on:f=>subs.push(f),lesson,records,wstats,reviewPick,pkgProgress,play,stop,spk,judge,norm,GAMES,get,set};
 if(W.LOG)W.LOG.attach(SLUG);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>load());else setTimeout(load,0);

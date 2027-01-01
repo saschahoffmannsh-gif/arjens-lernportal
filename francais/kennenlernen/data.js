@@ -158,13 +158,13 @@ ex:[
 html:attn(`<table class="t"><tr><th>✗ falsch</th><th>✓ richtig</th></tr><tr><td><s>Comment tu t’appelle?</s></td><td>${F('Comment tu t’appelles?')}</td></tr><tr><td><s>(Arjen) Je suis nouvelle.</s></td><td>${F('Je suis nouveau.')}</td></tr><tr><td><s>Je suis à la maison.</s> (Woher?)</td><td>${F('Je suis de Kaiserslautern.')}</td></tr><tr><td><s>Ils sont le surveillant.</s></td><td>${F('Ce sont les surveillants.')}</td></tr><tr><td><s>C’est l’ami de Francine.</s> (Flore)</td><td>${F('C’est l’amie de Francine.')}</td></tr><tr><td><s>Clement</s></td><td>${F('Clément')} – mit Akzent!</td></tr></table>`,'Attention! Diese Fehler passieren oft')
  +tip('<b>Detektiv-Trick:</b> Frag bei jedem Satz: <b>Junge oder Mädchen?</b> · <b>einer oder mehrere?</b> · <b>Woher / welche Klasse?</b>','🔍'),
 ex:[
- det('Finde die Fehler im Dialog.','Salut! Je [m’apelle|m’appelle] Arjen. Et toi, comment tu [t’appelle|t’appelles]? – Je m’appelle Yann. Tu es nouveau?','Je m’appelle (pp, ll) · tu t’appelles (mit -s).'),
+ det('Finde die Fehler im Dialog.','Salut! Je [m’appelles|m’appelle] Arjen. Et toi, comment tu [t’appelle|t’appelles]? – Je m’appelle Yann. Tu es nouveau?','Je m’appelle (pp, ll) · tu t’appelles (mit -s).'),
  det('Finde die Fehler. (Arjen ist ein Junge.)','Oui, je suis [nouvelle|nouveau]. Je suis [à la maison|de Kaiserslautern]. Je suis en sixième D.','Junge → nouveau · Woher? → je suis de + Ort.'),
  det('Finde die Fehler.','Regarde! [Ils sont|Ce sont] [le surveillant|les surveillants]. C’est la récré. À plus!','Das sind … (mehrere) → Ce sont les surveillants.'),
  det('Finde die Fehler.','Voilà Flore. C’est [l’ami|l’amie] de Francine. [Il|Elle] est en sixième B.','Flore ist ein Mädchen → l’amie · elle.'),
  det('Finde die Fehler.','Voilà madame Leroc et madame Marty. [Ils|Elles] sont dans la cour. Ce sont les [surveillants|surveillantes].','Zwei Frauen → elles · les surveillantes.'),
  wr('Verbessere den Satz: «Je suis dans la sixième D.»',['Je suis en sixième D.'],'Klassenstufe → <b>en</b> sixième D.',{lv:2}),
- wr('Verbessere den Satz: «Clement est l’ami de Yann.»',['Clément est l’ami de Yann.'],'<b>Clément</b> schreibt man mit é.',{lv:2}),
+ wr('Verbessere den Satz: «Clément sont l’ami de Yann.»',['Clément est l’ami de Yann.'],'Clément ist eine Person. Deshalb passt <b>est</b>.',{lv:2}),
  mc('Welcher Satz ist <b>falsch</b>?',['Nora? Il est nouvelle.','Nora? Elle est nouvelle.','Yann? Il est nouveau.','Clément? Il est de Paris.'],'Nora ist ein Mädchen → <b>Elle</b> est nouvelle.',{fr:true}),
 ]},
 /* 9 */

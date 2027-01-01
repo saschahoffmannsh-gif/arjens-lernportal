@@ -52,8 +52,8 @@ ex:[
  seg('un, une oder des?',ART,[[ob('lit')+' lit','un'],[ob('lampe')+' lampe','une'],[ob('livre',3)+' livres','des'],[ob('ordinateur')+' ordinateur','un'],[ob('armoire')+' armoire','une']],'un lit · une lampe · des livres · un ordinateur · une armoire.'),
  seg('un, une oder des?',ART,[[ob('poster')+' poster','un'],[ob('photo',3)+' photos','des'],[ob('etagere')+' étagère','une'],[ob('cahier')+' cahier','un'],[ob('figurine',3)+' figurines','des']],'un poster · des photos · une étagère · un cahier · des figurines.'),
  seg('un, une oder des?',ART,[[ob('guitare')+' guitare','une'],[ob('globe')+' globe','un'],[ob('cd',3)+' CD','des'],[ob('minichaine')+' minichaîne','une'],[ob('hamac')+' hamac','un']],'une guitare · un globe · des CD · une minichaîne · un hamac.'),
- mc('Was ist richtig?',['un ordinateur','un’ordinateur','une ordinateur','l’un ordinateur'],'Kein Apostroph bei un: <b>un ordinateur</b> (gebunden gesprochen: [œ̃nɔʁdinatœʁ]).',{fr:true}),
- mc('Was ist richtig?',['une armoire','un armoire','un’armoire','une’armoire'],'armoire ist weiblich → <b>une armoire</b>, ohne Apostroph.',{fr:true}),
+ mc('Was ist richtig?',['un ordinateur','des ordinateur','une ordinateur','l’un ordinateur'],'Kein Apostroph bei un: <b>un ordinateur</b> (gebunden gesprochen: [œ̃nɔʁdinatœʁ]).',{fr:true}),
+ mc('Was ist richtig?',['une armoire','un armoire','des armoire','une armoires'],'armoire ist weiblich → <b>une armoire</b>, ohne Apostroph.',{fr:true}),
  mc('Wie übersetzt du «des» in «Il y a des CD.»?',['gar nicht: Es gibt CDs.','mit „die“: Es gibt die CDs.','mit „ein“: Es gibt eine CD.','mit „von“: Es gibt von CDs.'],'des wird nicht übersetzt.',{say:'Il y a des CD.'}),
  gap('Setze un, une oder des ein.','Il y a {0} chaise et {1} lit.',[['une','un','des'],['un','une','des']],'une chaise (f.) · un lit (m.).'),
  gap('Setze un, une oder des ein.','Il y a {0} photos et {1} poster.',[['des','une','un'],['un','une','des']],'des photos (Pl.) · un poster (m.).'),
@@ -140,10 +140,10 @@ html:attn(`<table class="t"><tr><th>✗ falsch</th><th>✓ richtig</th><th>Warum
  <tr><td><s>Il y a posters.</s></td><td>${F('Il y a des posters.')}</td><td>des darf nicht fehlen!</td></tr></table>`,'Attention! Diese Fehler passieren oft')
  +tip('<b>Detektiv-Trick:</b> Im Deutschen fehlt im Plural der Artikel („Es gibt Poster“). Im Französischen brauchst du <b>immer</b> des!','🔍'),
 ex:[
- det('Fehlerdetektiv: Finde die Fehler in Léos Text.','Dans ma chambre, il y a [une|un] lit, [un|une] table et [un’armoire|une armoire]. Il y a aussi [des poster|des posters].','un lit · une table · une armoire · des posters.'),
+ det('Fehlerdetektiv: Finde die Fehler in Léos Text.','Dans ma chambre, il y a [une|un] lit, [un|une] table et [un|une] armoire. Il y a aussi [des poster|des posters].','un lit · une table · une armoire · des posters.'),
  det('Fehlerdetektiv: Finde die Fehler.','Il y a [une|un] ordinateur et [un|une] étagère. Dans l’étagère, il y a [livres|des livres].','un ordinateur · une étagère · des livres.'),
  det('Fehlerdetektiv: Finde die Fehler.','Il y a [un|une] guitare et [une|un] globe. [Une|Le] globe est super!','une guitare · un globe · Le globe (jetzt bekannt → bestimmt).'),
- mc('Welche Form ist <b>falsch</b>?',['un’ordinateur','un ordinateur','une armoire','une étagère'],'«un’ordinateur» ist falsch – bei un gibt es keinen Apostroph.',{say:'un ordinateur'}),
+ mc('Welche Form ist <b>falsch</b>?',['une ordinateur','un ordinateur','une armoire','une étagère'],'Ordinateur ist männlich. Deshalb heißt es un ordinateur.',{say:'un ordinateur'}),
  mc('Welche Form ist <b>falsch</b>?',['une lit','une lampe','une chaise','une table'],'«une lit» ist falsch: <b>un lit</b>.',{say:'un lit'}),
  wr('Verbessere: «Il y a posters.»',['Il y a des posters.'],'Im Französischen brauchst du des.'),
  wr('Verbessere: «un chaise»',['une chaise'],'chaise ist weiblich → une chaise.'),

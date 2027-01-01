@@ -77,7 +77,9 @@ function readInput(box){const g=c=>{const e=box.querySelector(c);return e?e.valu
 function fillInput(box,v){if(!v)return;const s=(c,x)=>{const e=box.querySelector(c);if(e)e.value=x||'';};
  if('v' in v){s('.in-dec',v.v);box.classList.toggle('neg',!!v.neg);return;}s('.in-w',v.w);s('.in-z',v.z);s('.in-n',v.n);box.classList.toggle('neg',!!v.neg);}
 /* ---------- Bewertung ---------- */
-const clean=x=>String(x||'').replace(MINUS,'-').replace(/\s/g,'');
+// Nur umgebende Satzzeichen ignorieren. Vorzeichen, Bruchstriche und Dezimalstellen bleiben erhalten.
+const clean=x=>String(x??'').replace(MINUS,'-').replace(/\s/g,'')
+ .replace(/^[„“”«»"'!?]+|[„“”«»"'!?;:.,…]+$/g,'');
 function grade1(t,inp){const a=t.ans,A=ansVal(a);
  if(a.t==='dec'){const raw=clean(inp.v);if(!raw)return {empty:true,msg:'Trage zuerst eine Zahl ein.'};
   if(/\//.test(raw))return {empty:true,msg:'Bitte als Dezimalzahl mit Komma schreiben, z. B. 0,75.'};

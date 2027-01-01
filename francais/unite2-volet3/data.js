@@ -87,7 +87,7 @@ ex:[
 ]},
 /* 6 – Übersetzen (Probe) */
 {id:'uebersetzen',kind:'Training ★★',icon:'🔁',title:'Übersetzen: hin und zurück',sub:'Deutsch → Französisch und Französisch → Deutsch',lv:2,
-html:tip('Wie in der Probearbeit: Du schreibst selbst. Bei Französisch zählen <b>Akzente und Apostrophe</b> (é, ê, î, ’). Bei Nomen den <b>Artikel</b> mitschreiben!','✍️'),
+html:tip('Wie in der Probearbeit: Du schreibst selbst. <b>Akzente und Apostrophe</b> sind hier freiwillig. Bei Nomen den <b>Artikel</b> mitschreiben!','✍️'),
 ex:[
  wr('Übersetze ins Französische: „die Hausaufgaben“',['les devoirs'],'📝 les devoirs – immer Plural.',{strict:true,ph:'les …'}),
  wr('Übersetze ins Französische: „jetzt“',['maintenant'],'⏰ maintenant.',{strict:true}),

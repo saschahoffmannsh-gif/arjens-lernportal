@@ -34,12 +34,12 @@ ex:[
 html:card('Vier Schreibregeln','✏️',TQ([['normal','+ er / + est','cold – colder – the coldest · tall – taller – the tallest'],['endet auf -e','nur + r / + st','nice – nicer – the nicest · large – larger – the largest'],['kurzer Vokal + 1 Konsonant','Konsonant <b>verdoppeln</b>','big – bigger – the biggest · hot – hotter – the hottest · thin – thinner'],['Konsonant + y','y → <b>ier / iest</b>','happy – happier – the happiest · easy – easier – the easiest · funny – funnier']],['Regel','Was passiert?','Beispiele']))
  +tip('Die Regeln sind dieselben wie beim -ed und -ing: stummes e fällt weg · Konsonant verdoppeln · y → i.','💡'),
 ex:[
- seg('Welche Regel gilt?',['+ er','nur + r','verdoppeln','y → ier'],[['cold','+ er'],['nice','nur + r'],['big','verdoppeln'],['happy','y → ier'],['hot','verdoppeln'],['large','nur + r'],['easy','y → ier'],['tall','+ er']],'cold → colder · nice → nicer · big → bigger · happy → happier.',{lv:2}),
- mc('Welche Form ist richtig?',['bigger','biger','more big','biggerr'],'big → bi<b>gg</b>er.',{lv:1,fr:true,must:true}),
- mc('Welche Form ist richtig?',['happier','happyer','happier than','more happy'],'happy → happ<b>ier</b>.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['nicer','niceer','nicier','more nice'],'nice → nic<b>er</b> (nur r).',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['the hottest','the hotest','the most hot','the hottiest'],'hot → ho<b>tt</b>est.',{lv:2,fr:true}),
- mc('Welche Form ist richtig?',['easier','easyer','more easy','easiter'],'easy → eas<b>ier</b>.',{lv:2,fr:true}),
+ seg('Wie heißt der Vergleich auf Englisch?',[],[['kälter','colder','','',['colder','cold','the coldest','warmer']],['netter','nicer','','',['the nicest','nicer','nice','meaner']],['größer (big)','bigger','','',['big','the biggest','bigger','smaller']],['glücklicher','happier','','',['the happiest','happy','sadder','happier']],['heißer','hotter','','',['hot','the hottest','hotter','colder']],['größer (large)','larger','','',['large','larger','the largest','smaller']],['leichter (easy)','easier','','',['the easiest','easy','harder','easier']],['größer (tall)','taller','','',['taller','the tallest','tall','shorter']]],'Für den Vergleich von zwei Dingen brauchst du die erste Steigerung, etwa bigger oder easier.',{lv:2}),
+ mc('Was ist die 1. Steigerung von <b>big</b>?',['bigger','big','the biggest','as big as'],'big → bi<b>gg</b>er.',{lv:1,fr:true,must:true}),
+ mc('Was ist die 1. Steigerung von <b>happy</b>?',['happier','the happiest','happy','as happy as'],'happy → happ<b>ier</b>.',{lv:1,fr:true}),
+ mc('Was ist die 1. Steigerung von <b>nice</b>?',['nicer','nice','as nice as','the nicest'],'nice → nic<b>er</b> (nur r).',{lv:1,fr:true}),
+ mc('Was ist die 2. Steigerung von <b>hot</b>?',['the hottest','hot','hotter','as hot as'],'hot → ho<b>tt</b>est.',{lv:2,fr:true}),
+ mc('Was ist die 1. Steigerung von <b>easy</b>?',['easier','as easy as','the easiest','easy'],'easy → eas<b>ier</b>.',{lv:2,fr:true}),
  ...[...K('e').slice(0,3),...K('dbl').slice(0,5),...K('y').slice(0,6)].map((a,i)=>gapw('Schreibe die 1. und 2. Steigerung.',`${a} → {0} → {1}`,[[CMP[a][1]],[CMP[a][2],CMP[a][2].replace('the ','')]],W1(a),{lv:K('e').includes(a)||K('dbl').includes(a)?2:3})),
  gapw('Setze die richtige Form ein.','I was {0} (happy) as a child than I am now.',[['happier']],'happy → happier.',{lv:2}),
  gapw('Setze die richtige Form ein.','Today is {0} (hot) than yesterday, and the weather is {1} (nice) than last week.',[['hotter'],['nicer']],'hot → hotter · nice → nicer.',{lv:3}),
@@ -114,8 +114,8 @@ ex:[
  det('Finde den Fehler.','My new phone is [gooder|better] than my old phone.','good → better.',{lv:1}),
  det('Finde den Fehler.','Ruby is [tallest|the tallest] girl in the class.','the fehlt.',{lv:1}),
  det('Finde den Fehler.','Gold is [expensiver|more expensive] than silver.','lang → more.',{lv:2}),
- det('Finde den Fehler.','A lion is [biger|bigger] than a cat.','verdoppeln.',{lv:2}),
- det('Finde den Fehler.','I was [happyer|happier] as a child.','y → ier.',{lv:2}),
+ det('Finde den Fehler.','A lion is [big|bigger] than a cat.','Für den Vergleich mit than brauchst du bigger.',{lv:2}),
+ det('Finde den Fehler.','I was [happy|happier] as a child than I am now.','Than zeigt den Vergleich. Die erste Steigerung von happy ist happier.',{lv:2}),
  det('Finde den Fehler.','That was [the baddest|the worst] film of the year.','bad → worst.',{lv:2}),
  det('Finde den Fehler.','This is the [most easy|easiest] test of all.','easy → easiest.',{lv:3}),
  wr('Verbessere: <i>Mount Everest is the most highest mountain.</i>',B('Mount Everest is the highest mountain.'),'the highest.',{lv:2}),
@@ -145,7 +145,7 @@ window.TEST_EX=[
 window.TEST_EX.forEach(e=>{e.sec='Teil 7 · Steigerung der Adjektive';});
 H.setRun({grundregel:6,schreibung:7,'more-most':7,unregel:6,superlativ:7,mix:6,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
 window.WGAMES=Object.assign(window.WGAMES||{},{
-'race-st':{type:'race',ic:'⚔️',t:'Steigerungs-Duell',secs:60,sub:'Welche Form ist richtig geschrieben?',items:AD.flatMap((r,i)=>i%2?[{q:`<b>${r[0]}</b> · 1. Steigerung`,p:r[0]+' → ?',a:r[1],o:badC(r),why:W1(r[0]).replace(/<[^>]+>/g,''),say:r[1]}]:[{q:`<b>${r[0]}</b> · 2. Steigerung`,p:r[0]+' → ?',a:r[2],o:badS(r),why:W1(r[0]).replace(/<[^>]+>/g,''),say:r[2]}])},
+'race-st':{type:'race',ic:'⚔️',t:'Steigerungs-Duell',secs:60,sub:'Welche Steigerungsform ist gefragt?',items:AD.flatMap((r,i)=>i%2?[{q:`<b>${r[0]}</b> · 1. Steigerung`,p:r[0]+' → ?',a:r[1],o:badC(r),why:W1(r[0]).replace(/<[^>]+>/g,''),say:r[1]}]:[{q:`<b>${r[0]}</b> · 2. Steigerung`,p:r[0]+' → ?',a:r[2],o:badS(r),why:W1(r[0]).replace(/<[^>]+>/g,''),say:r[2]}])},
 'race-mo':{type:'race',ic:'🔎',t:'-er oder more?',secs:60,sub:'Wie wird das Adjektiv gesteigert?',q:'Wähle:',opts:['-er / -est','more / most','unregelmäßig'],items:AD.map(r=>({p:r[0],a:r[3]==='more'?'more / most':r[3]==='irr'?'unregelmäßig':'-er / -est',why:KN[r[3]]}))},
 'mem-st':{type:'memory',ic:'🃏',t:'Memory: Grundform ↔ 2. Steigerung',n:6,sub:'Finde die Paare: Grundform ↔ 2. Steigerung.',pairs:pickN(AD,20,5).map(r=>[r[0],r[2]])},
 'chat-rek':{type:'chat',ic:'💬',t:'Chat: Rekorde',partner:'Ava',sub:'Ava und du sprecht über Rekorde. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
@@ -153,11 +153,11 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
  {task:'Sag: Mount Everest ist der höchste Berg der Welt.',opts:['Mount Everest is the highest mountain in the world.','Mount Everest is highest mountain in the world.','Mount Everest is the most high mountain in the world.'],why:'the + highest.'},
  {them:'Right! And it’s much higher than Big Ben.'},
  {task:'Sag: Dein neues Handy ist besser als dein altes.',opts:['My new phone is better than my old phone.','My new phone is gooder than my old phone.','My new phone is more good than my old phone.'],why:'good → better.'},
- {them:'Nice! Is it more expensive than mine?',opts:['No, it’s cheaper than yours.','No, it’s more cheap than yours.','No, it’s cheapper than yours.'],why:'cheap → cheaper.'},
+ {them:'Nice! Is it more expensive than mine?',opts:['No, it’s cheaper than yours.','No, it’s more cheap than yours.','No, it’s cheap than yours.'],why:'cheap → cheaper.'},
  {them:'Great. Last question: who is the funniest boy in our class?',opts:['I think Josh is the funniest.','I think Josh is the most funny.','I think Josh is funniest.'],why:'funny → the funniest (y → ie).'}]}
 });
-function badC(r){const a=r[0];return [...new Set([a+'er',a.replace(/y$/,'')+'er',a+a.slice(-1)+'er','more '+a,a.replace(/e$/,'')+'er',a.replace(/y$/,'ier'),a.replace(/y$/,'yer')])].filter(x=>x!==r[1]).slice(0,2);}
-function badS(r){const a=r[0];return [...new Set(['the '+a+'est','the '+a+a.slice(-1)+'est','the most '+a,'the '+a.replace(/y$/,'')+'est','the '+a.replace(/e$/,'')+'est','the '+a.replace(/y$/,'iest')])].filter(x=>x!==r[2]).slice(0,2);}
+function badC(r){return [r[0],r[2]];}
+function badS(r){return [r[0],r[1]];}
 H.setIntro({
 _lesson:{t:'Steigerung der Adjektive',was:'Mit der <b>Steigerung</b> vergleichst du: <b>high – higher – the highest</b>.',warum:'In der Arbeit musst du Adjektive steigern, richtig schreiben und in Sätze einsetzen.',
  schritte:['kurz: -er / the -est','Schreibung: nice – nicer · big – bigger · happy – happier','lang: more / the most','unregelmäßig: good – better – the best · bad – worse – the worst'],

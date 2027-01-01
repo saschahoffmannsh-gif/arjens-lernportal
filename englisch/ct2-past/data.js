@@ -14,7 +14,7 @@ const RV=[['play','played','normal','[d]'],['walk','walked','normal','[t]'],['he
  ['like','liked','stummes -e','[t]'],['love','loved','stummes -e','[d]'],['live','lived','stummes -e','[d]'],['dance','danced','stummes -e','[t]'],['arrive','arrived','stummes -e','[d]'],['decide','decided','stummes -e','[ɪd]'],['invite','invited','stummes -e','[ɪd]'],['hope','hoped','stummes -e','[t]'],['phone','phoned','stummes -e','[d]'],['smile','smiled','stummes -e','[d]'],['organise','organised','stummes -e','[d]'],
  ['plan','planned','einfacher Konsonant','[d]'],['stop','stopped','einfacher Konsonant','[t]'],['shop','shopped','einfacher Konsonant','[t]'],['drop','dropped','einfacher Konsonant','[t]'],['hug','hugged','einfacher Konsonant','[d]'],['chat','chatted','einfacher Konsonant','[ɪd]'],
  ['try','tried','-y nach Konsonant','[d]'],['study','studied','-y nach Konsonant','[d]'],['carry','carried','-y nach Konsonant','[d]'],['cry','cried','-y nach Konsonant','[d]'],['tidy','tidied','-y nach Konsonant','[d]'],['hurry','hurried','-y nach Konsonant','[d]'],['worry','worried','-y nach Konsonant','[d]']];
-const RULES=['normal','stummes -e','einfacher Konsonant','-y nach Konsonant'];
+
 const RWHY={'normal':'einfach <b>-ed</b> anhängen','stummes -e':'stummes -e → nur <b>-d</b>','einfacher Konsonant':'kurzer Vokal + ein Konsonant → Konsonant <b>verdoppeln</b>','-y nach Konsonant':'Konsonant + y → <b>-ied</b>'};
 const rv=b=>RV.find(r=>r[0]===b);
 const IP=b=>IRR.find(r=>r[0]===b)[1];
@@ -23,14 +23,14 @@ window.CHAPTERS=[
 {id:'regel-ed',kind:'Regel',icon:'✏️',title:'Regelmäßige Verben: -ed und die Schreibregeln',sub:'play – played · like – liked · plan – planned · try – tried',lv:1,
 html:card('Grundform + -ed','✏️','<p>Das simple past hat in <b>allen Personen</b> die gleiche Form: I / you / he / she / it / we / they <b>played</b>. Regelmäßige Verben bekommen <b>-ed</b> – aber achte auf die Schreibung:</p>'+REG)+tip('Vokal + y bleibt: pl<b>ay</b> → played, st<b>ay</b> → stayed, enj<b>oy</b> → enjoyed. Nur <b>Konsonant</b> + y wird zu <b>-ied</b>: tr<b>y</b> → tried.','💡'),
 ex:[
- seg('Welche Regel gilt?',RULES,[['play','normal'],['like','stummes -e'],['plan','einfacher Konsonant'],['try','-y nach Konsonant'],['stop','einfacher Konsonant'],['dance','stummes -e']],'play → played · like → liked · plan → planned · try → tried · stop → stopped · dance → danced.',{lv:1}),
- seg('Welche Regel gilt?',RULES,[['study','-y nach Konsonant'],['stay','normal'],['arrive','stummes -e'],['shop','einfacher Konsonant'],['carry','-y nach Konsonant'],['walk','normal']],'study → studied · stay → stayed (Vokal + y!) · arrive → arrived · shop → shopped · carry → carried · walk → walked.',{lv:2}),
- mc('Welche Form ist richtig?',['planned','planed','planned’','plannd'],'✌️ plan: kurzer Vokal + ein Konsonant → <b>nn</b>: planned.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['tried','tryed','tryied','tride'],'🔁 Konsonant + y → <b>-ied</b>: tried.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['played','plaied','playd','plaid'],'Vokal + y → einfach <b>-ed</b>: played.',{lv:1,fr:true,must:true}),
- mc('Welche Form ist richtig?',['liked','likeed','likd','likked'],'🤫 stummes -e → nur <b>-d</b>: liked.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['stopped','stoped','stopt','stopd'],'✌️ stop → sto<b>pp</b>ed.',{lv:2,fr:true}),
- mc('Welche Form ist richtig?',['studied','studyed','studdied','studed'],'🔁 study → stud<b>ied</b>.',{lv:2,fr:true}),
+ seg('Welche Form passt im simple past?',[],[['Ty … chess yesterday.','played','','',['played','plays','playing','play']],['As a child, I … this book.','liked','','',['like','liked','likes','liking']],['Last week we … a trip.','planned','','',['planning','plan','planned','plans']],['I … skating yesterday.','tried','','',['try','trying','tries','tried']],['The train … here last night.','stopped','','',['stopping','stops','stopped','stop']],['The girls … at the party yesterday.','danced','','',['dance','danced','dancing','dances']]],'Alle sechs Handlungen sind vorbei. Für diese regelmäßigen Verben brauchst du die Vergangenheitsform mit -ed.',{lv:1}),
+ seg('Ergänze die Sätze im simple past.',[],[['Last year I … French.','studied','','',['study','studies','studying','studied']],['Ty … at home yesterday.','stayed','','',['stayed','stays','staying','stay']],['The bus … an hour ago.','arrived','','',['arrives','arrived','arriving','arrive']],['We … in London yesterday.','shopped','','',['shop','shops','shopped','shopping']],['She … my bag last week.','carried','','',['carry','carrying','carries','carried']],['We … to school yesterday.','walked','','',['walked','walking','walk','walks']]],'Die Zeitangaben zeigen, dass die Handlung schon vorbei ist. Die Form im simple past ist für alle Personen gleich.',{lv:2}),
+ mc('Welche Form passt im simple past? <i>We … a trip to London last week.</i>',['planned','plan','plans','planning'],'✌️ plan: kurzer Vokal + ein Konsonant → <b>nn</b>: planned.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>Yesterday Lily … fish and chips.</i>',['tried','try','tries','trying'],'🔁 Konsonant + y → <b>-ied</b>: tried.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>Ty … football yesterday.</i>',['played','plays','play','playing'],'Vokal + y → einfach <b>-ed</b>: played.',{lv:1,fr:true,must:true}),
+ mc('Welche Form passt im simple past? <i>As a child, I … this song.</i>',['liked','likes','liking','like'],'🤫 stummes -e → nur <b>-d</b>: liked.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>The bus … here an hour ago.</i>',['stopped','stops','stopping','stop'],'✌️ stop → sto<b>pp</b>ed.',{lv:2,fr:true}),
+ mc('Welche Form passt im simple past? <i>Ruby … English last night.</i>',['studied','studying','study','studies'],'🔁 study → stud<b>ied</b>.',{lv:2,fr:true}),
  ...['walk','stay','dance','shop','carry','invite','hug','enjoy','tidy','chat'].map((b,i)=>gapw('Schreibe das simple past.',`${b} → {0}`,[[rv(b)[1]]],`${b} → <b>${rv(b)[1]}</b> (${RWHY[rv(b)[2]]}).`,{lv:i<4?1:2})),
  gapw('Setze ins simple past.','Last summer the Austins {0} to London. They {1} a new flat. (move · rent)',[['moved'],['rented']],'move → moved (stummes -e) · rent → rented.',{lv:2}),
  gapw('Setze ins simple past.','Ty {0} to Thomas Tallis School on his first day and {1} for the bus home. (walk · wait)',[['walked'],['waited']],'walk → walked · wait → waited.',{lv:2}),
@@ -134,13 +134,13 @@ ex:[
 html:attn(`<ul><li><s>didn’t went</s> → ${F('didn’t go')}</li><li><s>planed</s> → ${F('planned')} · <s>tryed</s> → ${F('tried')}</li><li><s>goed, buyed, taked</s> → ${F('went, bought, took')}</li><li><s>they was</s> → ${F('they were')}</li><li><s>didn’t was</s> → ${F('wasn’t')}</li></ul>`,'Die häufigsten Fehler'),
 ex:[
  det('Finde den Fehler.','Ty [didn’t went|didn’t go] to school on Monday.','didn’t + Grundform: <b>didn’t go</b>.',{lv:2,must:true}),
- det('Finde den Fehler.','We [planed|planned] a trip to Hyde Park.','plan → pla<b>nn</b>ed.',{lv:2}),
- det('Finde den Fehler.','Lily [tryed|tried] the fish and chips.','try → tr<b>ied</b>.',{lv:2}),
+ det('Finde den Fehler.','We [plan|planned] a trip to Hyde Park yesterday.','plan → pla<b>nn</b>ed.',{lv:2}),
+ det('Finde den Fehler.','Lily [tries|tried] the fish and chips last night.','try → tr<b>ied</b>.',{lv:2}),
  det('Finde den Fehler.','Last week we [goed|went] to the London Eye.','go – <b>went</b> (unregelmäßig).',{lv:2}),
  det('Finde den Fehler.','Karam and Ruby [was|were] at the museum.','zwei Personen → <b>were</b>.',{lv:2}),
  det('Finde den Fehler.','The film [didn’t was|wasn’t] very good.','be → <b>wasn’t</b> (kein did).',{lv:2}),
  det('Finde die zwei Fehler.','Yesterday Ryan [buyed|bought] a map and [loosed|lost] it on the bus.','buy – <b>bought</b> · lose – <b>lost</b>.',{lv:3}),
- det('Finde die zwei Fehler.','Mrs Kwan [stoped|stopped] the bus and we [getted|got] off.','stop → sto<b>pp</b>ed · get – <b>got</b>.',{lv:3}),
+ det('Finde die zwei Fehler.','Mrs Kwan [stops|stopped] the bus and we [get|got] off yesterday.','stop → sto<b>pp</b>ed · get – <b>got</b>.',{lv:3}),
  det('Finde die zwei Fehler.','I [didn’t saw|didn’t see] the King, but I [seed|saw] the palace.','didn’t + <b>see</b> · see – <b>saw</b>.',{lv:3}),
  wr('Verbessere: <i>They didn’t liked the weather.</i>',B('They didn’t like the weather.'),'didn’t + Grundform <b>like</b>.',{lv:2}),
  wr('Verbessere: <i>We was very happy.</i>',B('We were very happy.'),'we → <b>were</b>.',{lv:2}),
@@ -176,7 +176,7 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
 'mem-irr1':{type:'memory',ic:'📚',t:'Verben-Memory 1',n:6,sub:'Finde die Paare: Grundform ↔ simple past. Jede Runde andere Verben.',pairs:IR.slice(0,30).map(r=>[r[0],r[1]])},
 'mem-irr2':{type:'memory',ic:'📚',t:'Verben-Memory 2',n:6,sub:'Noch mehr Verben: Grundform ↔ simple past.',pairs:IR.slice(30).map(r=>[r[0],r[1]])},
 'race-irr':{type:'race',ic:'⚡',t:'Verben-Blitz',secs:60,sub:'Grundform → simple past. Wie viele schaffst du in 60 Sekunden?',q:'simple past von …',items:IR.map(r=>{const o=[...new Set([r[0]+(/e$/.test(r[0])?'d':'ed'),r[0]])].filter(x=>x!==r[1]).slice(0,2);return {p:r[0],a:r[1],o,why:`${r[0]} – ${r[1]}`};})},
-'race-ed':{type:'race',ic:'✏️',t:'-ed-Rennen: richtig geschrieben?',secs:60,sub:'Welche simple-past-Form ist richtig geschrieben?',q:'Grundform:',items:RV.map(r=>{const b=r[0],ok=r[1];const wrong=[b+'ed',b+'d',b.replace(/y$/,'ied'),b+b.slice(-1)+'ed',b.replace(/e$/,'')+'eed'].filter(x=>x!==ok&&x!==b);return {p:b,a:ok,o:[...new Set(wrong)].slice(0,2),why:RWHY[r[2]].replace(/<[^>]+>/g,'')};})},
+'race-ed':{type:'race',ic:'✏️',t:'-ed-Rennen',secs:60,sub:'Wähle die Form im simple past.',q:'Grundform:',items:RV.map(r=>{const b=r[0],ok=r[1];const present=/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ies':b+(/(ch|sh|s|x|o)$/.test(b)?'es':'s');return {p:b,a:ok,o:[b,present],why:RWHY[r[2]].replace(/<[^>]+>/g,'')};})},
 'race-laut':{type:'race',ic:'👄',t:'Aussprache-Sortierer',secs:60,sub:'Wie klingt das -ed: [d], [t] oder [ɪd]? Tippe auf 🔊, um das Wort zu hören.',q:'Wie klingt -ed?',opts:['[d]','[t]','[ɪd]'],items:RV.map(r=>({p:r[1]+' '+H.spk(r[1]),a:r[3],say:r[1],why:r[3]==='[ɪd]'?'nach t / d → [ɪd]':r[3]==='[t]'?'nach stimmlosem Laut → [t]':'nach Vokal / stimmhaftem Laut → [d]'}))}
 });
 H.setIntro({
@@ -185,7 +185,7 @@ _lesson:{t:'simple past',was:'Mit dem <b>simple past</b> erzählst du, was <b>fr
  bsp:[['The Austins took the plane from New York.','Die Austins sind mit dem Flugzeug aus New York gekommen.','Ty'],['Ty was nervous on his first day.','Ty war an seinem ersten Tag nervös.','Ty'],['His parents didn’t go with him.','Seine Eltern sind nicht mitgegangen.','']],
  merk:'Alle Personen gleich: played · went · didn’t go. Nur be hat was / were.',
  fallen:[['He didn’t went.','He didn’t go.','Nach didn’t: Grundform.'],['They was sad.','They were sad.','mehrere → were.']]},
-'regel-ed':{rule:'normal: -ed · stummes -e: -d · kurzer Vokal + Konsonant: verdoppeln · Konsonant + y: -ied',t:'-ed und die Schreibregeln',was:'Regelmäßige Verben bekommen im simple past <b>-ed</b>.',warum:'Vier kleine Schreibregeln – in der Arbeit gibt jede falsche Schreibung einen Fehler.',
+'regel-ed':{rule:'normal: -ed · stummes -e: -d · kurzer Vokal + Konsonant: verdoppeln · Konsonant + y: -ied',t:'-ed und die Schreibregeln',was:'Regelmäßige Verben bekommen im simple past <b>-ed</b>.',warum:'Mit diesen vier Regeln erkennst du die Vergangenheitsformen leichter.',
  schritte:[[E('▶️'),'normal: play → played'],[E('🤫'),'stummes -e: like → liked'],[E('✌️'),'kurzer Vokal + ein Konsonant: plan → planned'],[E('🔁'),'Konsonant + y: try → tried']],
  bsp:[['We played football.','Wir haben Fußball gespielt.','Karam'],['Lily planned a party.','Lily hat eine Party geplant.','Lily'],['Ty tried fish and chips.','Ty hat Fish and Chips probiert.','Ty']],merk:'play – played · like – liked · plan – planned · try – tried',
  fallen:[['playied','played','Vokal + y → einfach -ed.'],['planed','planned','Konsonant verdoppeln.']]},

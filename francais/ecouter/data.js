@@ -75,7 +75,7 @@ ex:[
  mc('Hör zu: Frage oder Aussage?',['Frage','Aussage'],'Die Stimme geht am Ende hoch ↗ – das ist eine Frage: «Tu es nouveau?»',{au:[['Clara','Tu es nouveau?']]}),
  mc('Hör zu: Frage oder Aussage?',['Aussage','Frage'],'«Il est de Berlin.» – die Stimme geht am Ende nach unten: Aussage.',{au:[['Théo','Il est de Berlin.']]}),
  mc('Welches Signalwort zeigt: Jetzt werden Sachen in einem Zimmer aufgezählt?',['il y a','je suis de','au revoir','c’est qui?'],'il y a = es gibt.',{fr:true}),
- mc('Hör zu: Wie schreibt man den Namen?',['Karim','Carim','Karime','Carime'],'«Karim, avec un K.»',{au:[['Karim','Je m’appelle Karim. Karim, avec un K.']]}),
+ mc('Hör zu: Wer stellt sich vor?',['Karim','Théo','Lucas','Noah'],'«Karim, avec un K.»',{au:[['Karim','Je m’appelle Karim. Karim, avec un K.']]}),
 ]},
 {id:'hoergym',kind:'Hör-Gym',icon:'💪',title:'Hör-Gym: genau hinhören',sub:'le/la/les, un/une, il/ils, nous/vous',lv:1,
 html:hoer(`<table class="t"><tr><th>Das hörst du</th><th>Beispiel</th></tr><tr><td>[lə] / [la] / [le]</td><td>${F('le lit')} ${F('la lampe')} ${F('les lits')}</td></tr><tr><td>[œ̃] / [yn]</td><td>${F('un lit')} ${F('une table')}</td></tr><tr><td>[ilɛ] / [ɛlɛ]</td><td>${F('il est')} ${F('elle est')}</td></tr><tr><td>[ilsɔ̃] / [ɛlsɔ̃]</td><td>${F('ils sont')} ${F('elles sont')}</td></tr><tr><td>[z] bei Liaison</td><td>${F('ils‿écoutent')} ${F('les‿armoires')}</td></tr></table>`,'Kleine Wörter – großer Unterschied'),
@@ -101,7 +101,7 @@ ex:[
  mul('Was macht Samira zu Hause? Tippe alle 3 an.',[['Sie redet mit Yasmine.',1],['Sie hört CDs.',1],['Sie schaut Fotos an.',1],['Sie schaut Comics an.',0],['Sie ruft Clara an.',0],['Sie spielt Gitarre.',0]],'«je parle avec Yasmine, j’écoute des CD et je regarde des photos.»',{au:T('samira')}),
  mul('Was gibt es in Samiras Zimmer? Tippe alles an, was du hörst.',[['un lit',1],['une étagère',1],['des figurines',1],['un hamac',0],['une guitare',0],['des posters',0]],'«il y a un lit, une étagère et des figurines.»',{au:T('samira')}),
  tf('Vrai ou faux?',[['Samira est de Strasbourg.',false],['Elle est en sixième B.',true],['Madame Fournier est très cool.',true],['Samira et Jade sont ensemble dans la classe.',true],['On écrit Samira avec un Z.',false]],'Samira ist aus <b>Berlin</b> und schreibt sich mit <b>S</b>.',{au:T('samira')}),
- mc('Wie schreibt man den Namen?',['Samira','Zamira','Sammira','Samirah'],'«Samira, avec un S.»',{au:[['Samira','Je m’appelle Samira. Samira, avec un S.']]}),
+ mc('Wer stellt sich vor?',['Samira','Clara','Yasmine','Jade'],'«Samira, avec un S.»',{au:[['Samira','Je m’appelle Samira. Samira, avec un S.']]}),
  mc('Was fragt Samira am Ende?',['Wie heißt du?','Woher kommst du?','Was gibt es in deinem Zimmer?','Wie geht’s?'],'«Et toi? Tu t’appelles comment?»',{au:T('samira')}),
 ]},
 {id:'zimmer',kind:'Hörtext 2',icon:'🛏️',title:'Karims Zimmer',sub:'Hören und im Bild markieren',lv:2,
@@ -127,7 +127,7 @@ ex:[
  mc('Was bedeutet «Je ne sais pas.»?',['Ich weiß es nicht.','Ich bin nicht da.','Ich heiße nicht so.','Ich verstehe nicht.'],'Je ne sais pas. = Ich weiß es nicht.',{say:[['Théo','Je ne sais pas.']]}),
 ]},
 {id:'diktat',kind:'Diktat',icon:'✏️',title:'Lückendiktat',sub:'Hören und richtig schreiben – mit Akzenten und Endungen',lv:2,
-html:tip('Bei einem Diktat zählt jeder Buchstabe. <b>Endungen</b> hört man oft nicht (ils regard<b>ent</b>) – überlege, <b>wer</b> etwas tut. Und: Akzente! Bei diesen Aufgaben zählen Akzente mit.','✏️')
+html:tip('<b>Endungen</b> hört man oft nicht (ils regard<b>ent</b>) – überlege, <b>wer</b> etwas tut. Akzente kosten hier keine Punkte.','✏️')
  +hoer(`<p>Hör jeden Satz so oft du willst. Schreibe erst, was du sicher hörst, dann prüfe die Grammatik:</p><ul><li>Wer? → Endung (je regarde, nous regardons, ils regardent)</li><li>Welches Nomen? → Artikel (le/la/les, un/une/des)</li></ul>`),
 ex:[
  gapw('Hör zu und ergänze.','Voilà {0} classe de sixième B. Les élèves {1} dans la classe.',[['la'],['sont']],'la classe · les élèves sont.',{au:'Voilà la classe de sixième B. Les élèves sont dans la classe.',strict:true}),
@@ -266,7 +266,7 @@ pausenhof:{rule:"Wer spricht? Was sagt die Person über sich: Name, Herkunft (je
  fallen:['on est = wir sind.'],
  check:['Lesen.','Hören.','Antworten.']},
 diktat:{rule:"Was man nicht hört, muss man denken: Endungen (-e, -es, -ent), Plural-s und Akzente.",t:'Lückendiktat',
- was:'Du hörst Sätze und schreibst die fehlenden Wörter. Hier zählt jeder Buchstabe – auch Akzente und stumme Endungen.',
+ was:'Du hörst Sätze und schreibst die fehlenden Wörter. Achte vor allem auf die stummen Verbendungen.',
  schritte:['Satz hören und mitlesen.','Erst schreiben, was du sicher hörst.','Dann überlegen: Wer tut es? → Endung (-e, -es, -ent …). Akzente prüfen.'],
  bsp:[['Ils regardent des photos.','Sie schauen Fotos an. (-ent hört man nicht!)'],['Nous écoutons un CD.','Wir hören eine CD.'],['Elle est de Strasbourg.','Sie ist aus Straßburg.']],
  merk:'Was man nicht hört, muss man denken: Endung und Akzente.',
