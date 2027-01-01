@@ -58,7 +58,7 @@ ex:[
 ]},
 /* 4 */
 {id:'buchstaben',kind:'Training',icon:'🔤',title:'Buchstabensalat – wie im Buch',sub:'Bringe die Buchstaben in die richtige Reihenfolge und schreibe le, la oder l’ dazu',lv:2,keepOrder:true,
-html:tip('Wie im Buch (Unité 3, Volet 1, Aufgabe 1): Ordne die Buchstaben und schreibe das Wort <b>mit</b> bestimmtem Artikel. Die Akzente zählen mit!','🔤'),
+html:tip('Wie im Buch (Unité 3, Volet 1, Aufgabe 1): Ordne die Buchstaben und schreibe das Wort <b>mit</b> bestimmtem Artikel. Akzente kosten hier keine Punkte.','🔤'),
 ex:[
  ...[['èrme','la mère'],['rèep','le père'],['osinuc','le cousin'],['drang-erèp','le grand-père'],['lifle','la fille'],['sifl','le fils'],['rusœ','la sœur'],['conle','l’oncle'],['grnad-emrè','la grand-mère'],['netat','la tante'],['isonuce','la cousine'],['rèref','le frère']].map(([s,a],i)=>
    wr(`Buchstabensalat ${i+1}: <b class="fr">${s}</b>`,[a],`${s} → <b>${a}</b>.`,{lv:2,ph:'mit le, la oder l’ …',strict:true})),
@@ -131,7 +131,7 @@ _lesson:{t:'Wortschatz: Famille & École',
 familie:{rule:'Familienwörter mit Artikel: la mère, le père, les parents, le frère, la sœur, le fils, la fille, l’oncle, la tante, le cousin, la cousine, le grand-père, la grand-mère, l’arrière-grand-mère',t:'Die Familie',was:'Alle Familienwörter.',schritte:['Anhören.','Mit Artikel lernen.','Schreiben.'],merk:'la sœur ≠ la fille'},
 schule:{rule:'Schulwörter: l’école, la classe, la cour, la récré, le professeur, le surveillant, l’élève, l’ami(e), la rentrée',t:'Die Schule',was:'Die Wörter aus Unité 1.',schritte:['Anhören.','Mit Artikel lernen.'],merk:'la cour = Hof · la récré = Pause'},
 beziehungen:{rule:'X de mon/ma … = … : Le père de mon père, c’est mon grand-père.',t:'Familienrätsel',was:'Wer ist wer in der Familie?',schritte:['Rätsel lesen.','Im Kopf den Stammbaum malen.','Antwort mit mon/ma/mes.'],merk:'de = von'},
-buchstaben:{rule:'Buchstaben ordnen + Artikel: èrme → la mère',t:'Buchstabensalat',was:'Wie im Buch.',schritte:['Buchstaben ordnen.','Artikel dazu.','Akzente prüfen.'],merk:'Akzente zählen!'},
+buchstaben:{rule:'Buchstaben ordnen + Artikel: èrme → la mère',t:'Buchstabensalat',was:'Wie im Buch.',schritte:['Buchstaben ordnen.','Artikel dazu.','Akzente prüfen.'],merk:'Denk an den Artikel.'},
 memory:{rule:'Paare finden: Französisch ↔ Deutsch',t:'Memory',was:'Memory mit Familien- und Schulwörtern.',schritte:['Karten aufdecken.','Paare finden.'],merk:'Wenige Züge = viele Punkte.'},
 stammbaum:{rule:'Stammbaum: mon/ma (Arjen spricht) · son/sa (Léa spricht über Arjen)',t:'Stammbaum',was:'Beschrifte die Stammbäume.',schritte:['Wort antippen.','Person antippen.','Prüfen.'],merk:'mon arrière-grand-mère'},
 fehler:{rule:'Nicht verwechseln: sœur/fille · fils/fille · cour/récré · cousin/cousine',t:'Fehlerdetektiv',was:'Verwechselte Wörter finden.',schritte:['Lesen.','Fehler antippen.'],merk:'Schwester = la sœur'}

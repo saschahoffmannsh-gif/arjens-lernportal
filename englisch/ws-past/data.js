@@ -1,7 +1,7 @@
 /* Lektion: simple past – Aussagen: -ed-Schreibung, unregelmäßige Verben, Signalwörter, Erzählen (Klassenarbeit-Vorbereitung, Dez 2026) */
 const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
 const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
-const {tf,tap}=GX;const B=BX;const {badEd,s3,ing,ed,TQ,tapw,pickN,pron,is3,cap,PAST}=WS;
+const {tf,tap}=GX;const B=BX;const {s3,ing,ed,TQ,tapw,pickN,pron,is3,cap,PAST}=WS;
 const E=e=>`<span class="big-ic">${e}</span>`;
 window.LESSON={slug:'ws-past',title:'simple past: Aussagen & unregelmäßige Verben',kicker:'Klassenarbeit-Vorbereitung · Vergangenheit',fr:'played · studied · stopped · went · flew · had · quit · took',icon:'⏪',color:'#b45309',testN:8,
  intro:'Das <b>simple past</b> erzählt, was <b>früher passiert</b> und <b>vorbei</b> ist (<i>Last summer we flew to Spain.</i>). Du übst die <b>-ed-Endung und ihre Schreibregeln</b>, die wichtigsten <b>unregelmäßigen Verben</b> (go – went, fly – flew, have – had, quit – quit …), <b>Signalwörter</b> wie <i>yesterday</i> und <i>ago</i> und das <b>Erzählen</b> kleiner Geschichten.'};
@@ -20,12 +20,12 @@ window.CHAPTERS=[
 html:card('Im simple past bleibt das Verb für alle Personen gleich','✏️','<p>I / you / he / she / it / we / they <b>played</b> – kein -s, keine Extra-Form. Regelmäßige Verben bekommen <b>-ed</b>, mit vier Schreibregeln:</p>'+TQ([['normal','+ <b>ed</b>','walk – walked · play – played · watch – watched · visit – visited'],['stummes -e','+ <b>d</b>','like – liked · love – loved · dance – danced · arrive – arrived'],['kurzer Vokal + 1 Konsonant','Konsonant <b>verdoppeln</b>','plan – planned · stop – stopped · shop – shopped · hug – hugged'],['Konsonant + y','y → <b>ied</b>','try – tried · study – studied · carry – carried · cry – cried']],['Regel','Was passiert?','Beispiele']))
  +tip('Vokal + y bleibt: pl<b>ay</b> → played · st<b>ay</b> → stayed · enj<b>oy</b> → enjoyed.','💡'),
 ex:[
- seg('Welche Regel gilt?',['+ ed','+ d','verdoppeln','y → ied'],[['walk','+ ed'],['like','+ d'],['plan','verdoppeln'],['try','y → ied'],['stop','verdoppeln'],['dance','+ d'],['study','y → ied'],['stay','+ ed']],'walk → walked · like → liked · plan → planned · try → tried · stay → stayed (Vokal + y!).',{lv:1}),
- mc('Welche Form ist richtig?',['stopped','stoped','stopt','stopd'],'stop → sto<b>pp</b>ed.',{lv:1,fr:true,must:true}),
- mc('Welche Form ist richtig?',['studied','studyed','studdied','studed'],'study → stud<b>ied</b>.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['played','plaied','playd','plaid'],'Vokal + y → <b>played</b>.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['danced','danceed','dancd','dancced'],'stummes -e → nur <b>-d</b>.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['carried','caryed','carryed','carred'],'carry → carr<b>ied</b>.',{lv:2,fr:true}),
+ seg('Wähle die Form für einen Satz über gestern.',[],[['We … home.','walked','','',['walked','walk','walks','walking']],['Ty … the film.','liked','','',['like','liked','liking','likes']],['Lily … a party.','planned','','',['plans','planning','planned','plan']],['She … the soup.','tried','','',['tries','try','trying','tried']],['The car … suddenly.','stopped','','',['stop','stopping','stopped','stops']],['They … together.','danced','','',['dance','danced','dancing','dances']],['I … for my test.','studied','','',['studies','studying','study','studied']],['We … at home.','stayed','','',['stayed','stays','staying','stay']]],'Gestern liegt in der Vergangenheit. Hier brauchst du das simple past, auch bei he und she.',{lv:1}),
+ mc('Welche Form passt im simple past? <i>Our train … twice yesterday.</i>',['stopped','stops','stopping','stop'],'stop → sto<b>pp</b>ed.',{lv:1,fr:true,must:true}),
+ mc('Welche Form passt im simple past? <i>We … for the test last night.</i>',['studied','studying','study','studies'],'study → stud<b>ied</b>.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>They … chess after school yesterday.</i>',['played','plays','play','playing'],'Vokal + y → <b>played</b>.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>Lily … at the party last night.</i>',['danced','dance','dancing','dances'],'stummes -e → nur <b>-d</b>.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>Ty … the bags home yesterday.</i>',['carried','carries','carry','carrying'],'carry → carr<b>ied</b>.',{lv:2,fr:true}),
  ...RV.slice(0,16).map((v,i)=>gapw('Schreibe das simple past.',`${v} → {0}`,[[ed(v)]],RW(v),{lv:i<6?1:2,must:i===0})),
  gapw('Setze ins simple past.','Yesterday Ty {0} (watch) a film, and Lily {1} (visit) her gran. (watch · visit)',[['watched'],['visited']],'watch → watched · visit → visited.',{lv:1}),
  gapw('Setze ins simple past.','We {0} (stop) at the shop and {1} (buy) some water. Then we {2} (hurry) home.',[['stopped'],['bought'],['hurried']],'stop → stopped · buy → bought (unregelmäßig!) · hurry → hurried.',{lv:3}),
@@ -55,9 +55,9 @@ html:card('So gehst du vor','🔎','<ol><li><b>Signalwort suchen</b> (yesterday,
 ex:[
  seg('Regelmäßig oder unregelmäßig?',['regelmäßig','unregelmäßig'],[['watch → watched','regelmäßig'],['go → went','unregelmäßig'],['play → played','regelmäßig'],['take → took','unregelmäßig'],['study → studied','regelmäßig'],['buy → bought','unregelmäßig'],['quit → quit','unregelmäßig'],['stop → stopped','regelmäßig']],'regelmäßig = -ed · unregelmäßig = eigene Form.',{lv:1}),
  seg('Regelmäßig oder unregelmäßig?',['regelmäßig','unregelmäßig'],[['visit','regelmäßig'],['find','unregelmäßig'],['try','regelmäßig'],['win','unregelmäßig'],['dance','regelmäßig'],['hear','unregelmäßig'],['carry','regelmäßig'],['forget','unregelmäßig']],'visit / try / dance / carry → -ed · find / win / hear / forget → eigene Form.',{lv:2}),
- ...[['see','Yesterday Ty {0} a fox in the garden.'],['visit','Yesterday Lily {0} her gran.'],['break','Yesterday Josh {0} his phone.'],['plan','Last week we {0} a party.'],['know','Yesterday I {0} the answer.'],['study','Last night Ruby {0} for the test.'],['tell','Mr Eaton {0} us a story yesterday.'],['stay','We {0} at home last Sunday.']].map((x,i)=>{const v=x[0];const o=PAST[v]?[ed(v),v,v+'ed']:[ed(v),...badEd(v).slice(0,2)];return gap(`Wähle die richtige Form von „${v}“.`,x[1],[o.filter((q,j,a)=>a.indexOf(q)===j)],`${v} → <b>${ed(v)}</b>.`,{lv:2});}),
- mul('Welche Formen sind <b>richtig</b> geschrieben?',[['went',1],['goed',0],['took',1],['taked',0],['played',1],['plaied',0]],'went · took · played.',{lv:2}),
- mul('Welche Formen sind <b>richtig</b> geschrieben?',[['bought',1],['buyed',0],['studied',1],['studyed',0],['stopped',1],['stoped',0]],'bought · studied · stopped.',{lv:3}),
+ ...[['see','Yesterday Ty {0} a fox in the garden.'],['visit','Yesterday Lily {0} her gran.'],['break','Yesterday Josh {0} his phone.'],['plan','Last week we {0} a party.'],['know','Yesterday I {0} the answer.'],['study','Last night Ruby {0} for the test.'],['tell','Mr Eaton {0} us a story yesterday.'],['stay','We {0} at home last Sunday.']].map((x,i)=>{const v=x[0];const o=PAST[v]?[ed(v),v,v+'ed']:[ed(v),v,ing(v)];return gap(`Wähle die richtige Form von „${v}“.`,x[1],[o.filter((q,j,a)=>a.indexOf(q)===j)],`${v} → <b>${ed(v)}</b>.`,{lv:2});}),
+ mul('Welche Formen stehen im <b>simple past</b>?',[['went',1],['goes',0],['took',1],['taking',0],['played',1],['play',0]],'went · took · played.',{lv:2}),
+ mul('Welche Formen stehen im <b>simple past</b>?',[['bought',1],['buying',0],['studied',1],['studies',0],['stopped',1],['stop',0]],'bought · studied · stopped.',{lv:3}),
 ]},
 {id:'signal',kind:'Regel',icon:'🔔',title:'Signalwörter & Zeitangaben',sub:'yesterday · last week · two days ago · in 2019',lv:2,
 html:card('Diese Wörter zeigen das simple past','🔔',TQ([['yesterday, yesterday morning','gestern'],['last night / week / month / year / summer','letzte Nacht / Woche …'],['two days / an hour / a year ago','vor zwei Tagen / einer Stunde …'],['in 2019 · on Monday · at six o’clock (vergangen)','Jahreszahl, Wochentag, Uhrzeit in der Vergangenheit'],['when I was five','als ich fünf war']],['Englisch','Deutsch']))
@@ -96,8 +96,8 @@ html:attn(`<ul><li><s>I goed to school.</s> → ${F('I went to school.')}</li><l
 ex:[
  det('Finde den Fehler.','Last night I [goed|went] to the cinema.','go → went.',{lv:1,must:true}),
  det('Finde den Fehler.','Lily [taked|took] a photo.','take → took.',{lv:1}),
- det('Finde den Fehler.','He [studyed|studied] for the test.','study → studied.',{lv:1}),
- det('Finde den Fehler.','We [planed|planned] a party.','plan → planned.',{lv:2}),
+ det('Finde den Fehler.','He [studies|studied] for the test last night.','study → studied.',{lv:1}),
+ det('Finde den Fehler.','We [plan|planned] a party last week.','plan → planned.',{lv:2}),
  det('Finde den Fehler.','The bird [flied|flew] over the house.','fly → flew.',{lv:2}),
  det('Finde den Fehler.','Yesterday I [have seen|saw] a fox.','yesterday → simple past.',{lv:2}),
  det('Finde den Fehler.','My uncle [quitted|quit] his job.','quit – quit – quit.',{lv:3}),
@@ -133,13 +133,13 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
 'mem-i1':{type:'memory',ic:'📚',t:'Verben-Memory 1',n:6,sub:'Finde die Paare: Grundform ↔ simple past.',pairs:IRV.slice(0,24).filter(v=>v!==PAST[v]).map(v=>[v,PAST[v]])},
 'mem-i2':{type:'memory',ic:'📚',t:'Verben-Memory 2',n:6,sub:'Noch mehr Verben: Grundform ↔ simple past.',pairs:IRV.slice(24).filter(v=>v!==PAST[v]).map(v=>[v,PAST[v]])},
 'race-i':{type:'race',ic:'⚡',t:'Verben-Blitz',secs:60,sub:'Grundform → simple past. Wie viele schaffst du in 60 Sekunden?',q:'simple past von …',items:IRV.map(v=>({p:v,a:PAST[v],o:wrongIrr(v).slice(0,2),why:`${v} – ${PAST[v]}`,say:PAST[v]}))},
-'race-r':{type:'race',ic:'✏️',t:'-ed-Rennen: richtig geschrieben?',secs:60,sub:'Welche simple-past-Form ist richtig geschrieben?',q:'Grundform:',items:RVG.map(v=>({p:v,a:ed(v),o:badEd(v).slice(0,2),why:RW(v).replace(/<[^>]+>/g,''),say:ed(v)}))},
+'race-r':{type:'race',ic:'✏️',t:'-ed-Rennen',secs:60,sub:'Wähle die Form im simple past.',q:'Grundform:',items:RVG.map(v=>({p:v,a:ed(v),o:[v,s3(v)],why:RW(v).replace(/<[^>]+>/g,''),say:ed(v)}))},
 'race-ri':{type:'race',ic:'🔎',t:'Regelmäßig oder unregelmäßig?',secs:60,sub:'Hat das Verb im simple past -ed oder eine eigene Form?',q:'Wähle:',opts:['regelmäßig','unregelmäßig'],items:[...RV.slice(0,12).map(v=>({p:`${v} → ${ed(v)}`,a:'regelmäßig',why:'-ed'})),...IRV.slice(0,12).map(v=>({p:`${v} → ${PAST[v]}`,a:'unregelmäßig',why:'eigene Form'}))]},
 'chat-wk':{type:'chat',ic:'💬',t:'Chat: Wie war dein Wochenende?',partner:'Lily',sub:'Lily fragt dich nach dem Wochenende. Wähle immer die richtige Antwort oder Frage. Gezählt wird der <b>erste</b> Versuch.',steps:[
  {them:'Hi! What did you do on Saturday?',opts:['I went to the cinema.','I goed to the cinema.','I go to the cinema yesterday.'],why:'Saturday war vorbei → <b>went</b>.'},
  {them:'Cool! What did you see?'},
  {them:'And then?',opts:['We bought some popcorn and ate it in the film.','We buyed some popcorn and ate it in the film.','We bought some popcorn and eated it in the film.'],why:'buy → bought · eat → ate.'},
- {task:'Sag Lily, dass du Samstag deine Tante besucht hast.',opts:['I visited my aunt on Saturday.','I visitted my aunt on Saturday.','I visit my aunt on Saturday.'],why:'visit → visited (kein Verdoppeln).'},
+ {task:'Sag Lily, dass du Samstag deine Tante besucht hast.',opts:['I visited my aunt on Saturday.','I am visiting my aunt on Saturday.','I visit my aunt on Saturday.'],why:'Der Besuch ist vorbei. Du brauchst das simple past von visit, also visited.'},
  {them:'Nice! I stayed at home and watched TV.'},
  {task:'Sag Lily, dass du am Sonntag mit dem Fahrrad gefahren bist.',opts:['I rode my bike on Sunday.','I ridden my bike on Sunday.','I rided my bike on Sunday.'],why:'ride → rode.'},
  {them:'Wow! Did you take any photos?',opts:['Yes, I took lots of photos.','Yes, I taked lots of photos.','Yes, I did take lots of photo.'],why:'take → took.'}]}

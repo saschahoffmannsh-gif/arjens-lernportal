@@ -4,7 +4,7 @@
 (function(W){
 'use strict';
 const H=W.H,V=W.V,esc=W.esc,strip=W.strip;
-W.LANG={name:'Englisch',tts:'en-GB',acc:[],accHint:'Kurzformen mit Apostroph schreiben: I’m, isn’t, aren’t.',
+W.LANG={name:'Englisch',tts:'en-GB',acc:[],
  orderTip:'Im englischen Aussagesatz steht immer <b>Subjekt</b> → <b>Prädikat</b> → <b>Objekt</b> → <b>Ort</b> → <b>Zeit</b> – auch im Nebensatz.',
  praise:['Great!','Well done!','Super, richtig!','Excellent!','Brilliant!','Genau!','Perfect!'],
  end:['Excellent! Das sitzt!','Well done! Schon richtig gut.','Not bad! Noch ein bisschen üben.','Keep going! Schau dir die Kapitel noch einmal an.'],

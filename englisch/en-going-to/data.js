@@ -45,7 +45,7 @@ ex:[
 html:card('Lang – kurz – verneint','✂️',GV.beTab()+'<p class="legend">Bei Namen geht die Kurzform auch: <b>Dad’s</b> going to … = Dad is going to … · verneint auch: he’s not, you’re not.</p>'),
 ex:[
  mt('Verbinde Langform und Kurzform.',[['I am','I’m'],['you are','you’re'],['she is','she’s'],['we are','we’re'],['it is not','it isn’t']],'✂️ Der Apostroph ’ steht dort, wo ein Buchstabe weggefallen ist.',{lv:1}),
- mc('Welche Kurzform ist richtig? <b>They are going to …</b>',['They’re going to …','Their going to …','They’s going to …','Theyre going to …'],'✂️ they are → <b>they’re</b> – Apostroph statt a.',{lv:1}),
+ mc('Welche Kurzform ist richtig? <b>They are going to …</b>',['They’re going to …','Their going to …','They’s going to …','We’re going to …'],'✂️ they are → <b>they’re</b> – Apostroph statt a.',{lv:1}),
  mc('Verneine: <b>I am going to cry.</b>',['I’m not going to cry.','I amn’t going to cry.','I don’t going to cry.','I’m going not to cry.'],'🙋 I am not → <b>I’m not</b> – not steht direkt nach am.',{lv:1,fr:true}),
  mc('Wie verneinst du? <b>Noah doesn’t help.</b> → mit going to',['Noah isn’t going to help.','Noah doesn’t going to help.','Noah isn’t going to helps.','Noah not going to help.'],'🚫 doesn’t fällt weg. Verneint wird mit <b>isn’t</b>: Noah isn’t going to help.',{lv:2,fr:true}),
  wr('Schreibe den Satz mit going to – <b>Kurzform</b>: <i>I play football.</i>',B('I’m going to play football.'),'✂️ I’m + going to + play football.',{lv:2,ph:'I’m going to …'}),
@@ -107,7 +107,7 @@ ex:[
  gap('Wähle.','Ruby and Jack {0} going to paint the fence.',[['are','is','am']],'👥 Ruby and Jack = they → <b>are</b>.',{lv:1}),
  gap('Wähle.','Look! The baby {0} going to cry.',[['is','are','am']],'👶 the baby = it / he / she (eins) → <b>is</b>.',{lv:1}),
  mc('Welcher Satz ist richtig?',['We’re going to go to the zoo.','We’re going to the zoo to go.','We going to go to the zoo.','We’re going to goes to the zoo.'],'🚶 We’re + going to + <b>go</b> to the zoo.',{fr:true,lv:1}),
- mc('Was ist die Kurzform von <b>he is not</b>?',['he isn’t','he aren’t','he doesn’t','he’sn’t'],'✂️ Die Schere schneidet das o weg: is not → <b>isn’t</b>. Der Apostroph ’ steht da, wo das o war.',{lv:1}),
+ mc('Was ist die Kurzform von <b>he is not</b>?',['he isn’t','he aren’t','he doesn’t','he wasn’t'],'✂️ Die Schere schneidet das o weg: is not → <b>isn’t</b>. Der Apostroph ’ steht da, wo das o war.',{lv:1}),
  seg('Kurzantwort: Was passt?',[],[['Are you going to dance? – No, …','I’m not','','',['I’m not','I amn’t','I don’t']],['Is Dad going to cook? – Yes, …','he is','','',['he is','he’s','he does']]],'✋ Hilfsverb aus der Frage · Yes, he is. (lang) · No, I’m not.',{lv:1}),
  seg('A (Plan) oder B (Anzeichen)?',['A Plan','B Anzeichen'],[['Watch out! The ball is going to hit the window.','B Anzeichen'],['I’m going to learn French next year.','A Plan'],['Ben is going to sell his old bike.','A Plan']],'🗓️ vorgenommen → A · 👀 man sieht es schon → B.',{lv:1}),
  mc('Was passt? <b>She’s going to … help you.</b> (können)',['be able to','can','could','able to'],'💪 können nach going to → <b>be able to</b>.',{lv:1}),

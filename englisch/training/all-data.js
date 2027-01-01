@@ -49,7 +49,7 @@ ex:[
 html:card('Lang – kurz – verneint','✂️',GV.beTab()+'<p class="legend">Bei Namen geht die Kurzform auch: <b>Dad’s</b> going to … = Dad is going to … · verneint auch: he’s not, you’re not.</p>'),
 ex:[
  mt('Verbinde Langform und Kurzform.',[['I am','I’m'],['you are','you’re'],['she is','she’s'],['we are','we’re'],['it is not','it isn’t']],'✂️ Der Apostroph ’ steht dort, wo ein Buchstabe weggefallen ist.',{lv:1}),
- mc('Welche Kurzform ist richtig? <b>They are going to …</b>',['They’re going to …','Their going to …','They’s going to …','Theyre going to …'],'✂️ they are → <b>they’re</b> – Apostroph statt a.',{lv:1}),
+ mc('Welche Kurzform ist richtig? <b>They are going to …</b>',['They’re going to …','Their going to …','They’s going to …','We’re going to …'],'✂️ they are → <b>they’re</b> – Apostroph statt a.',{lv:1}),
  mc('Verneine: <b>I am going to cry.</b>',['I’m not going to cry.','I amn’t going to cry.','I don’t going to cry.','I’m going not to cry.'],'🙋 I am not → <b>I’m not</b> – not steht direkt nach am.',{lv:1,fr:true}),
  mc('Wie verneinst du? <b>Noah doesn’t help.</b> → mit going to',['Noah isn’t going to help.','Noah doesn’t going to help.','Noah isn’t going to helps.','Noah not going to help.'],'🚫 doesn’t fällt weg. Verneint wird mit <b>isn’t</b>: Noah isn’t going to help.',{lv:2,fr:true}),
  wr('Schreibe den Satz mit going to – <b>Kurzform</b>: <i>I play football.</i>',B('I’m going to play football.'),'✂️ I’m + going to + play football.',{lv:2,ph:'I’m going to …'}),
@@ -111,7 +111,7 @@ ex:[
  gap('Wähle.','Ruby and Jack {0} going to paint the fence.',[['are','is','am']],'👥 Ruby and Jack = they → <b>are</b>.',{lv:1}),
  gap('Wähle.','Look! The baby {0} going to cry.',[['is','are','am']],'👶 the baby = it / he / she (eins) → <b>is</b>.',{lv:1}),
  mc('Welcher Satz ist richtig?',['We’re going to go to the zoo.','We’re going to the zoo to go.','We going to go to the zoo.','We’re going to goes to the zoo.'],'🚶 We’re + going to + <b>go</b> to the zoo.',{fr:true,lv:1}),
- mc('Was ist die Kurzform von <b>he is not</b>?',['he isn’t','he aren’t','he doesn’t','he’sn’t'],'✂️ Die Schere schneidet das o weg: is not → <b>isn’t</b>. Der Apostroph ’ steht da, wo das o war.',{lv:1}),
+ mc('Was ist die Kurzform von <b>he is not</b>?',['he isn’t','he aren’t','he doesn’t','he wasn’t'],'✂️ Die Schere schneidet das o weg: is not → <b>isn’t</b>. Der Apostroph ’ steht da, wo das o war.',{lv:1}),
  seg('Kurzantwort: Was passt?',[],[['Are you going to dance? – No, …','I’m not','','',['I’m not','I amn’t','I don’t']],['Is Dad going to cook? – Yes, …','he is','','',['he is','he’s','he does']]],'✋ Hilfsverb aus der Frage · Yes, he is. (lang) · No, I’m not.',{lv:1}),
  seg('A (Plan) oder B (Anzeichen)?',['A Plan','B Anzeichen'],[['Watch out! The ball is going to hit the window.','B Anzeichen'],['I’m going to learn French next year.','A Plan'],['Ben is going to sell his old bike.','A Plan']],'🗓️ vorgenommen → A · 👀 man sieht es schon → B.',{lv:1}),
  mc('Was passt? <b>She’s going to … help you.</b> (können)',['be able to','can','could','able to'],'💪 können nach going to → <b>be able to</b>.',{lv:1}),
@@ -695,16 +695,16 @@ ex:[
 ]},
 /* 5 – Buchstabensalat & Schreiben */
 {id:'buchstaben',kind:'Rechtschreibung',icon:'🔤',title:'Richtig schreiben',sub:'Buchstabensalat · Wörter mit Tücken',lv:2,
-html:tip('In der Arbeit zählt die <b>Rechtschreibung</b>. Achte auf: <b>beautiful</b> (b-e-a-u), <b>Thames</b> (mit h, gesprochen „Tems“), <b>souvenir</b>, <b>expensive</b>, <b>interesting</b>, <b>weather</b> (Wetter) ≠ <b>whether</b>.','🔤')+reveal('🧠 Merktricks',`<ul><li><b>beautiful</b>: <b>B</b>ig <b>E</b>lephants <b>A</b>re <b>U</b>gly → b-e-a-u + tiful</li><li><b>Thames</b>: man spricht „Tems“, schreibt aber T-h-a-m-e-s</li><li><b>Wednesday</b>: „Wed-nes-day“ denken</li><li><b>interesting</b>: inter + est + ing</li></ul>`),
+html:tip('Hier zählen die Bedeutungen. Die richtige Schreibweise kannst du nebenbei üben. Achte auf: <b>beautiful</b> (b-e-a-u), <b>Thames</b> (mit h, gesprochen „Tems“), <b>souvenir</b>, <b>expensive</b>, <b>interesting</b>, <b>weather</b> (Wetter) ≠ <b>whether</b>.','🔤')+reveal('🧠 Merktricks',`<ul><li><b>beautiful</b>: <b>B</b>ig <b>E</b>lephants <b>A</b>re <b>U</b>gly → b-e-a-u + tiful</li><li><b>Thames</b>: man spricht „Tems“, schreibt aber T-h-a-m-e-s</li><li><b>Wednesday</b>: „Wed-nes-day“ denken</li><li><b>interesting</b>: inter + est + ing</li></ul>`),
 ex:[
  ord('Buchstabensalat: Bilde das Wort (schön).',['b','e','a','u','t','i','f','u','l'],'b-e-a-u-t-i-f-u-l.',[],{lv:2}),
  ord('Buchstabensalat: Bilde das Wort (Brücke).',['b','r','i','d','g','e'],'b-r-i-d-g-e.',[],{lv:1}),
  ord('Buchstabensalat: Bilde das Wort (Themse).',['T','h','a','m','e','s'],'T-h-a-m-e-s – gesprochen „Tems“.',[],{lv:2}),
  ord('Buchstabensalat: Bilde das Wort (Andenken).',['s','o','u','v','e','n','i','r'],'s-o-u-v-e-n-i-r.',[],{lv:2}),
  ord('Buchstabensalat: Bilde das Wort (Wetter).',['w','e','a','t','h','e','r'],'w-e-a-t-h-e-r.',[],{lv:2}),
- mc('Welches Wort ist richtig geschrieben?',['interesting','intresting','interresting','interessting'],'inter + est + ing.',{lv:2}),
- mc('Welches Wort ist richtig geschrieben?',['expensive','expansive','expencive','expenssive'],'ex-pen-sive.',{lv:2}),
- mc('Welches Wort ist richtig geschrieben?',['Wednesday','Wensday','Wendsday','Wednsday'],'Wed-nes-day.',{lv:2}),
+ mc('Was heißt „interessant“?',['interesting','boring','expensive','quiet'],'Ein interessantes Buch heißt auf Englisch <b>an interesting book</b>.',{lv:2}),
+ mc('Was ist das Gegenteil von <b>cheap</b>?',['expensive','exciting','popular','busy'],'Cheap bedeutet günstig, expensive bedeutet teuer.',{lv:2}),
+ mc('Welcher Tag kommt direkt nach Tuesday?',['Wednesday','Thursday','Monday','Friday'],'Auf Tuesday (Dienstag) folgt Wednesday (Mittwoch).',{lv:2}),
  W2('schön',['beautiful'],'b-e-a-u-t-i-f-u-l.'),
  W2('der Fremdenführer',['the guide','a guide','guide']),
  W2('ein Andenken',['a souvenir','souvenir']),
@@ -764,7 +764,7 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
 'race-vok':{type:'race',ic:'⚡',t:'Vokabel-Rennen',secs:75,sub:'Deutsch → Englisch: Tippe so schnell wie möglich das richtige Wort.',q:'Wie heißt das auf Englisch?',items:[
  {p:'die U-Bahn',a:'the Underground',o:['the subway train','the metro']},{p:'Fotos machen',a:'take photos',o:['make photos','do photos'],why:'take photos!'},{p:'am Wochenende',a:'at the weekend',o:['in the weekend','on weekend']},
  {p:'teuer',a:'expensive',o:['cheap','exciting']},{p:'berühmt',a:'famous',o:['funny','foggy']},{p:'bekommen',a:'get',o:['become','give'],why:'become = werden'},{p:'neblig',a:'foggy',o:['windy','cloudy']},
- {p:'vor zwei Tagen',a:'two days ago',o:['before two days','two days before']},{p:'die Themse',a:'the River Thames',o:['the Thames River','the River Thems']},{p:'aussteigen',a:'get off',o:['get on','get out of']},
+ {p:'vor zwei Tagen',a:'two days ago',o:['before two days','two days before']},{p:'die Themse',a:'the River Thames',o:['the River Rhine','the River Seine']},{p:'aussteigen',a:'get off',o:['get on','get out of']},
  {p:'ein Stadtplan',a:'a map',o:['a card','a plan']},{p:'aufgeregt (vor Freude)',a:'excited',o:['exciting','nervous']},{p:'Sehenswürdigkeiten besichtigen',a:'go sightseeing',o:['make sightseeing','see sightseeing']},
  {p:'übermorgen',a:'the day after tomorrow',o:['tomorrow','the day before yesterday']},{p:'laut',a:'noisy',o:['quiet','busy']},{p:'ein Andenken',a:'a souvenir',o:['a present card','a ticket']},{p:'riesig',a:'huge',o:['high','tall']},{p:'langweilig',a:'boring',o:['tired','scared']}]}
 });
@@ -808,7 +808,7 @@ const RV=[['play','played','normal','[d]'],['walk','walked','normal','[t]'],['he
  ['like','liked','stummes -e','[t]'],['love','loved','stummes -e','[d]'],['live','lived','stummes -e','[d]'],['dance','danced','stummes -e','[t]'],['arrive','arrived','stummes -e','[d]'],['decide','decided','stummes -e','[ɪd]'],['invite','invited','stummes -e','[ɪd]'],['hope','hoped','stummes -e','[t]'],['phone','phoned','stummes -e','[d]'],['smile','smiled','stummes -e','[d]'],['organise','organised','stummes -e','[d]'],
  ['plan','planned','einfacher Konsonant','[d]'],['stop','stopped','einfacher Konsonant','[t]'],['shop','shopped','einfacher Konsonant','[t]'],['drop','dropped','einfacher Konsonant','[t]'],['hug','hugged','einfacher Konsonant','[d]'],['chat','chatted','einfacher Konsonant','[ɪd]'],
  ['try','tried','-y nach Konsonant','[d]'],['study','studied','-y nach Konsonant','[d]'],['carry','carried','-y nach Konsonant','[d]'],['cry','cried','-y nach Konsonant','[d]'],['tidy','tidied','-y nach Konsonant','[d]'],['hurry','hurried','-y nach Konsonant','[d]'],['worry','worried','-y nach Konsonant','[d]']];
-const RULES=['normal','stummes -e','einfacher Konsonant','-y nach Konsonant'];
+
 const RWHY={'normal':'einfach <b>-ed</b> anhängen','stummes -e':'stummes -e → nur <b>-d</b>','einfacher Konsonant':'kurzer Vokal + ein Konsonant → Konsonant <b>verdoppeln</b>','-y nach Konsonant':'Konsonant + y → <b>-ied</b>'};
 const rv=b=>RV.find(r=>r[0]===b);
 const IP=b=>IRR.find(r=>r[0]===b)[1];
@@ -817,14 +817,14 @@ window.CHAPTERS=[
 {id:'regel-ed',kind:'Regel',icon:'✏️',title:'Regelmäßige Verben: -ed und die Schreibregeln',sub:'play – played · like – liked · plan – planned · try – tried',lv:1,
 html:card('Grundform + -ed','✏️','<p>Das simple past hat in <b>allen Personen</b> die gleiche Form: I / you / he / she / it / we / they <b>played</b>. Regelmäßige Verben bekommen <b>-ed</b> – aber achte auf die Schreibung:</p>'+REG)+tip('Vokal + y bleibt: pl<b>ay</b> → played, st<b>ay</b> → stayed, enj<b>oy</b> → enjoyed. Nur <b>Konsonant</b> + y wird zu <b>-ied</b>: tr<b>y</b> → tried.','💡'),
 ex:[
- seg('Welche Regel gilt?',RULES,[['play','normal'],['like','stummes -e'],['plan','einfacher Konsonant'],['try','-y nach Konsonant'],['stop','einfacher Konsonant'],['dance','stummes -e']],'play → played · like → liked · plan → planned · try → tried · stop → stopped · dance → danced.',{lv:1}),
- seg('Welche Regel gilt?',RULES,[['study','-y nach Konsonant'],['stay','normal'],['arrive','stummes -e'],['shop','einfacher Konsonant'],['carry','-y nach Konsonant'],['walk','normal']],'study → studied · stay → stayed (Vokal + y!) · arrive → arrived · shop → shopped · carry → carried · walk → walked.',{lv:2}),
- mc('Welche Form ist richtig?',['planned','planed','planned’','plannd'],'✌️ plan: kurzer Vokal + ein Konsonant → <b>nn</b>: planned.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['tried','tryed','tryied','tride'],'🔁 Konsonant + y → <b>-ied</b>: tried.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['played','plaied','playd','plaid'],'Vokal + y → einfach <b>-ed</b>: played.',{lv:1,fr:true,must:true}),
- mc('Welche Form ist richtig?',['liked','likeed','likd','likked'],'🤫 stummes -e → nur <b>-d</b>: liked.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['stopped','stoped','stopt','stopd'],'✌️ stop → sto<b>pp</b>ed.',{lv:2,fr:true}),
- mc('Welche Form ist richtig?',['studied','studyed','studdied','studed'],'🔁 study → stud<b>ied</b>.',{lv:2,fr:true}),
+ seg('Welche Form passt im simple past?',[],[['Ty … chess yesterday.','played','','',['played','plays','playing','play']],['As a child, I … this book.','liked','','',['like','liked','likes','liking']],['Last week we … a trip.','planned','','',['planning','plan','planned','plans']],['I … skating yesterday.','tried','','',['try','trying','tries','tried']],['The train … here last night.','stopped','','',['stopping','stops','stopped','stop']],['The girls … at the party yesterday.','danced','','',['dance','danced','dancing','dances']]],'Alle sechs Handlungen sind vorbei. Für diese regelmäßigen Verben brauchst du die Vergangenheitsform mit -ed.',{lv:1}),
+ seg('Ergänze die Sätze im simple past.',[],[['Last year I … French.','studied','','',['study','studies','studying','studied']],['Ty … at home yesterday.','stayed','','',['stayed','stays','staying','stay']],['The bus … an hour ago.','arrived','','',['arrives','arrived','arriving','arrive']],['We … in London yesterday.','shopped','','',['shop','shops','shopped','shopping']],['She … my bag last week.','carried','','',['carry','carrying','carries','carried']],['We … to school yesterday.','walked','','',['walked','walking','walk','walks']]],'Die Zeitangaben zeigen, dass die Handlung schon vorbei ist. Die Form im simple past ist für alle Personen gleich.',{lv:2}),
+ mc('Welche Form passt im simple past? <i>We … a trip to London last week.</i>',['planned','plan','plans','planning'],'✌️ plan: kurzer Vokal + ein Konsonant → <b>nn</b>: planned.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>Yesterday Lily … fish and chips.</i>',['tried','try','tries','trying'],'🔁 Konsonant + y → <b>-ied</b>: tried.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>Ty … football yesterday.</i>',['played','plays','play','playing'],'Vokal + y → einfach <b>-ed</b>: played.',{lv:1,fr:true,must:true}),
+ mc('Welche Form passt im simple past? <i>As a child, I … this song.</i>',['liked','likes','liking','like'],'🤫 stummes -e → nur <b>-d</b>: liked.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>The bus … here an hour ago.</i>',['stopped','stops','stopping','stop'],'✌️ stop → sto<b>pp</b>ed.',{lv:2,fr:true}),
+ mc('Welche Form passt im simple past? <i>Ruby … English last night.</i>',['studied','studying','study','studies'],'🔁 study → stud<b>ied</b>.',{lv:2,fr:true}),
  ...['walk','stay','dance','shop','carry','invite','hug','enjoy','tidy','chat'].map((b,i)=>gapw('Schreibe das simple past.',`${b} → {0}`,[[rv(b)[1]]],`${b} → <b>${rv(b)[1]}</b> (${RWHY[rv(b)[2]]}).`,{lv:i<4?1:2})),
  gapw('Setze ins simple past.','Last summer the Austins {0} to London. They {1} a new flat. (move · rent)',[['moved'],['rented']],'move → moved (stummes -e) · rent → rented.',{lv:2}),
  gapw('Setze ins simple past.','Ty {0} to Thomas Tallis School on his first day and {1} for the bus home. (walk · wait)',[['walked'],['waited']],'walk → walked · wait → waited.',{lv:2}),
@@ -928,13 +928,13 @@ ex:[
 html:attn(`<ul><li><s>didn’t went</s> → ${F('didn’t go')}</li><li><s>planed</s> → ${F('planned')} · <s>tryed</s> → ${F('tried')}</li><li><s>goed, buyed, taked</s> → ${F('went, bought, took')}</li><li><s>they was</s> → ${F('they were')}</li><li><s>didn’t was</s> → ${F('wasn’t')}</li></ul>`,'Die häufigsten Fehler'),
 ex:[
  det('Finde den Fehler.','Ty [didn’t went|didn’t go] to school on Monday.','didn’t + Grundform: <b>didn’t go</b>.',{lv:2,must:true}),
- det('Finde den Fehler.','We [planed|planned] a trip to Hyde Park.','plan → pla<b>nn</b>ed.',{lv:2}),
- det('Finde den Fehler.','Lily [tryed|tried] the fish and chips.','try → tr<b>ied</b>.',{lv:2}),
+ det('Finde den Fehler.','We [plan|planned] a trip to Hyde Park yesterday.','plan → pla<b>nn</b>ed.',{lv:2}),
+ det('Finde den Fehler.','Lily [tries|tried] the fish and chips last night.','try → tr<b>ied</b>.',{lv:2}),
  det('Finde den Fehler.','Last week we [goed|went] to the London Eye.','go – <b>went</b> (unregelmäßig).',{lv:2}),
  det('Finde den Fehler.','Karam and Ruby [was|were] at the museum.','zwei Personen → <b>were</b>.',{lv:2}),
  det('Finde den Fehler.','The film [didn’t was|wasn’t] very good.','be → <b>wasn’t</b> (kein did).',{lv:2}),
  det('Finde die zwei Fehler.','Yesterday Ryan [buyed|bought] a map and [loosed|lost] it on the bus.','buy – <b>bought</b> · lose – <b>lost</b>.',{lv:3}),
- det('Finde die zwei Fehler.','Mrs Kwan [stoped|stopped] the bus and we [getted|got] off.','stop → sto<b>pp</b>ed · get – <b>got</b>.',{lv:3}),
+ det('Finde die zwei Fehler.','Mrs Kwan [stops|stopped] the bus and we [get|got] off yesterday.','stop → sto<b>pp</b>ed · get – <b>got</b>.',{lv:3}),
  det('Finde die zwei Fehler.','I [didn’t saw|didn’t see] the King, but I [seed|saw] the palace.','didn’t + <b>see</b> · see – <b>saw</b>.',{lv:3}),
  wr('Verbessere: <i>They didn’t liked the weather.</i>',B('They didn’t like the weather.'),'didn’t + Grundform <b>like</b>.',{lv:2}),
  wr('Verbessere: <i>We was very happy.</i>',B('We were very happy.'),'we → <b>were</b>.',{lv:2}),
@@ -970,7 +970,7 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
 'mem-irr1':{type:'memory',ic:'📚',t:'Verben-Memory 1',n:6,sub:'Finde die Paare: Grundform ↔ simple past. Jede Runde andere Verben.',pairs:IR.slice(0,30).map(r=>[r[0],r[1]])},
 'mem-irr2':{type:'memory',ic:'📚',t:'Verben-Memory 2',n:6,sub:'Noch mehr Verben: Grundform ↔ simple past.',pairs:IR.slice(30).map(r=>[r[0],r[1]])},
 'race-irr':{type:'race',ic:'⚡',t:'Verben-Blitz',secs:60,sub:'Grundform → simple past. Wie viele schaffst du in 60 Sekunden?',q:'simple past von …',items:IR.map(r=>{const o=[...new Set([r[0]+(/e$/.test(r[0])?'d':'ed'),r[0]])].filter(x=>x!==r[1]).slice(0,2);return {p:r[0],a:r[1],o,why:`${r[0]} – ${r[1]}`};})},
-'race-ed':{type:'race',ic:'✏️',t:'-ed-Rennen: richtig geschrieben?',secs:60,sub:'Welche simple-past-Form ist richtig geschrieben?',q:'Grundform:',items:RV.map(r=>{const b=r[0],ok=r[1];const wrong=[b+'ed',b+'d',b.replace(/y$/,'ied'),b+b.slice(-1)+'ed',b.replace(/e$/,'')+'eed'].filter(x=>x!==ok&&x!==b);return {p:b,a:ok,o:[...new Set(wrong)].slice(0,2),why:RWHY[r[2]].replace(/<[^>]+>/g,'')};})},
+'race-ed':{type:'race',ic:'✏️',t:'-ed-Rennen',secs:60,sub:'Wähle die Form im simple past.',q:'Grundform:',items:RV.map(r=>{const b=r[0],ok=r[1];const present=/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ies':b+(/(ch|sh|s|x|o)$/.test(b)?'es':'s');return {p:b,a:ok,o:[b,present],why:RWHY[r[2]].replace(/<[^>]+>/g,'')};})},
 'race-laut':{type:'race',ic:'👄',t:'Aussprache-Sortierer',secs:60,sub:'Wie klingt das -ed: [d], [t] oder [ɪd]? Tippe auf 🔊, um das Wort zu hören.',q:'Wie klingt -ed?',opts:['[d]','[t]','[ɪd]'],items:RV.map(r=>({p:r[1]+' '+H.spk(r[1]),a:r[3],say:r[1],why:r[3]==='[ɪd]'?'nach t / d → [ɪd]':r[3]==='[t]'?'nach stimmlosem Laut → [t]':'nach Vokal / stimmhaftem Laut → [d]'}))}
 });
 H.setIntro({
@@ -979,7 +979,7 @@ _lesson:{t:'simple past',was:'Mit dem <b>simple past</b> erzählst du, was <b>fr
  bsp:[['The Austins took the plane from New York.','Die Austins sind mit dem Flugzeug aus New York gekommen.','Ty'],['Ty was nervous on his first day.','Ty war an seinem ersten Tag nervös.','Ty'],['His parents didn’t go with him.','Seine Eltern sind nicht mitgegangen.','']],
  merk:'Alle Personen gleich: played · went · didn’t go. Nur be hat was / were.',
  fallen:[['He didn’t went.','He didn’t go.','Nach didn’t: Grundform.'],['They was sad.','They were sad.','mehrere → were.']]},
-'regel-ed':{rule:'normal: -ed · stummes -e: -d · kurzer Vokal + Konsonant: verdoppeln · Konsonant + y: -ied',t:'-ed und die Schreibregeln',was:'Regelmäßige Verben bekommen im simple past <b>-ed</b>.',warum:'Vier kleine Schreibregeln – in der Arbeit gibt jede falsche Schreibung einen Fehler.',
+'regel-ed':{rule:'normal: -ed · stummes -e: -d · kurzer Vokal + Konsonant: verdoppeln · Konsonant + y: -ied',t:'-ed und die Schreibregeln',was:'Regelmäßige Verben bekommen im simple past <b>-ed</b>.',warum:'Mit diesen vier Regeln erkennst du die Vergangenheitsformen leichter.',
  schritte:[[E('▶️'),'normal: play → played'],[E('🤫'),'stummes -e: like → liked'],[E('✌️'),'kurzer Vokal + ein Konsonant: plan → planned'],[E('🔁'),'Konsonant + y: try → tried']],
  bsp:[['We played football.','Wir haben Fußball gespielt.','Karam'],['Lily planned a party.','Lily hat eine Party geplant.','Lily'],['Ty tried fish and chips.','Ty hat Fish and Chips probiert.','Ty']],merk:'play – played · like – liked · plan – planned · try – tried',
  fallen:[['playied','played','Vokal + y → einfach -ed.'],['planed','planned','Konsonant verdoppeln.']]},
@@ -1262,8 +1262,8 @@ ex:[
  gapw('Setze das present progressive ein.','The girls {0} (sit) on the bus now.',[['are sitting','’re sitting']],'are + si<b>tt</b>ing.',{lv:1}),
  gapw('Setze das present progressive ein.','We {0} (have) lunch right now.',[['are having','’re having']],'are + hav<b>ing</b>.',{lv:2}),
  gapw('Setze das present progressive ein.','Sherlock {0} (lie) on the sofa.',[['is lying','’s lying']],'lie → l<b>ying</b>.',{lv:2}),
- seg('Wie schreibt man die -ing-Form?',[],[['swim','swimming','','',['swimming','swiming','swimeing']],['make','making','','',['making','makeing','makking']],['play','playing','','',['playing','plaing','playying']],['shop','shopping','','',['shopping','shoping','shopeing']],['take','taking','','',['taking','takeing','takking']]],'Doppeln nach kurzem Vokal · stummes -e weg · sonst nur -ing.',{lv:2}),
- mc('Welcher Satz ist richtig?',['Ty is taking photos.','Ty taking photos.','Ty is takeing photos.','Ty are taking photos.'],'is + <b>taking</b> (stummes -e fällt weg).',{lv:1,fr:true}),
+ seg('Welche Form passt im present progressive?',[],[['Ty is … in the lake.','swimming','','',['swimming','swim','swims']],['I am … lunch.','making','','',['making','make','made']],['They are … football.','playing','','',['playing','play','plays']],['We are … in London.','shopping','','',['shopping','shop','shopped']],['Lily is … a photo.','taking','','',['taking','takes','take']]],'Im present progressive folgt auf am, is oder are die -ing-Form.',{lv:2}),
+ mc('Welcher Satz ist richtig?',['Ty is taking photos.','Ty taking photos.','Ty is take photos.','Ty are taking photos.'],'is + <b>taking</b> (stummes -e fällt weg).',{lv:1,fr:true}),
  gapw('Verneine.','Lily {0} (not / sleep). She’s reading.',[['isn’t sleeping','is not sleeping','’s not sleeping']],'<b>isn’t</b> + sleeping.',{lv:2}),
  wr('Bilde eine Frage: <i>you / listen / to me</i>',B('Are you listening to me?'),'<b>Are</b> you listen<b>ing</b> …?',{lv:2}),
  wr('Bilde eine Frage: <i>what / Karam / do / now</i>',B('What is Karam doing now?','What’s Karam doing now?'),'What + <b>is</b> + Karam + do<b>ing</b>?',{lv:3}),
@@ -1414,7 +1414,7 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
  {p:'Listen! The girls ___.',a:'are singing',o:['sing','sings']},{p:'Lily ___ London.',a:'loves',o:['is loving','love']},{p:'Next week we ___ Gran.',a:'are going to visit',o:['visit','visited']},{p:'Last week we ___ Gran.',a:'visited',o:['visit','are visiting']},
  {p:'Karam ___ like fish.',a:'doesn’t',o:['don’t','isn’t']},{p:'___ you going to come?',a:'Are',o:['Do','Did']},{p:'___ you see the King?',a:'Did',o:['Were','Are']},{p:'___ Ruby like pizza?',a:'Does',o:['Do','Is']},
  {p:'It’s cloudy. It ___ rain.',a:'is going to',o:['is going','going to']},{p:'I ___ my homework at the moment.',a:'am doing',o:['do','did']},{p:'Two days ago it ___ a lot.',a:'rained',o:['rains','is raining']},{p:'Sherlock usually ___ on the sofa.',a:'sleeps',o:['is sleeping','sleep']},
- {p:'We ___ going to take the bus.',a:'aren’t',o:['don’t','doesn’t']},{p:'Look! He ___ a photo.',a:'is taking',o:['is takeing','takes']}]},
+ {p:'We ___ going to take the bus.',a:'aren’t',o:['don’t','doesn’t']},{p:'Look! He ___ a photo.',a:'is taking',o:['is take','takes']}]},
 'mem-signal':{type:'memory',ic:'🃏',t:'Memory: Signalwörter',n:6,sub:'Finde die Paare: Signalwort ↔ Deutsch.',pairs:[['yesterday','gestern'],['two days ago','vor zwei Tagen'],['last week','letzte Woche'],['every day','jeden Tag'],['usually','normalerweise'],['often','oft'],['never','nie'],['at the moment','im Moment'],['right now','genau jetzt'],['tomorrow','morgen'],['tonight','heute Abend'],['next year','nächstes Jahr'],['soon','bald'],['sometimes','manchmal']]}
 });
 H.setIntro({
@@ -1455,7 +1455,7 @@ const AD=[['hard','harder','the hardest',0],['tall','taller','the tallest',0],['
  ['simple','simpler','the simplest',4],['narrow','narrower','the narrowest',4],['clever','cleverer','the cleverest',4],
  ['awful','more awful','the most awful',5],['interesting','more interesting','the most interesting',5],['beautiful','more beautiful','the most beautiful',5],['famous','more famous','the most famous',5],['expensive','more expensive','the most expensive',5],['exciting','more exciting','the most exciting',5],['boring','more boring','the most boring',5],['difficult','more difficult','the most difficult',5],['popular','more popular','the most popular',5],['modern','more modern','the most modern',5],['dangerous','more dangerous','the most dangerous',5],
  ['good','better','the best',6],['bad','worse','the worst',6]];
-const RN=['-er / -est','Konsonant verdoppeln','stummes -e weg','y → i','-le / -ow / -er + -er / -est','more / most','unregelmäßig'];
+
 const WHY=r=>[`${r[0]} → einfach <b>-er / -est</b>${r[0]==='shy'?' (Ausnahme: das y bleibt!)':''}.`,`kurzer Vokal + ein Konsonant → <b>verdoppeln</b>: ${r[1]}.`,`stummes -e fällt weg → nur <b>-r / -st</b>: ${r[1]}.`,`Konsonant + y → <b>i</b>: ${r[1]}.`,`zweisilbig auf -le / -ow / -er → <b>-er / -est</b>: ${r[1]}.`,`lang (zwei oder mehr Silben) → <b>more / most</b>: ${r[1]}.`,`<b>unregelmäßig</b>: ${r[0]} – ${r[1]} – ${r[2]}.`][r[3]];
 const by=k=>AD.filter(r=>r[3]===k);
 const TAB=`<table class="t"><tr><th>Grundform</th><th>1. Steigerung</th><th>2. Steigerung</th><th>Besonderheiten</th></tr>
@@ -1463,9 +1463,9 @@ const TAB=`<table class="t"><tr><th>Grundform</th><th>1. Steigerung</th><th>2. S
 <tr><td colspan="4"><i>zweisilbige Adjektive auf -y</i></td></tr><tr><td>easy</td><td>eas<b>ier</b></td><td>the eas<b>iest</b></td><td rowspan="2">y wird zu i, wenn das Adjektiv auf Konsonant + y endet (außer: shy – shyer – shyest)</td></tr><tr><td>funny</td><td>funn<b>ier</b></td><td>the funn<b>iest</b></td></tr>
 <tr><td colspan="4"><i>andere zweisilbige sowie mehrsilbige Adjektive</i></td></tr><tr><td>awful</td><td><b>more</b> awful</td><td>the <b>most</b> awful</td><td>–</td></tr><tr><td>interesting</td><td><b>more</b> interesting</td><td>the <b>most</b> interesting</td><td>–</td></tr></table>`;
 const pickN=(arr,n,seed)=>{const a=arr.slice();let s=seed;const out=[];while(out.length<n&&a.length){s=(s*9301+49297)%233280;out.push(a.splice(s%a.length,1)[0]);}return out;};
-const dbl=b=>b+b.slice(-1);
-const wrongC=r=>{const b=r[0],k=r[3];const c=k===0?['more '+b,r[2].replace(/^the /,'')]:k===1?[b+'er','more '+b]:k===2?[b+'er','more '+b]:k===3?[b+'er','more '+b]:k===4?[(b.endsWith('e')?b+'er':dbl(b)+'er'),b.replace(/e$/,'')+'ier']:k===5?[b+'er','most '+b]:[b+'er','more '+b];return [...new Set(c.filter(x=>x!==r[1]))];};
-const wrongS=r=>{const b=r[0],k=r[3];const c=k===0?['the most '+b,r[2].replace(/^the /,'')]:k===1?['the '+b+'est','the most '+b]:k===2?['the '+b+'est','the most '+b]:k===3?['the '+b+'est','the most '+b]:k===4?['the '+(b.endsWith('e')?b+'est':dbl(b)+'est'),r[2].replace(/^the /,'')]:k===5?['the '+b+'est','the more '+b]:['the '+b+'est','the most '+b];return [...new Set(c.filter(x=>x!==r[2]))];};
+
+const wrongC=r=>[r[0],r[2]];
+const wrongS=r=>[r[0],r[1]];
 window.CHAPTERS=[
 /* 1 – -er / -est */
 {id:'kurz',kind:'Regel',icon:'📏',title:'Kurze Adjektive: -er / -est',sub:'hard – harder – the hardest',lv:1,
@@ -1475,7 +1475,7 @@ ex:[
  ...pickN(by(0),8,7).map((r,i)=>gapw('Bilde die 1. Steigerung (Komparativ).',`${r[0]} → {0}`,[[r[1]]],WHY(r),{lv:1,must:i===0})),
  ...pickN(by(0),6,11).map(r=>gapw('Bilde die 2. Steigerung (Superlativ) mit the.',`${r[0]} → {0}`,[[r[2]]],WHY(r)+' Vor den Superlativ kommt <b>the</b>.',{lv:1})),
  ...by(4).map(r=>gapw('Bilde beide Steigerungen.',`${r[0]} → {0} → {1}`,[[r[1]],[r[2]]],WHY(r),{lv:2})),
- mc('Welche Form ist richtig?',['shyer','shier','more shy','shyier'],'⭐ Ausnahme: <b>shy – shyer – the shyest</b>.',{lv:2}),
+ mc('Was ist die 1. Steigerung von <b>shy</b>?',['shyer','shy','the shyest','as shy as'],'⭐ Ausnahme: <b>shy – shyer – the shyest</b>.',{lv:2}),
  gapw('Ergänze den Vergleich.','Karam is {0} (old) than Ryan and Ruby.',[['older']],'old → old<b>er</b> than.',{lv:1}),
  gapw('Ergänze den Vergleich.','The Shard is {0} (tall) building in London.',[['the tallest']],'Superlativ: <b>the tallest</b>.',{lv:2}),
 ]},
@@ -1484,7 +1484,7 @@ ex:[
 html:card('Drei Schreibregeln','✏️',`<table class="t"><tr><th>Regel</th><th>Beispiele</th></tr><tr><td>✌️ <b>kurzer Vokal + ein Konsonant</b> → Konsonant verdoppeln</td><td>big – bi<b>gg</b>er – the bi<b>gg</b>est · hot – ho<b>tt</b>er · sad – sa<b>dd</b>er · thin – thi<b>nn</b>er</td></tr><tr><td>🤫 <b>stummes -e</b> → nur -r / -st</td><td>nice – nice<b>r</b> – the nice<b>st</b> · large – large<b>r</b> · late – late<b>r</b></td></tr><tr><td>🔁 <b>Konsonant + y</b> → y wird zu i</td><td>easy – eas<b>ier</b> – the eas<b>iest</b> · funny – funn<b>ier</b> · happy – happ<b>ier</b></td></tr><tr><td>⭐ Ausnahme</td><td><b>shy – shyer – the shyest</b></td></tr></table>`)
  +attn(`<ul><li><s>biger</s> → ${F('bigger')}</li><li><s>niceer</s> → ${F('nicer')}</li><li><s>easyer</s> → ${F('easier')}</li></ul>`),
 ex:[
- seg('Welche Schreibregel gilt?',RN.slice(0,4),pickN(AD.filter(r=>r[3]<4&&r[0]!=='shy'),10,3).map(r=>[`${r[0]} → ${r[1]}`,RN[r[3]]]),'Vokal + Konsonant → verdoppeln · -e → weg · Konsonant + y → i · sonst nur -er.',{lv:2,must:true}),
+ seg('Wähle die 1. Steigerung für einen Vergleich mit <b>than</b>.',[],pickN(AD.filter(r=>r[3]<4&&r[0]!=='shy'),10,3).map(r=>{const choices=[r[0],r[2],'as '+r[0]+' as'];choices.splice(r[3],0,r[1]);return [r[0],r[1],'','',choices];}),'Mit der 1. Steigerung und than vergleichst du zwei Dinge, zum Beispiel bigger than.',{lv:2,must:true}),
  ...by(1).map(r=>gapw('Bilde die 1. Steigerung.',`${r[0]} → {0}`,[[r[1]]],WHY(r),{lv:2})),
  ...by(2).map(r=>gapw('Bilde die 2. Steigerung mit the.',`${r[0]} → {0}`,[[r[2]]],WHY(r),{lv:2})),
  ...by(3).slice(0,7).map(r=>gapw('Bilde die 1. Steigerung.',`${r[0]} → {0}`,[[r[1]]],WHY(r),{lv:2})),
@@ -1568,10 +1568,10 @@ ex:[
  det('Finde den Fehler.','My dog is [more bigger|bigger] than your dog.','Nie beides → <b>bigger</b>.',{lv:2}),
  det('Finde den Fehler.','This is the [goodest|best] pizza in London.','good → <b>the best</b>.',{lv:2}),
  det('Finde den Fehler.','Maths is [difficulter|more difficult] than English.','lang → <b>more difficult</b>.',{lv:2}),
- det('Finde den Fehler.','Today is [hoter|hotter] than yesterday.','hot → ho<b>tt</b>er.',{lv:2}),
+ det('Finde den Fehler.','Today is [hot|hotter] than yesterday.','Mit than brauchst du die 1. Steigerung von hot, also hotter.',{lv:2}),
  det('Finde den Fehler.','Ruby is as [taller|tall] as Lily.','as + <b>Grundform</b> + as.',{lv:2}),
- det('Finde den Fehler.','Ty is the [funnyest|funniest] boy in our class.','y → i: <b>funniest</b>.',{lv:2}),
- det('Finde die zwei Fehler.','First we went to the zoo, [than|then] we had lunch. The zoo was [nicer than|nicer then] the museum.','dann → then · als → than.',{lv:3}),
+ det('Finde den Fehler.','Ty is the [funnier|funniest] boy in our class.','Für den Vergleich mit der ganzen Klasse passt der Superlativ the funniest.',{lv:2}),
+ det('Finde die zwei Fehler.','First we went to the zoo, [than|then] we had lunch. The zoo was [nicer then|nicer than] the museum.','dann → then · als → than.',{lv:3}),
  wr('Verbessere: <i>Big Ben is older as Tower Bridge.</i>',B('Big Ben is older than Tower Bridge.'),'Komparativ + <b>than</b>.',{lv:2}),
  wr('Verbessere: <i>The Shard is tallest building in London.</i>',B('The Shard is the tallest building in London.'),'Superlativ mit <b>the</b>.',{lv:2}),
 ]},
@@ -1956,7 +1956,7 @@ window.HUBCAP("ct2-schreiben");
 /* Lektion: simple present – Fragen, Kurzantworten, Verneinung, 3. Person -s (Klassenarbeit-Vorbereitung, Dez 2026) */
 const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
 const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
-const {tf,tap}=GX;const B=BX;const {badS3,s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
+const {tf,tap}=GX;const B=BX;const {s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
 const E=e=>`<span class="big-ic">${e}</span>`;
 window.LESSON={slug:'ws-present',title:'simple present: Fragen, Antworten, Verneinung',kicker:'Klassenarbeit-Vorbereitung · Gegenwart',fr:'Do you …? · Does he …? · I don’t · she doesn’t · he plays',icon:'🔁',color:'#0f766e',testN:8,
  intro:'Das <b>simple present</b> benutzt du für Dinge, die du <b>regelmäßig</b> tust oder die <b>immer</b> stimmen (<i>What time do you get up? – I get up at seven.</i>). Du übst das <b>-s bei he / she / it</b>, die <b>Verneinung</b> mit <b>don’t / doesn’t</b>, <b>Fragen</b> mit <b>Do / Does</b>, <b>Kurzantworten</b> und <b>Fragewörter</b>.'};
@@ -1979,10 +1979,10 @@ html:card('Wann brauchst du das -s?','🐍','<p>Im <b>simple present</b> bleibt 
  +card('So schreibst du das -s','✏️',TQ([['normal → <b>-s</b>','play – plays · stay – stays · buy – buys'],['s, sh, ch, x, o → <b>-es</b>','miss – misses · wash – washes · watch – watches · fix – fixes · go – goes · do – does'],['Konsonant + y → <b>-ies</b>','try – tries · study – studies · cry – cries · fly – flies'],['Vokal + y → nur <b>-s</b>','play – plays · enjoy – enjoys'],['Sonderfall','have – <b>has</b>']],['Regel','Beispiele']))
  +attn('Nur <b>ein</b> Verb bekommt das -s – nie zwei: <s>He doesn’t plays.</s> → '+F('He doesn’t play.')),
 ex:[
- mc('Welcher Satz ist richtig?',['Ty plays football on Saturdays.','Ty play football on Saturdays.','Ty plaies football on Saturdays.','Ty are playing football on Saturdays.'],'🐍 Ty = he → Verb + <b>-s</b>: plays.',{lv:1,fr:true,must:true}),
- mc('Welcher Satz ist richtig?',['My parents drive to work.','My parents drives to work.','My parents is driving to work.','My parents driveing to work.'],'my parents = they → <b>kein -s</b>.',{lv:1,fr:true}),
+ mc('Welcher Satz ist richtig?',['Ty plays football on Saturdays.','Ty play football on Saturdays.','Ty playing football on Saturdays.','Ty are playing football on Saturdays.'],'🐍 Ty = he → Verb + <b>-s</b>: plays.',{lv:1,fr:true,must:true}),
+ mc('Welcher Satz ist richtig?',['My parents drive to work.','My parents drives to work.','My parents is driving to work.','My parents driving to work.'],'my parents = they → <b>kein -s</b>.',{lv:1,fr:true}),
  ...VS.slice(0,16).map((v,i)=>gapw('Schreibe die Form für he / she / it (simple present).',`She … : ${v} → She {0}`,[[s3(v)]],S3WHY(v),{lv:i<6?1:2,must:i===0})),
- seg('Welche -s-Regel gilt?',['+ s','+ es','y → ies'],[['play','+ s'],['watch','+ es'],['try','y → ies'],['go','+ es'],['study','y → ies'],['stay','+ s'],['fix','+ es'],['buy','+ s']],'Konsonant + y → ies · s / sh / ch / x / o → es · sonst nur s.',{lv:2}),
+ seg('Ergänze das Verb im simple present.',[],[['He … football.','plays','','',['plays','play','playing']],['She … TV.','watches','','',['watch','watches','watching']],['He … hard.','tries','','',['trying','try','tries']],['She … to school.','goes','','',['go','goes','going']],['Lily … English.','studies','','',['studying','study','studies']],['He … at home.','stays','','',['stays','stay','staying']],['Ty … his bike.','fixes','','',['fixing','fixes','fix']],['She … bread.','buys','','',['buys','buying','buy']]],'Bei he, she, it oder einem einzelnen Namen braucht das Verb im simple present die Endung -s oder -es.',{lv:2}),
  gapw('Setze das Verb richtig ein.','Karam {0} (go) to school by bus, but his sisters {1} (walk).',[['goes'],['walk']],'Karam = he → goes · his sisters = they → walk.',{lv:2}),
  gapw('Setze das Verb richtig ein.','My mum {0} (have) a shower in the morning and my dad {1} (have) a bath in the evening.',[['has'],['has']],'have → <b>has</b> bei he / she / it.',{lv:2}),
  gapw('Setze das Verb richtig ein.','Lily {0} (study) English and she {1} (enjoy) it.',[['studies'],['enjoys']],'study → studies · enjoy (Vokal + y) → enjoys.',{lv:3}),
@@ -2105,7 +2105,7 @@ window.TEST_EX.forEach(e=>{e.sec='Teil 1 · simple present';});
 H.setRun({'regel-s':6,verneinung:6,fragen:9,fragewoerter:6,antworten:5,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
 window.WGAMES=Object.assign(window.WGAMES||{},{
 'race-dodoes':{type:'race',ic:'❓',t:'Do-oder-Does-Blitz',secs:60,sub:'Wie fängt die Frage an?',q:'Wähle den Anfang:',opts:['Do','Does'],items:RQ.map(r=>({p:`… ${r[0]} ${r[1]} ${r[2]}?`,a:is3(r[0])?'Does':'Do',why:`${r[0]} = ${pron(r[0])} → ${is3(r[0])?'Does':'Do'}`}))},
-'race-s3':{type:'race',ic:'⚡',t:'-s-Blitz: Welche Form stimmt?',secs:60,sub:'Das Verb für he / she / it – richtig geschrieben?',items:VS.map(v=>({q:`<b>${v}</b> → He / she / it …`,p:v+' → ?',a:s3(v),o:badS3(v).slice(0,2),why:S3WHY(v).replace(/<[^>]+>/g,''),say:s3(v)}))},
+'race-s3':{type:'race',ic:'⚡',t:'-s-Blitz: Welche Form stimmt?',secs:60,sub:'Welche Form passt im simple present zu he, she oder it?',items:VS.map(v=>({q:`<b>${v}</b> → He / she / it …`,p:v+' → ?',a:s3(v),o:[v,ing(v)],why:S3WHY(v).replace(/<[^>]+>/g,''),say:s3(v)}))},
 'mem-s3':{type:'memory',ic:'🃏',t:'Memory: Grundform ↔ he / she / it',n:6,sub:'Finde die Paare: Grundform ↔ Form mit -s.',pairs:VS.map(v=>[v,s3(v)])},
 'chat-sam':{type:'chat',ic:'💬',t:'Chat-Interview mit Sam',partner:'Sam',sub:'Sam ist neu in deiner Klasse und fragt dich aus. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
  {them:'Hi! I’m Sam. I’m new at this school.'},
@@ -2142,7 +2142,7 @@ window.HUBCAP("ws-present");
 /* Lektion: present progressive – -ing, am/is/are, Fragen, Verneinung, Szene beschreiben (Klassenarbeit-Vorbereitung, Dez 2026) */
 const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
 const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
-const {tf,tap}=GX;const B=BX;const {badS3,badIng,s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
+const {tf,tap}=GX;const B=BX;const {s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
 const E=e=>`<span class="big-ic">${e}</span>`;
 window.LESSON={slug:'ws-progressive',title:'present progressive: Was passiert gerade?',kicker:'Klassenarbeit-Vorbereitung · Gegenwart',fr:'is smiling · are running · sitting · Is she …? · isn’t sleeping',icon:'🎬',color:'#0369a1',testN:8,
  intro:'Das <b>present progressive</b> sagt, was <b>gerade jetzt</b> passiert (<i>The cat is sleeping on a bench.</i>). Du übst <b>am / is / are + Verb-ing</b>, die <b>Schreibung</b> (smile → smiling, sit → sitting), <b>Fragen</b>, <b>Verneinung</b>, eine <b>Szene in Worten beschreiben</b> und den Unterschied zum <b>simple present</b>.'};
@@ -2185,13 +2185,13 @@ ex:[
 html:card('Vier Schreibregeln für -ing','✏️',TQ([['normal → + <b>ing</b>','play – playing · eat – eating · fly – flying · look – looking'],['stummes -e fällt weg','smile – smil<b>ing</b> · make – making · write – writing · drive – driving'],['kurzer Vokal + 1 Konsonant → <b>verdoppeln</b>','sit – si<b>tt</b>ing · run – ru<b>nn</b>ing · swim – swi<b>mm</b>ing · get – getting · stop – stopping'],['-ie → <b>-ying</b>','lie – lying · die – dying · tie – tying']],['Regel','Beispiele']))
  +tip('Aufpassen: <b>see → seeing</b> (ee bleibt!), <b>play → playing</b> (y bleibt!), <b>be → being</b>.','💡'),
 ex:[
- seg('Welche Regel gilt?',['+ ing','e fällt weg','verdoppeln','ie → ying'],[['play','+ ing'],['smile','e fällt weg'],['sit','verdoppeln'],['lie','ie → ying'],['make','e fällt weg'],['swim','verdoppeln'],['eat','+ ing'],['stop','verdoppeln']],'smile → smiling · sit → sitting · lie → lying · play → playing.',{lv:2}),
- mc('Welche Form ist richtig?',['smiling','smileing','smilling','smiing'],'stummes -e fällt weg: <b>smiling</b>.',{lv:1,fr:true,must:true}),
- mc('Welche Form ist richtig?',['sitting','siting','sitring','sitiing'],'sit: kurzer Vokal + t → <b>sitting</b>.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['running','runing','runming','runeing'],'run → ru<b>nn</b>ing.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['lying','lieing','liing','lyeing'],'lie → <b>lying</b>.',{lv:2,fr:true}),
- mc('Welche Form ist richtig?',['writing','writeing','writting','wrighting'],'write → <b>writing</b> (e fällt weg).',{lv:2,fr:true}),
- mc('Welche Form ist richtig?',['seeing','seing','seeeing','seying'],'see → <b>seeing</b> (ee bleibt).',{lv:3,fr:true}),
+ seg('Ergänze das present progressive.',[],[['We are … chess.','playing','','',['playing','play','plays','played']],['Ty is … at Lily.','smiling','','',['smiled','smiling','smiles','smile']],['They are … outside.','sitting','','',['sit','sits','sitting','sat']],['The cat is … in the sun.','lying','','',['lies','lay','lie','lying']],['She is … a cake.','making','','',['make','making','made','makes']],['We are … in the lake.','swimming','','',['swam','swim','swimming','swims']],['I am … lunch.','eating','','',['eating','eats','eat','ate']],['The bus is … here.','stopping','','',['stop','stops','stopping','stopped']]],'Nach am, is oder are steht im present progressive die -ing-Form.',{lv:2}),
+ mc('Ergänze das present progressive. <i>Look! The baby is … at you.</i>',['smiling','smiles','smile','smiled'],'stummes -e fällt weg: <b>smiling</b>.',{lv:1,fr:true,must:true}),
+ mc('Ergänze das present progressive. <i>We are … on a bench.</i>',['sitting','sat','sits','sit'],'sit: kurzer Vokal + t → <b>sitting</b>.',{lv:1,fr:true}),
+ mc('Ergänze das present progressive. <i>They are … to the bus stop.</i>',['running','run','runs','ran'],'run → ru<b>nn</b>ing.',{lv:1,fr:true}),
+ mc('Ergänze das present progressive. <i>The dog is … on the sofa.</i>',['lying','lies','lie','lay'],'lie → <b>lying</b>.',{lv:2,fr:true}),
+ mc('Ergänze das present progressive. <i>I am … an email.</i>',['writing','write','wrote','writes'],'write → <b>writing</b> (e fällt weg).',{lv:2,fr:true}),
+ mc('Ergänze das present progressive. <i>We are … our friends tonight.</i>',['seeing','see','sees','saw'],'see → <b>seeing</b> (ee bleibt).',{lv:3,fr:true}),
  ...IV.slice(0,16).map((v,i)=>gapw('Schreibe die -ing-Form.',`${v} → {0}`,[[ing(v)]],IW(v),{lv:rule(v)==='n'?1:rule(v)==='ie'?3:2})),
  gapw('Setze die richtige -ing-Form ein.','The girl is {0} (smile) and {1} (look) at a picnic basket.',[['smiling'],['looking']],'smile → smiling · look → looking.',{lv:2}),
  gapw('Setze die richtige -ing-Form ein.','Ty is {0} (run) and his friends are {1} (swim) in the lake.',[['running'],['swimming']],'run → running · swim → swimming.',{lv:2}),
@@ -2226,7 +2226,7 @@ ex:[
  mc('Im Park gehen zwei Vögel: einer läuft, einer fliegt. Welcher Satz stimmt?',['One bird is walking and another bird is flying.','One bird are walking and another bird are flying.','One bird walks and another bird fly.','One bird is walking and another bird flying.'],'Jeder Satzteil braucht sein <b>is</b>.',{lv:2}),
  mc('Im Park geht ein Mann mit seinem Hund spazieren. Welcher Satz stimmt?',['A man is walking his dog.','A man is walks his dog.','A man walking his dog.','A man are walking his dog.'],'is + walking.',{lv:1}),
  mc('Hinter dem Mann fährt ein Auto sehr schnell auf der Straße. Welcher Satz stimmt?',['A car is driving very fast on the road behind him.','A car is drive very fast on the road behind him.','A car drives very fast on the road behind him now.','A car are driving very fast on the road behind him.'],'drive → driving.',{lv:2}),
- mc('Im Park lächelt ein Mädchen und schaut auf einen Picknickkorb. Welcher Satz stimmt?',['She is smiling and looking at a picnic basket.','She is smileing and looking at a picnic basket.','She smiling and looking at a picnic basket.','She are smiling and looking at a picnic basket.'],'smile → smiling.',{lv:2}),
+ mc('Im Park lächelt ein Mädchen und schaut auf einen Picknickkorb. Welcher Satz stimmt?',['She is smiling and looking at a picnic basket.','She is smile and looking at a picnic basket.','She smiling and looking at a picnic basket.','She are smiling and looking at a picnic basket.'],'smile → smiling.',{lv:2}),
  wr('Beschreibe: <i>Auf einer Bank schläft gerade eine Katze.</i> (cat, sleep, bench)',B('A cat is sleeping on a bench.','The cat is sleeping on a bench.','A cat is sleeping on the bench.','The cat is sleeping on the bench.'),'A cat <b>is sleeping</b> on a bench.',{lv:2,must:true}),
  wr('Beschreibe: <i>Ein Schmetterling fliegt gerade.</i> (butterfly, fly)',B('A butterfly is flying.','The butterfly is flying.'),'A butterfly <b>is flying</b>.',{lv:2}),
  wr('Beschreibe: <i>Ein Mann geht gerade mit seinem Hund spazieren.</i> (man, walk, dog)',B('A man is walking his dog.','The man is walking his dog.','A man is walking with his dog.','The man is walking with his dog.'),'A man <b>is walking</b> his dog.',{lv:2}),
@@ -2257,13 +2257,13 @@ ex:[seg('Schnell-Check',['am','is','are'],[['I …','am'],['she …','is'],['the
 html:attn(`<ul><li><s>The cat sleeping.</s> → ${F('The cat is sleeping.')}</li><li><s>She is smileing.</s> → ${F('She is smiling.')}</li><li><s>He is siting.</s> → ${F('He is sitting.')}</li><li><s>Does she sleeping?</s> → ${F('Is she sleeping?')}</li><li><s>They doesn’t playing.</s> → ${F('They aren’t playing.')}</li></ul>`,'Die häufigsten Fehler'),
 ex:[
  det('Finde den Fehler.','The cat [sleeping|is sleeping] on a bench.','is fehlt.',{lv:1,must:true}),
- det('Finde den Fehler.','The girl is [smileing|smiling].','e fällt weg.',{lv:1}),
- det('Finde den Fehler.','Ty is [siting|sitting] under a tree.','Konsonant verdoppeln.',{lv:2}),
+ det('Finde den Fehler.','The girl is [smiles|smiling].','Im present progressive brauchst du is und die -ing-Form.',{lv:1}),
+ det('Finde den Fehler.','Ty is [sit|sitting] under a tree.','Ty is sitting beschreibt, was Ty gerade macht.',{lv:2}),
  det('Finde den Fehler.','[Does|Is] the man walking his dog?','Frage mit <b>Is</b>.',{lv:2}),
  det('Finde den Fehler.','The birds [is|are] flying.','birds = are.',{lv:1}),
  det('Finde den Fehler.','My parents [doesn’t|aren’t] watching TV.','be + not.',{lv:2}),
  det('Finde den Fehler.','Is she smiling? – Yes, she [does|is].','Kurzantwort mit <b>be</b>.',{lv:2}),
- det('Finde den Fehler.','We are [runing|running] to the bus stop.','run → running.',{lv:2}),
+ det('Finde den Fehler.','We are [run|running] to the bus stop.','run → running.',{lv:2}),
  wr('Verbessere: <i>The man is drive a car.</i>',B('The man is driving a car.'),'is + driv<b>ing</b>.',{lv:2}),
  wr('Verbessere: <i>Are the girl swimming?</i>',B('Is the girl swimming?'),'the girl = she → <b>Is</b>.',{lv:2}),
 ]},
@@ -2279,7 +2279,7 @@ ex:[
 ];
 window.TEST_EX=[
  gapw('Ergänze (present progressive).','Look! The girl {0} (smile) and the cat {1} (sleep).',[['is smiling'],['is sleeping']],'is smiling · is sleeping',{ref:'regel-ing',tag:'is + -ing'}),
- mc('Welche -ing-Form ist richtig?',['sitting','siting','sitiing','sitt'],'sit → sitting',{ref:'schreibung',tag:'-ing Schreibung'}),
+ mc('Ergänze das present progressive. <i>Ty is … under a tree.</i>',['sitting','sit','sat','sits'],'sit → sitting',{ref:'schreibung',tag:'-ing Schreibung'}),
  gapw('Schreibe die -ing-Form.','swim → {0} · make → {1}',[['swimming'],['making']],'swimming · making',{ref:'schreibung',tag:'-ing Schreibung'}),
  wr('Mach eine Frage daraus: <i>The man is driving fast.</i>',B('Is the man driving fast?'),'Is + man + driving',{ref:'fragen',tag:'Frage'}),
  wr('Verneine: <i>The birds are sleeping.</i>',B('The birds aren’t sleeping.','The birds are not sleeping.'),'aren’t sleeping',{ref:'fragen',tag:'Verneinung'}),
@@ -2292,7 +2292,7 @@ window.TEST_EX.forEach(e=>{e.sec='Teil 2 · present progressive';});
 H.setRun({'regel-ing':6,schreibung:6,fragen:9,szene:6,unterschied:6,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
 const IVG=IV.filter(v=>v!=='have'&&v!=='see');
 window.WGAMES=Object.assign(window.WGAMES||{},{
-'race-ing':{type:'race',ic:'⚡',t:'-ing-Blitz: richtig geschrieben?',secs:60,sub:'Welche -ing-Form ist richtig geschrieben?',q:'Verb:',items:IVG.map(v=>({p:v,a:ing(v),o:badIng(v).slice(0,2),why:IW(v).replace(/<[^>]+>/g,''),say:ing(v)}))},
+'race-ing':{type:'race',ic:'⚡',t:'-ing-Blitz',secs:60,sub:'Welche Form brauchst du nach am, is oder are im present progressive?',q:'Verb:',items:IVG.map(v=>({p:v,a:ing(v),o:[v,s3(v)],why:IW(v).replace(/<[^>]+>/g,''),say:ing(v)}))},
 'race-be':{type:'race',ic:'🔤',t:'am – is – are',secs:60,sub:'Welche Form von be fehlt?',q:'Wähle:',opts:['am','is','are'],items:[['I','playing'],['the cat','sleeping'],['the birds','flying'],['we','running'],['my dad','driving'],['Lily and Ruby','talking'],['she','smiling'],['you','reading'],['the girl','looking'],['they','eating'],['it','raining'],['the boys','swimming']].map(r=>({p:`${cap(r[0])} … ${r[1]}`,a:bePr(r[0].replace('Lily and Ruby','they')),why:`${r[0]} → ${bePr(r[0].replace('Lily and Ruby','they'))}`}))},
 'mem-ing':{type:'memory',ic:'🃏',t:'Memory: Verb ↔ -ing-Form',n:6,sub:'Finde die Paare: Grundform ↔ -ing-Form.',pairs:IVG.map(v=>[v,ing(v)])},
 'chat-park':{type:'chat',ic:'💬',t:'Telefonat mit Lily',partner:'Lily',sub:'Lily ruft dich aus dem Park an und ihr sprecht über das, was gerade passiert. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
@@ -2302,7 +2302,7 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
  {task:'Frag Lily, ob Ty Fußball spielt.',opts:['Is Ty playing football?','Does Ty playing football?','Is Ty plays football?'],why:'<b>Is</b> + Ty + playing.'},
  {them:'Yes, he is. And Karam is running after the ball.'},
  {task:'Frag Lily, ob die Sonne scheint.',opts:['Is the sun shining?','Does the sun shining?','Is the sun shine?'],why:'<b>Is</b> + the sun + shining.'},
- {them:'Yes, it is. Look – a man is walking his dog!',opts:['Is the dog running too?','Does the dog running too?','Is the dog runing too?'],why:'Is + the dog + running (run → running).'},
+ {them:'Yes, it is. Look – a man is walking his dog!',opts:['Is the dog running too?','Does the dog running too?','Is the dog run too?'],why:'Is + the dog + running (run → running).'},
  {them:'No, it isn’t. It’s sleeping!'},
  {them:'Are you doing your homework now?',opts:['No, I’m not. I’m talking to you.','No, I don’t. I’m talking to you.','No, I’m not. I talk to you.'],why:'Frage mit <b>Are you</b> → No, I’m not.'}]}
 });
@@ -2329,7 +2329,7 @@ window.HUBCAP("ws-progressive");
 /* Lektion: simple past – Aussagen: -ed-Schreibung, unregelmäßige Verben, Signalwörter, Erzählen (Klassenarbeit-Vorbereitung, Dez 2026) */
 const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
 const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
-const {tf,tap}=GX;const B=BX;const {badEd,s3,ing,ed,TQ,tapw,pickN,pron,is3,cap,PAST}=WS;
+const {tf,tap}=GX;const B=BX;const {s3,ing,ed,TQ,tapw,pickN,pron,is3,cap,PAST}=WS;
 const E=e=>`<span class="big-ic">${e}</span>`;
 window.LESSON={slug:'ws-past',title:'simple past: Aussagen & unregelmäßige Verben',kicker:'Klassenarbeit-Vorbereitung · Vergangenheit',fr:'played · studied · stopped · went · flew · had · quit · took',icon:'⏪',color:'#b45309',testN:8,
  intro:'Das <b>simple past</b> erzählt, was <b>früher passiert</b> und <b>vorbei</b> ist (<i>Last summer we flew to Spain.</i>). Du übst die <b>-ed-Endung und ihre Schreibregeln</b>, die wichtigsten <b>unregelmäßigen Verben</b> (go – went, fly – flew, have – had, quit – quit …), <b>Signalwörter</b> wie <i>yesterday</i> und <i>ago</i> und das <b>Erzählen</b> kleiner Geschichten.'};
@@ -2348,12 +2348,12 @@ window.CHAPTERS=[
 html:card('Im simple past bleibt das Verb für alle Personen gleich','✏️','<p>I / you / he / she / it / we / they <b>played</b> – kein -s, keine Extra-Form. Regelmäßige Verben bekommen <b>-ed</b>, mit vier Schreibregeln:</p>'+TQ([['normal','+ <b>ed</b>','walk – walked · play – played · watch – watched · visit – visited'],['stummes -e','+ <b>d</b>','like – liked · love – loved · dance – danced · arrive – arrived'],['kurzer Vokal + 1 Konsonant','Konsonant <b>verdoppeln</b>','plan – planned · stop – stopped · shop – shopped · hug – hugged'],['Konsonant + y','y → <b>ied</b>','try – tried · study – studied · carry – carried · cry – cried']],['Regel','Was passiert?','Beispiele']))
  +tip('Vokal + y bleibt: pl<b>ay</b> → played · st<b>ay</b> → stayed · enj<b>oy</b> → enjoyed.','💡'),
 ex:[
- seg('Welche Regel gilt?',['+ ed','+ d','verdoppeln','y → ied'],[['walk','+ ed'],['like','+ d'],['plan','verdoppeln'],['try','y → ied'],['stop','verdoppeln'],['dance','+ d'],['study','y → ied'],['stay','+ ed']],'walk → walked · like → liked · plan → planned · try → tried · stay → stayed (Vokal + y!).',{lv:1}),
- mc('Welche Form ist richtig?',['stopped','stoped','stopt','stopd'],'stop → sto<b>pp</b>ed.',{lv:1,fr:true,must:true}),
- mc('Welche Form ist richtig?',['studied','studyed','studdied','studed'],'study → stud<b>ied</b>.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['played','plaied','playd','plaid'],'Vokal + y → <b>played</b>.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['danced','danceed','dancd','dancced'],'stummes -e → nur <b>-d</b>.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['carried','caryed','carryed','carred'],'carry → carr<b>ied</b>.',{lv:2,fr:true}),
+ seg('Wähle die Form für einen Satz über gestern.',[],[['We … home.','walked','','',['walked','walk','walks','walking']],['Ty … the film.','liked','','',['like','liked','liking','likes']],['Lily … a party.','planned','','',['plans','planning','planned','plan']],['She … the soup.','tried','','',['tries','try','trying','tried']],['The car … suddenly.','stopped','','',['stop','stopping','stopped','stops']],['They … together.','danced','','',['dance','danced','dancing','dances']],['I … for my test.','studied','','',['studies','studying','study','studied']],['We … at home.','stayed','','',['stayed','stays','staying','stay']]],'Gestern liegt in der Vergangenheit. Hier brauchst du das simple past, auch bei he und she.',{lv:1}),
+ mc('Welche Form passt im simple past? <i>Our train … twice yesterday.</i>',['stopped','stops','stopping','stop'],'stop → sto<b>pp</b>ed.',{lv:1,fr:true,must:true}),
+ mc('Welche Form passt im simple past? <i>We … for the test last night.</i>',['studied','studying','study','studies'],'study → stud<b>ied</b>.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>They … chess after school yesterday.</i>',['played','plays','play','playing'],'Vokal + y → <b>played</b>.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>Lily … at the party last night.</i>',['danced','dance','dancing','dances'],'stummes -e → nur <b>-d</b>.',{lv:1,fr:true}),
+ mc('Welche Form passt im simple past? <i>Ty … the bags home yesterday.</i>',['carried','carries','carry','carrying'],'carry → carr<b>ied</b>.',{lv:2,fr:true}),
  ...RV.slice(0,16).map((v,i)=>gapw('Schreibe das simple past.',`${v} → {0}`,[[ed(v)]],RW(v),{lv:i<6?1:2,must:i===0})),
  gapw('Setze ins simple past.','Yesterday Ty {0} (watch) a film, and Lily {1} (visit) her gran. (watch · visit)',[['watched'],['visited']],'watch → watched · visit → visited.',{lv:1}),
  gapw('Setze ins simple past.','We {0} (stop) at the shop and {1} (buy) some water. Then we {2} (hurry) home.',[['stopped'],['bought'],['hurried']],'stop → stopped · buy → bought (unregelmäßig!) · hurry → hurried.',{lv:3}),
@@ -2383,9 +2383,9 @@ html:card('So gehst du vor','🔎','<ol><li><b>Signalwort suchen</b> (yesterday,
 ex:[
  seg('Regelmäßig oder unregelmäßig?',['regelmäßig','unregelmäßig'],[['watch → watched','regelmäßig'],['go → went','unregelmäßig'],['play → played','regelmäßig'],['take → took','unregelmäßig'],['study → studied','regelmäßig'],['buy → bought','unregelmäßig'],['quit → quit','unregelmäßig'],['stop → stopped','regelmäßig']],'regelmäßig = -ed · unregelmäßig = eigene Form.',{lv:1}),
  seg('Regelmäßig oder unregelmäßig?',['regelmäßig','unregelmäßig'],[['visit','regelmäßig'],['find','unregelmäßig'],['try','regelmäßig'],['win','unregelmäßig'],['dance','regelmäßig'],['hear','unregelmäßig'],['carry','regelmäßig'],['forget','unregelmäßig']],'visit / try / dance / carry → -ed · find / win / hear / forget → eigene Form.',{lv:2}),
- ...[['see','Yesterday Ty {0} a fox in the garden.'],['visit','Yesterday Lily {0} her gran.'],['break','Yesterday Josh {0} his phone.'],['plan','Last week we {0} a party.'],['know','Yesterday I {0} the answer.'],['study','Last night Ruby {0} for the test.'],['tell','Mr Eaton {0} us a story yesterday.'],['stay','We {0} at home last Sunday.']].map((x,i)=>{const v=x[0];const o=PAST[v]?[ed(v),v,v+'ed']:[ed(v),...badEd(v).slice(0,2)];return gap(`Wähle die richtige Form von „${v}“.`,x[1],[o.filter((q,j,a)=>a.indexOf(q)===j)],`${v} → <b>${ed(v)}</b>.`,{lv:2});}),
- mul('Welche Formen sind <b>richtig</b> geschrieben?',[['went',1],['goed',0],['took',1],['taked',0],['played',1],['plaied',0]],'went · took · played.',{lv:2}),
- mul('Welche Formen sind <b>richtig</b> geschrieben?',[['bought',1],['buyed',0],['studied',1],['studyed',0],['stopped',1],['stoped',0]],'bought · studied · stopped.',{lv:3}),
+ ...[['see','Yesterday Ty {0} a fox in the garden.'],['visit','Yesterday Lily {0} her gran.'],['break','Yesterday Josh {0} his phone.'],['plan','Last week we {0} a party.'],['know','Yesterday I {0} the answer.'],['study','Last night Ruby {0} for the test.'],['tell','Mr Eaton {0} us a story yesterday.'],['stay','We {0} at home last Sunday.']].map((x,i)=>{const v=x[0];const o=PAST[v]?[ed(v),v,v+'ed']:[ed(v),v,ing(v)];return gap(`Wähle die richtige Form von „${v}“.`,x[1],[o.filter((q,j,a)=>a.indexOf(q)===j)],`${v} → <b>${ed(v)}</b>.`,{lv:2});}),
+ mul('Welche Formen stehen im <b>simple past</b>?',[['went',1],['goes',0],['took',1],['taking',0],['played',1],['play',0]],'went · took · played.',{lv:2}),
+ mul('Welche Formen stehen im <b>simple past</b>?',[['bought',1],['buying',0],['studied',1],['studies',0],['stopped',1],['stop',0]],'bought · studied · stopped.',{lv:3}),
 ]},
 {id:'signal',kind:'Regel',icon:'🔔',title:'Signalwörter & Zeitangaben',sub:'yesterday · last week · two days ago · in 2019',lv:2,
 html:card('Diese Wörter zeigen das simple past','🔔',TQ([['yesterday, yesterday morning','gestern'],['last night / week / month / year / summer','letzte Nacht / Woche …'],['two days / an hour / a year ago','vor zwei Tagen / einer Stunde …'],['in 2019 · on Monday · at six o’clock (vergangen)','Jahreszahl, Wochentag, Uhrzeit in der Vergangenheit'],['when I was five','als ich fünf war']],['Englisch','Deutsch']))
@@ -2424,8 +2424,8 @@ html:attn(`<ul><li><s>I goed to school.</s> → ${F('I went to school.')}</li><l
 ex:[
  det('Finde den Fehler.','Last night I [goed|went] to the cinema.','go → went.',{lv:1,must:true}),
  det('Finde den Fehler.','Lily [taked|took] a photo.','take → took.',{lv:1}),
- det('Finde den Fehler.','He [studyed|studied] for the test.','study → studied.',{lv:1}),
- det('Finde den Fehler.','We [planed|planned] a party.','plan → planned.',{lv:2}),
+ det('Finde den Fehler.','He [studies|studied] for the test last night.','study → studied.',{lv:1}),
+ det('Finde den Fehler.','We [plan|planned] a party last week.','plan → planned.',{lv:2}),
  det('Finde den Fehler.','The bird [flied|flew] over the house.','fly → flew.',{lv:2}),
  det('Finde den Fehler.','Yesterday I [have seen|saw] a fox.','yesterday → simple past.',{lv:2}),
  det('Finde den Fehler.','My uncle [quitted|quit] his job.','quit – quit – quit.',{lv:3}),
@@ -2461,13 +2461,13 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
 'mem-i1':{type:'memory',ic:'📚',t:'Verben-Memory 1',n:6,sub:'Finde die Paare: Grundform ↔ simple past.',pairs:IRV.slice(0,24).filter(v=>v!==PAST[v]).map(v=>[v,PAST[v]])},
 'mem-i2':{type:'memory',ic:'📚',t:'Verben-Memory 2',n:6,sub:'Noch mehr Verben: Grundform ↔ simple past.',pairs:IRV.slice(24).filter(v=>v!==PAST[v]).map(v=>[v,PAST[v]])},
 'race-i':{type:'race',ic:'⚡',t:'Verben-Blitz',secs:60,sub:'Grundform → simple past. Wie viele schaffst du in 60 Sekunden?',q:'simple past von …',items:IRV.map(v=>({p:v,a:PAST[v],o:wrongIrr(v).slice(0,2),why:`${v} – ${PAST[v]}`,say:PAST[v]}))},
-'race-r':{type:'race',ic:'✏️',t:'-ed-Rennen: richtig geschrieben?',secs:60,sub:'Welche simple-past-Form ist richtig geschrieben?',q:'Grundform:',items:RVG.map(v=>({p:v,a:ed(v),o:badEd(v).slice(0,2),why:RW(v).replace(/<[^>]+>/g,''),say:ed(v)}))},
+'race-r':{type:'race',ic:'✏️',t:'-ed-Rennen',secs:60,sub:'Wähle die Form im simple past.',q:'Grundform:',items:RVG.map(v=>({p:v,a:ed(v),o:[v,s3(v)],why:RW(v).replace(/<[^>]+>/g,''),say:ed(v)}))},
 'race-ri':{type:'race',ic:'🔎',t:'Regelmäßig oder unregelmäßig?',secs:60,sub:'Hat das Verb im simple past -ed oder eine eigene Form?',q:'Wähle:',opts:['regelmäßig','unregelmäßig'],items:[...RV.slice(0,12).map(v=>({p:`${v} → ${ed(v)}`,a:'regelmäßig',why:'-ed'})),...IRV.slice(0,12).map(v=>({p:`${v} → ${PAST[v]}`,a:'unregelmäßig',why:'eigene Form'}))]},
 'chat-wk':{type:'chat',ic:'💬',t:'Chat: Wie war dein Wochenende?',partner:'Lily',sub:'Lily fragt dich nach dem Wochenende. Wähle immer die richtige Antwort oder Frage. Gezählt wird der <b>erste</b> Versuch.',steps:[
  {them:'Hi! What did you do on Saturday?',opts:['I went to the cinema.','I goed to the cinema.','I go to the cinema yesterday.'],why:'Saturday war vorbei → <b>went</b>.'},
  {them:'Cool! What did you see?'},
  {them:'And then?',opts:['We bought some popcorn and ate it in the film.','We buyed some popcorn and ate it in the film.','We bought some popcorn and eated it in the film.'],why:'buy → bought · eat → ate.'},
- {task:'Sag Lily, dass du Samstag deine Tante besucht hast.',opts:['I visited my aunt on Saturday.','I visitted my aunt on Saturday.','I visit my aunt on Saturday.'],why:'visit → visited (kein Verdoppeln).'},
+ {task:'Sag Lily, dass du Samstag deine Tante besucht hast.',opts:['I visited my aunt on Saturday.','I am visiting my aunt on Saturday.','I visit my aunt on Saturday.'],why:'Der Besuch ist vorbei. Du brauchst das simple past von visit, also visited.'},
  {them:'Nice! I stayed at home and watched TV.'},
  {task:'Sag Lily, dass du am Sonntag mit dem Fahrrad gefahren bist.',opts:['I rode my bike on Sunday.','I ridden my bike on Sunday.','I rided my bike on Sunday.'],why:'ride → rode.'},
  {them:'Wow! Did you take any photos?',opts:['Yes, I took lots of photos.','Yes, I taked lots of photos.','Yes, I did take lots of photo.'],why:'take → took.'}]}
@@ -3083,12 +3083,12 @@ ex:[
 html:card('Vier Schreibregeln','✏️',TQ([['normal','+ er / + est','cold – colder – the coldest · tall – taller – the tallest'],['endet auf -e','nur + r / + st','nice – nicer – the nicest · large – larger – the largest'],['kurzer Vokal + 1 Konsonant','Konsonant <b>verdoppeln</b>','big – bigger – the biggest · hot – hotter – the hottest · thin – thinner'],['Konsonant + y','y → <b>ier / iest</b>','happy – happier – the happiest · easy – easier – the easiest · funny – funnier']],['Regel','Was passiert?','Beispiele']))
  +tip('Die Regeln sind dieselben wie beim -ed und -ing: stummes e fällt weg · Konsonant verdoppeln · y → i.','💡'),
 ex:[
- seg('Welche Regel gilt?',['+ er','nur + r','verdoppeln','y → ier'],[['cold','+ er'],['nice','nur + r'],['big','verdoppeln'],['happy','y → ier'],['hot','verdoppeln'],['large','nur + r'],['easy','y → ier'],['tall','+ er']],'cold → colder · nice → nicer · big → bigger · happy → happier.',{lv:2}),
- mc('Welche Form ist richtig?',['bigger','biger','more big','biggerr'],'big → bi<b>gg</b>er.',{lv:1,fr:true,must:true}),
- mc('Welche Form ist richtig?',['happier','happyer','happier than','more happy'],'happy → happ<b>ier</b>.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['nicer','niceer','nicier','more nice'],'nice → nic<b>er</b> (nur r).',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['the hottest','the hotest','the most hot','the hottiest'],'hot → ho<b>tt</b>est.',{lv:2,fr:true}),
- mc('Welche Form ist richtig?',['easier','easyer','more easy','easiter'],'easy → eas<b>ier</b>.',{lv:2,fr:true}),
+ seg('Wie heißt der Vergleich auf Englisch?',[],[['kälter','colder','','',['colder','cold','the coldest','warmer']],['netter','nicer','','',['the nicest','nicer','nice','meaner']],['größer (big)','bigger','','',['big','the biggest','bigger','smaller']],['glücklicher','happier','','',['the happiest','happy','sadder','happier']],['heißer','hotter','','',['hot','the hottest','hotter','colder']],['größer (large)','larger','','',['large','larger','the largest','smaller']],['leichter (easy)','easier','','',['the easiest','easy','harder','easier']],['größer (tall)','taller','','',['taller','the tallest','tall','shorter']]],'Für den Vergleich von zwei Dingen brauchst du die erste Steigerung, etwa bigger oder easier.',{lv:2}),
+ mc('Was ist die 1. Steigerung von <b>big</b>?',['bigger','big','the biggest','as big as'],'big → bi<b>gg</b>er.',{lv:1,fr:true,must:true}),
+ mc('Was ist die 1. Steigerung von <b>happy</b>?',['happier','the happiest','happy','as happy as'],'happy → happ<b>ier</b>.',{lv:1,fr:true}),
+ mc('Was ist die 1. Steigerung von <b>nice</b>?',['nicer','nice','as nice as','the nicest'],'nice → nic<b>er</b> (nur r).',{lv:1,fr:true}),
+ mc('Was ist die 2. Steigerung von <b>hot</b>?',['the hottest','hot','hotter','as hot as'],'hot → ho<b>tt</b>est.',{lv:2,fr:true}),
+ mc('Was ist die 1. Steigerung von <b>easy</b>?',['easier','as easy as','the easiest','easy'],'easy → eas<b>ier</b>.',{lv:2,fr:true}),
  ...[...K('e').slice(0,3),...K('dbl').slice(0,5),...K('y').slice(0,6)].map((a,i)=>gapw('Schreibe die 1. und 2. Steigerung.',`${a} → {0} → {1}`,[[CMP[a][1]],[CMP[a][2],CMP[a][2].replace('the ','')]],W1(a),{lv:K('e').includes(a)||K('dbl').includes(a)?2:3})),
  gapw('Setze die richtige Form ein.','I was {0} (happy) as a child than I am now.',[['happier']],'happy → happier.',{lv:2}),
  gapw('Setze die richtige Form ein.','Today is {0} (hot) than yesterday, and the weather is {1} (nice) than last week.',[['hotter'],['nicer']],'hot → hotter · nice → nicer.',{lv:3}),
@@ -3163,8 +3163,8 @@ ex:[
  det('Finde den Fehler.','My new phone is [gooder|better] than my old phone.','good → better.',{lv:1}),
  det('Finde den Fehler.','Ruby is [tallest|the tallest] girl in the class.','the fehlt.',{lv:1}),
  det('Finde den Fehler.','Gold is [expensiver|more expensive] than silver.','lang → more.',{lv:2}),
- det('Finde den Fehler.','A lion is [biger|bigger] than a cat.','verdoppeln.',{lv:2}),
- det('Finde den Fehler.','I was [happyer|happier] as a child.','y → ier.',{lv:2}),
+ det('Finde den Fehler.','A lion is [big|bigger] than a cat.','Für den Vergleich mit than brauchst du bigger.',{lv:2}),
+ det('Finde den Fehler.','I was [happy|happier] as a child than I am now.','Than zeigt den Vergleich. Die erste Steigerung von happy ist happier.',{lv:2}),
  det('Finde den Fehler.','That was [the baddest|the worst] film of the year.','bad → worst.',{lv:2}),
  det('Finde den Fehler.','This is the [most easy|easiest] test of all.','easy → easiest.',{lv:3}),
  wr('Verbessere: <i>Mount Everest is the most highest mountain.</i>',B('Mount Everest is the highest mountain.'),'the highest.',{lv:2}),
@@ -3194,7 +3194,7 @@ window.TEST_EX=[
 window.TEST_EX.forEach(e=>{e.sec='Teil 7 · Steigerung der Adjektive';});
 H.setRun({grundregel:6,schreibung:7,'more-most':7,unregel:6,superlativ:7,mix:6,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
 window.WGAMES=Object.assign(window.WGAMES||{},{
-'race-st':{type:'race',ic:'⚔️',t:'Steigerungs-Duell',secs:60,sub:'Welche Form ist richtig geschrieben?',items:AD.flatMap((r,i)=>i%2?[{q:`<b>${r[0]}</b> · 1. Steigerung`,p:r[0]+' → ?',a:r[1],o:badC(r),why:W1(r[0]).replace(/<[^>]+>/g,''),say:r[1]}]:[{q:`<b>${r[0]}</b> · 2. Steigerung`,p:r[0]+' → ?',a:r[2],o:badS(r),why:W1(r[0]).replace(/<[^>]+>/g,''),say:r[2]}])},
+'race-st':{type:'race',ic:'⚔️',t:'Steigerungs-Duell',secs:60,sub:'Welche Steigerungsform ist gefragt?',items:AD.flatMap((r,i)=>i%2?[{q:`<b>${r[0]}</b> · 1. Steigerung`,p:r[0]+' → ?',a:r[1],o:badC(r),why:W1(r[0]).replace(/<[^>]+>/g,''),say:r[1]}]:[{q:`<b>${r[0]}</b> · 2. Steigerung`,p:r[0]+' → ?',a:r[2],o:badS(r),why:W1(r[0]).replace(/<[^>]+>/g,''),say:r[2]}])},
 'race-mo':{type:'race',ic:'🔎',t:'-er oder more?',secs:60,sub:'Wie wird das Adjektiv gesteigert?',q:'Wähle:',opts:['-er / -est','more / most','unregelmäßig'],items:AD.map(r=>({p:r[0],a:r[3]==='more'?'more / most':r[3]==='irr'?'unregelmäßig':'-er / -est',why:KN[r[3]]}))},
 'mem-st':{type:'memory',ic:'🃏',t:'Memory: Grundform ↔ 2. Steigerung',n:6,sub:'Finde die Paare: Grundform ↔ 2. Steigerung.',pairs:pickN(AD,20,5).map(r=>[r[0],r[2]])},
 'chat-rek':{type:'chat',ic:'💬',t:'Chat: Rekorde',partner:'Ava',sub:'Ava und du sprecht über Rekorde. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
@@ -3202,11 +3202,11 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
  {task:'Sag: Mount Everest ist der höchste Berg der Welt.',opts:['Mount Everest is the highest mountain in the world.','Mount Everest is highest mountain in the world.','Mount Everest is the most high mountain in the world.'],why:'the + highest.'},
  {them:'Right! And it’s much higher than Big Ben.'},
  {task:'Sag: Dein neues Handy ist besser als dein altes.',opts:['My new phone is better than my old phone.','My new phone is gooder than my old phone.','My new phone is more good than my old phone.'],why:'good → better.'},
- {them:'Nice! Is it more expensive than mine?',opts:['No, it’s cheaper than yours.','No, it’s more cheap than yours.','No, it’s cheapper than yours.'],why:'cheap → cheaper.'},
+ {them:'Nice! Is it more expensive than mine?',opts:['No, it’s cheaper than yours.','No, it’s more cheap than yours.','No, it’s cheap than yours.'],why:'cheap → cheaper.'},
  {them:'Great. Last question: who is the funniest boy in our class?',opts:['I think Josh is the funniest.','I think Josh is the most funny.','I think Josh is funniest.'],why:'funny → the funniest (y → ie).'}]}
 });
-function badC(r){const a=r[0];return [...new Set([a+'er',a.replace(/y$/,'')+'er',a+a.slice(-1)+'er','more '+a,a.replace(/e$/,'')+'er',a.replace(/y$/,'ier'),a.replace(/y$/,'yer')])].filter(x=>x!==r[1]).slice(0,2);}
-function badS(r){const a=r[0];return [...new Set(['the '+a+'est','the '+a+a.slice(-1)+'est','the most '+a,'the '+a.replace(/y$/,'')+'est','the '+a.replace(/e$/,'')+'est','the '+a.replace(/y$/,'iest')])].filter(x=>x!==r[2]).slice(0,2);}
+function badC(r){return [r[0],r[2]];}
+function badS(r){return [r[0],r[1]];}
 H.setIntro({
 _lesson:{t:'Steigerung der Adjektive',was:'Mit der <b>Steigerung</b> vergleichst du: <b>high – higher – the highest</b>.',warum:'In der Arbeit musst du Adjektive steigern, richtig schreiben und in Sätze einsetzen.',
  schritte:['kurz: -er / the -est','Schreibung: nice – nicer · big – bigger · happy – happier','lang: more / the most','unregelmäßig: good – better – the best · bad – worse – the worst'],

@@ -46,8 +46,8 @@ ex:[
  gapw('Setze das present progressive ein.','The girls {0} (sit) on the bus now.',[['are sitting','’re sitting']],'are + si<b>tt</b>ing.',{lv:1}),
  gapw('Setze das present progressive ein.','We {0} (have) lunch right now.',[['are having','’re having']],'are + hav<b>ing</b>.',{lv:2}),
  gapw('Setze das present progressive ein.','Sherlock {0} (lie) on the sofa.',[['is lying','’s lying']],'lie → l<b>ying</b>.',{lv:2}),
- seg('Wie schreibt man die -ing-Form?',[],[['swim','swimming','','',['swimming','swiming','swimeing']],['make','making','','',['making','makeing','makking']],['play','playing','','',['playing','plaing','playying']],['shop','shopping','','',['shopping','shoping','shopeing']],['take','taking','','',['taking','takeing','takking']]],'Doppeln nach kurzem Vokal · stummes -e weg · sonst nur -ing.',{lv:2}),
- mc('Welcher Satz ist richtig?',['Ty is taking photos.','Ty taking photos.','Ty is takeing photos.','Ty are taking photos.'],'is + <b>taking</b> (stummes -e fällt weg).',{lv:1,fr:true}),
+ seg('Welche Form passt im present progressive?',[],[['Ty is … in the lake.','swimming','','',['swimming','swim','swims']],['I am … lunch.','making','','',['making','make','made']],['They are … football.','playing','','',['playing','play','plays']],['We are … in London.','shopping','','',['shopping','shop','shopped']],['Lily is … a photo.','taking','','',['taking','takes','take']]],'Im present progressive folgt auf am, is oder are die -ing-Form.',{lv:2}),
+ mc('Welcher Satz ist richtig?',['Ty is taking photos.','Ty taking photos.','Ty is take photos.','Ty are taking photos.'],'is + <b>taking</b> (stummes -e fällt weg).',{lv:1,fr:true}),
  gapw('Verneine.','Lily {0} (not / sleep). She’s reading.',[['isn’t sleeping','is not sleeping','’s not sleeping']],'<b>isn’t</b> + sleeping.',{lv:2}),
  wr('Bilde eine Frage: <i>you / listen / to me</i>',B('Are you listening to me?'),'<b>Are</b> you listen<b>ing</b> …?',{lv:2}),
  wr('Bilde eine Frage: <i>what / Karam / do / now</i>',B('What is Karam doing now?','What’s Karam doing now?'),'What + <b>is</b> + Karam + do<b>ing</b>?',{lv:3}),
@@ -198,7 +198,7 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
  {p:'Listen! The girls ___.',a:'are singing',o:['sing','sings']},{p:'Lily ___ London.',a:'loves',o:['is loving','love']},{p:'Next week we ___ Gran.',a:'are going to visit',o:['visit','visited']},{p:'Last week we ___ Gran.',a:'visited',o:['visit','are visiting']},
  {p:'Karam ___ like fish.',a:'doesn’t',o:['don’t','isn’t']},{p:'___ you going to come?',a:'Are',o:['Do','Did']},{p:'___ you see the King?',a:'Did',o:['Were','Are']},{p:'___ Ruby like pizza?',a:'Does',o:['Do','Is']},
  {p:'It’s cloudy. It ___ rain.',a:'is going to',o:['is going','going to']},{p:'I ___ my homework at the moment.',a:'am doing',o:['do','did']},{p:'Two days ago it ___ a lot.',a:'rained',o:['rains','is raining']},{p:'Sherlock usually ___ on the sofa.',a:'sleeps',o:['is sleeping','sleep']},
- {p:'We ___ going to take the bus.',a:'aren’t',o:['don’t','doesn’t']},{p:'Look! He ___ a photo.',a:'is taking',o:['is takeing','takes']}]},
+ {p:'We ___ going to take the bus.',a:'aren’t',o:['don’t','doesn’t']},{p:'Look! He ___ a photo.',a:'is taking',o:['is take','takes']}]},
 'mem-signal':{type:'memory',ic:'🃏',t:'Memory: Signalwörter',n:6,sub:'Finde die Paare: Signalwort ↔ Deutsch.',pairs:[['yesterday','gestern'],['two days ago','vor zwei Tagen'],['last week','letzte Woche'],['every day','jeden Tag'],['usually','normalerweise'],['often','oft'],['never','nie'],['at the moment','im Moment'],['right now','genau jetzt'],['tomorrow','morgen'],['tonight','heute Abend'],['next year','nächstes Jahr'],['soon','bald'],['sometimes','manchmal']]}
 });
 H.setIntro({

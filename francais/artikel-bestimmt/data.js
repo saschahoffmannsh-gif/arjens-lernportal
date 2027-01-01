@@ -115,7 +115,7 @@ ex:[
  wr('Setze in den Plural: <b>l’élève</b>',['les élèves'],'les‿élèves – mit Liaison [lezelɛv].'),
  wr('Setze in den Plural: <b>le CD</b>',['les CD'],'les CD – ohne s!'),
  wr('Setze in den Plural: <b>la B.D.</b>',['les B.D.','les BD','les bédés','les bédé'],'les B.D. – ohne s!'),
- mc('Welcher Plural ist richtig?',['les élèves','les élève','le élèves','les élévés'],'les + élève + s = les élèves.',{fr:true,lv:2}),
+ mc('Welcher Plural ist richtig?',['les élèves','les élève','le élèves','des élève'],'les + élève + s = les élèves.',{fr:true,lv:2}),
  mc('Wie spricht man «les amis» aus?',['[lezami] – mit Liaison','[leami] – ohne Bindung','[lesami] – mit scharfem s','[lami] – wie l’ami'],'Vor Vokal bindet man: les‿amis [lezami].',{say:'les amis',lv:2}),
 ]},
 /* 4 */

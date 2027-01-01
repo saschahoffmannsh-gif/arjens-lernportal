@@ -1,7 +1,7 @@
 /* Lektion: present progressive – -ing, am/is/are, Fragen, Verneinung, Szene beschreiben (Klassenarbeit-Vorbereitung, Dez 2026) */
 const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
 const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
-const {tf,tap}=GX;const B=BX;const {badS3,badIng,s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
+const {tf,tap}=GX;const B=BX;const {s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
 const E=e=>`<span class="big-ic">${e}</span>`;
 window.LESSON={slug:'ws-progressive',title:'present progressive: Was passiert gerade?',kicker:'Klassenarbeit-Vorbereitung · Gegenwart',fr:'is smiling · are running · sitting · Is she …? · isn’t sleeping',icon:'🎬',color:'#0369a1',testN:8,
  intro:'Das <b>present progressive</b> sagt, was <b>gerade jetzt</b> passiert (<i>The cat is sleeping on a bench.</i>). Du übst <b>am / is / are + Verb-ing</b>, die <b>Schreibung</b> (smile → smiling, sit → sitting), <b>Fragen</b>, <b>Verneinung</b>, eine <b>Szene in Worten beschreiben</b> und den Unterschied zum <b>simple present</b>.'};
@@ -44,13 +44,13 @@ ex:[
 html:card('Vier Schreibregeln für -ing','✏️',TQ([['normal → + <b>ing</b>','play – playing · eat – eating · fly – flying · look – looking'],['stummes -e fällt weg','smile – smil<b>ing</b> · make – making · write – writing · drive – driving'],['kurzer Vokal + 1 Konsonant → <b>verdoppeln</b>','sit – si<b>tt</b>ing · run – ru<b>nn</b>ing · swim – swi<b>mm</b>ing · get – getting · stop – stopping'],['-ie → <b>-ying</b>','lie – lying · die – dying · tie – tying']],['Regel','Beispiele']))
  +tip('Aufpassen: <b>see → seeing</b> (ee bleibt!), <b>play → playing</b> (y bleibt!), <b>be → being</b>.','💡'),
 ex:[
- seg('Welche Regel gilt?',['+ ing','e fällt weg','verdoppeln','ie → ying'],[['play','+ ing'],['smile','e fällt weg'],['sit','verdoppeln'],['lie','ie → ying'],['make','e fällt weg'],['swim','verdoppeln'],['eat','+ ing'],['stop','verdoppeln']],'smile → smiling · sit → sitting · lie → lying · play → playing.',{lv:2}),
- mc('Welche Form ist richtig?',['smiling','smileing','smilling','smiing'],'stummes -e fällt weg: <b>smiling</b>.',{lv:1,fr:true,must:true}),
- mc('Welche Form ist richtig?',['sitting','siting','sitring','sitiing'],'sit: kurzer Vokal + t → <b>sitting</b>.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['running','runing','runming','runeing'],'run → ru<b>nn</b>ing.',{lv:1,fr:true}),
- mc('Welche Form ist richtig?',['lying','lieing','liing','lyeing'],'lie → <b>lying</b>.',{lv:2,fr:true}),
- mc('Welche Form ist richtig?',['writing','writeing','writting','wrighting'],'write → <b>writing</b> (e fällt weg).',{lv:2,fr:true}),
- mc('Welche Form ist richtig?',['seeing','seing','seeeing','seying'],'see → <b>seeing</b> (ee bleibt).',{lv:3,fr:true}),
+ seg('Ergänze das present progressive.',[],[['We are … chess.','playing','','',['playing','play','plays','played']],['Ty is … at Lily.','smiling','','',['smiled','smiling','smiles','smile']],['They are … outside.','sitting','','',['sit','sits','sitting','sat']],['The cat is … in the sun.','lying','','',['lies','lay','lie','lying']],['She is … a cake.','making','','',['make','making','made','makes']],['We are … in the lake.','swimming','','',['swam','swim','swimming','swims']],['I am … lunch.','eating','','',['eating','eats','eat','ate']],['The bus is … here.','stopping','','',['stop','stops','stopping','stopped']]],'Nach am, is oder are steht im present progressive die -ing-Form.',{lv:2}),
+ mc('Ergänze das present progressive. <i>Look! The baby is … at you.</i>',['smiling','smiles','smile','smiled'],'stummes -e fällt weg: <b>smiling</b>.',{lv:1,fr:true,must:true}),
+ mc('Ergänze das present progressive. <i>We are … on a bench.</i>',['sitting','sat','sits','sit'],'sit: kurzer Vokal + t → <b>sitting</b>.',{lv:1,fr:true}),
+ mc('Ergänze das present progressive. <i>They are … to the bus stop.</i>',['running','run','runs','ran'],'run → ru<b>nn</b>ing.',{lv:1,fr:true}),
+ mc('Ergänze das present progressive. <i>The dog is … on the sofa.</i>',['lying','lies','lie','lay'],'lie → <b>lying</b>.',{lv:2,fr:true}),
+ mc('Ergänze das present progressive. <i>I am … an email.</i>',['writing','write','wrote','writes'],'write → <b>writing</b> (e fällt weg).',{lv:2,fr:true}),
+ mc('Ergänze das present progressive. <i>We are … our friends tonight.</i>',['seeing','see','sees','saw'],'see → <b>seeing</b> (ee bleibt).',{lv:3,fr:true}),
  ...IV.slice(0,16).map((v,i)=>gapw('Schreibe die -ing-Form.',`${v} → {0}`,[[ing(v)]],IW(v),{lv:rule(v)==='n'?1:rule(v)==='ie'?3:2})),
  gapw('Setze die richtige -ing-Form ein.','The girl is {0} (smile) and {1} (look) at a picnic basket.',[['smiling'],['looking']],'smile → smiling · look → looking.',{lv:2}),
  gapw('Setze die richtige -ing-Form ein.','Ty is {0} (run) and his friends are {1} (swim) in the lake.',[['running'],['swimming']],'run → running · swim → swimming.',{lv:2}),
@@ -85,7 +85,7 @@ ex:[
  mc('Im Park gehen zwei Vögel: einer läuft, einer fliegt. Welcher Satz stimmt?',['One bird is walking and another bird is flying.','One bird are walking and another bird are flying.','One bird walks and another bird fly.','One bird is walking and another bird flying.'],'Jeder Satzteil braucht sein <b>is</b>.',{lv:2}),
  mc('Im Park geht ein Mann mit seinem Hund spazieren. Welcher Satz stimmt?',['A man is walking his dog.','A man is walks his dog.','A man walking his dog.','A man are walking his dog.'],'is + walking.',{lv:1}),
  mc('Hinter dem Mann fährt ein Auto sehr schnell auf der Straße. Welcher Satz stimmt?',['A car is driving very fast on the road behind him.','A car is drive very fast on the road behind him.','A car drives very fast on the road behind him now.','A car are driving very fast on the road behind him.'],'drive → driving.',{lv:2}),
- mc('Im Park lächelt ein Mädchen und schaut auf einen Picknickkorb. Welcher Satz stimmt?',['She is smiling and looking at a picnic basket.','She is smileing and looking at a picnic basket.','She smiling and looking at a picnic basket.','She are smiling and looking at a picnic basket.'],'smile → smiling.',{lv:2}),
+ mc('Im Park lächelt ein Mädchen und schaut auf einen Picknickkorb. Welcher Satz stimmt?',['She is smiling and looking at a picnic basket.','She is smile and looking at a picnic basket.','She smiling and looking at a picnic basket.','She are smiling and looking at a picnic basket.'],'smile → smiling.',{lv:2}),
  wr('Beschreibe: <i>Auf einer Bank schläft gerade eine Katze.</i> (cat, sleep, bench)',B('A cat is sleeping on a bench.','The cat is sleeping on a bench.','A cat is sleeping on the bench.','The cat is sleeping on the bench.'),'A cat <b>is sleeping</b> on a bench.',{lv:2,must:true}),
  wr('Beschreibe: <i>Ein Schmetterling fliegt gerade.</i> (butterfly, fly)',B('A butterfly is flying.','The butterfly is flying.'),'A butterfly <b>is flying</b>.',{lv:2}),
  wr('Beschreibe: <i>Ein Mann geht gerade mit seinem Hund spazieren.</i> (man, walk, dog)',B('A man is walking his dog.','The man is walking his dog.','A man is walking with his dog.','The man is walking with his dog.'),'A man <b>is walking</b> his dog.',{lv:2}),
@@ -116,13 +116,13 @@ ex:[seg('Schnell-Check',['am','is','are'],[['I …','am'],['she …','is'],['the
 html:attn(`<ul><li><s>The cat sleeping.</s> → ${F('The cat is sleeping.')}</li><li><s>She is smileing.</s> → ${F('She is smiling.')}</li><li><s>He is siting.</s> → ${F('He is sitting.')}</li><li><s>Does she sleeping?</s> → ${F('Is she sleeping?')}</li><li><s>They doesn’t playing.</s> → ${F('They aren’t playing.')}</li></ul>`,'Die häufigsten Fehler'),
 ex:[
  det('Finde den Fehler.','The cat [sleeping|is sleeping] on a bench.','is fehlt.',{lv:1,must:true}),
- det('Finde den Fehler.','The girl is [smileing|smiling].','e fällt weg.',{lv:1}),
- det('Finde den Fehler.','Ty is [siting|sitting] under a tree.','Konsonant verdoppeln.',{lv:2}),
+ det('Finde den Fehler.','The girl is [smiles|smiling].','Im present progressive brauchst du is und die -ing-Form.',{lv:1}),
+ det('Finde den Fehler.','Ty is [sit|sitting] under a tree.','Ty is sitting beschreibt, was Ty gerade macht.',{lv:2}),
  det('Finde den Fehler.','[Does|Is] the man walking his dog?','Frage mit <b>Is</b>.',{lv:2}),
  det('Finde den Fehler.','The birds [is|are] flying.','birds = are.',{lv:1}),
  det('Finde den Fehler.','My parents [doesn’t|aren’t] watching TV.','be + not.',{lv:2}),
  det('Finde den Fehler.','Is she smiling? – Yes, she [does|is].','Kurzantwort mit <b>be</b>.',{lv:2}),
- det('Finde den Fehler.','We are [runing|running] to the bus stop.','run → running.',{lv:2}),
+ det('Finde den Fehler.','We are [run|running] to the bus stop.','run → running.',{lv:2}),
  wr('Verbessere: <i>The man is drive a car.</i>',B('The man is driving a car.'),'is + driv<b>ing</b>.',{lv:2}),
  wr('Verbessere: <i>Are the girl swimming?</i>',B('Is the girl swimming?'),'the girl = she → <b>Is</b>.',{lv:2}),
 ]},
@@ -138,7 +138,7 @@ ex:[
 ];
 window.TEST_EX=[
  gapw('Ergänze (present progressive).','Look! The girl {0} (smile) and the cat {1} (sleep).',[['is smiling'],['is sleeping']],'is smiling · is sleeping',{ref:'regel-ing',tag:'is + -ing'}),
- mc('Welche -ing-Form ist richtig?',['sitting','siting','sitiing','sitt'],'sit → sitting',{ref:'schreibung',tag:'-ing Schreibung'}),
+ mc('Ergänze das present progressive. <i>Ty is … under a tree.</i>',['sitting','sit','sat','sits'],'sit → sitting',{ref:'schreibung',tag:'-ing Schreibung'}),
  gapw('Schreibe die -ing-Form.','swim → {0} · make → {1}',[['swimming'],['making']],'swimming · making',{ref:'schreibung',tag:'-ing Schreibung'}),
  wr('Mach eine Frage daraus: <i>The man is driving fast.</i>',B('Is the man driving fast?'),'Is + man + driving',{ref:'fragen',tag:'Frage'}),
  wr('Verneine: <i>The birds are sleeping.</i>',B('The birds aren’t sleeping.','The birds are not sleeping.'),'aren’t sleeping',{ref:'fragen',tag:'Verneinung'}),
@@ -151,7 +151,7 @@ window.TEST_EX.forEach(e=>{e.sec='Teil 2 · present progressive';});
 H.setRun({'regel-ing':6,schreibung:6,fragen:9,szene:6,unterschied:6,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
 const IVG=IV.filter(v=>v!=='have'&&v!=='see');
 window.WGAMES=Object.assign(window.WGAMES||{},{
-'race-ing':{type:'race',ic:'⚡',t:'-ing-Blitz: richtig geschrieben?',secs:60,sub:'Welche -ing-Form ist richtig geschrieben?',q:'Verb:',items:IVG.map(v=>({p:v,a:ing(v),o:badIng(v).slice(0,2),why:IW(v).replace(/<[^>]+>/g,''),say:ing(v)}))},
+'race-ing':{type:'race',ic:'⚡',t:'-ing-Blitz',secs:60,sub:'Welche Form brauchst du nach am, is oder are im present progressive?',q:'Verb:',items:IVG.map(v=>({p:v,a:ing(v),o:[v,s3(v)],why:IW(v).replace(/<[^>]+>/g,''),say:ing(v)}))},
 'race-be':{type:'race',ic:'🔤',t:'am – is – are',secs:60,sub:'Welche Form von be fehlt?',q:'Wähle:',opts:['am','is','are'],items:[['I','playing'],['the cat','sleeping'],['the birds','flying'],['we','running'],['my dad','driving'],['Lily and Ruby','talking'],['she','smiling'],['you','reading'],['the girl','looking'],['they','eating'],['it','raining'],['the boys','swimming']].map(r=>({p:`${cap(r[0])} … ${r[1]}`,a:bePr(r[0].replace('Lily and Ruby','they')),why:`${r[0]} → ${bePr(r[0].replace('Lily and Ruby','they'))}`}))},
 'mem-ing':{type:'memory',ic:'🃏',t:'Memory: Verb ↔ -ing-Form',n:6,sub:'Finde die Paare: Grundform ↔ -ing-Form.',pairs:IVG.map(v=>[v,ing(v)])},
 'chat-park':{type:'chat',ic:'💬',t:'Telefonat mit Lily',partner:'Lily',sub:'Lily ruft dich aus dem Park an und ihr sprecht über das, was gerade passiert. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
@@ -161,7 +161,7 @@ window.WGAMES=Object.assign(window.WGAMES||{},{
  {task:'Frag Lily, ob Ty Fußball spielt.',opts:['Is Ty playing football?','Does Ty playing football?','Is Ty plays football?'],why:'<b>Is</b> + Ty + playing.'},
  {them:'Yes, he is. And Karam is running after the ball.'},
  {task:'Frag Lily, ob die Sonne scheint.',opts:['Is the sun shining?','Does the sun shining?','Is the sun shine?'],why:'<b>Is</b> + the sun + shining.'},
- {them:'Yes, it is. Look – a man is walking his dog!',opts:['Is the dog running too?','Does the dog running too?','Is the dog runing too?'],why:'Is + the dog + running (run → running).'},
+ {them:'Yes, it is. Look – a man is walking his dog!',opts:['Is the dog running too?','Does the dog running too?','Is the dog run too?'],why:'Is + the dog + running (run → running).'},
  {them:'No, it isn’t. It’s sleeping!'},
  {them:'Are you doing your homework now?',opts:['No, I’m not. I’m talking to you.','No, I don’t. I’m talking to you.','No, I’m not. I talk to you.'],why:'Frage mit <b>Are you</b> → No, I’m not.'}]}
 });

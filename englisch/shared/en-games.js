@@ -110,7 +110,7 @@ function baukasten(G,el){const ws=pickWords(6);let i=0;
   const fill=[];const sl=$$('.bk-slot',el);
   const check=()=>{const got=fill.map(x=>pool[x][0]).join('');const want=pool.map(x=>x).sort((a,b)=>a[1]-b[1]).map(x=>x[0]).join('');
    $$('.bk-t',el).forEach(b=>b.disabled=true);$('.bk-undo',el).disabled=true;
-   if(got===want){$('.bk-line',el).classList.add('ok');hit(G,w);C.play(w.a);G.auto=null;setTimeout(step,1100);}
+   if(got===want||W.LPAnswers.match(got,[want],T.mode!=='w')>=0){$('.bk-line',el).classList.add('ok');hit(G,w);C.play(w.a);G.auto=null;setTimeout(step,1100);}
    else{$('.bk-line',el).classList.add('bad');miss(G,w);explain(G,w,(w.bpre?w.bpre+' ':'')+fill.map(x=>pool[x][0]).join(T.mode==='w'?' ':''),step);}};
   const put=b=>{if(b.disabled||b.classList.contains('used'))return;const x=+b.dataset.x;const s=sl[fill.length];if(!s)return;fill.push(x);s.textContent=pool[x][0];s.classList.add('on');b.classList.add('used');if(fill.length===sl.length)setTimeout(check,250);};
   $$('.bk-t',el).forEach(b=>b.onclick=()=>put(b));
@@ -148,7 +148,7 @@ function schreiben(G,el){const ws=pickWords(8);let i=0;
   const inp=$('.sw-in',el);setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},50);let done=false;
   $('.sw-tip',el).onclick=()=>{tips=Math.min(w.bt.length-1,tips+1);$('.sw-p',el).innerHTML=pat();};
   const go=()=>{if(done)return;const v=inp.value;if(!v.trim())return;done=true;inp.disabled=true;const r=C.judge(w,v);
-   if(r.ok){hit(G,w,tips>1?5:10);C.play(w.a);inp.classList.add('ok');const fb=$('.eg-fb',el);fb.innerHTML=r.exact?`<div class="sw-good">✓ Super! <b>${esc((w.bpre?w.bpre+' ':'')+w.bt)}</b></div>`:`<div class="sw-near">✓ Fast perfekt! Richtig geschrieben: <b>${esc((w.bpre?w.bpre+' ':'')+w.bt)}</b></div>`;G.auto=null;setTimeout(step,r.exact?1000:1900);}
+   if(r.ok){hit(G,w,tips>1?5:10);C.play(w.a);inp.classList.add('ok');const fb=$('.eg-fb',el);fb.innerHTML=r.exact?`<div class="sw-good">✓ Super! <b>${esc((w.bpre?w.bpre+' ':'')+w.bt)}</b></div>`:`<div class="sw-near">✓ Richtig! So schreibt man es: <b>${esc((w.bpre?w.bpre+' ':'')+w.bt)}</b></div>`;G.auto=null;setTimeout(step,r.exact?1000:1900);}
    else{inp.classList.add('bad');miss(G,w);explain(G,w,v,step);}};
   $('.sw-ok',el).onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
   G.auto=ok=>{inp.value=ok?(w.bpre?w.bpre+' ':'')+w.bt:'xqz';go();};};

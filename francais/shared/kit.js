@@ -105,7 +105,7 @@ function diagTok(a,b,prev,next){const out=[];const add=(t,m)=>out.push({t,m});
   else add(`«${a}» gehört zu <b>${EF[a]}</b>. Hier brauchst du die Form für <b>${EF[b]}</b>: <b>${b}</b>${EHINT[b]||''}.`,ETRE_M);
   return out;}
  if(DEACC(a)===DEACC(b)){const ch=[...b].filter((c,i)=>c!==a[i]&&/[éèêëàâçîïôûù]/.test(c));
-  add(`Fast richtig – nur der <b>Akzent</b> fehlt oder stimmt nicht: richtig ist <b>${hlDiff(a,b)}</b>. Der Akzent gehört fest zum Wort${ch.length?` (hier: ${[...new Set(ch)].join(', ')})`:''}.`,'Akzente gehören zum Wort – ohne Akzent zählt es in der Arbeit als Fehler.');return out;}
+  add(`Fast richtig – nur der <b>Akzent</b> fehlt oder stimmt nicht: richtig ist <b>${hlDiff(a,b)}</b>. Der Akzent gehört fest zum Wort${ch.length?` (hier: ${[...new Set(ch)].join(', ')})`:''}.`,'So merkst du dir die übliche Schreibweise.');return out;}
  if(/^appell(ons|ez|er)$/.test(DEACC(a))&&/^appel(ons|ez|er)$/.test(b)){add(`Bei <b>appeler</b> gibt es <b>ll</b> nur, wenn man die Endung <b>nicht hört</b> (j’appelle, tu appelles, il appelle, ils appellent). Bei <b>nous / vous</b> (-ons, -ez) und im Infinitiv <b>appeler</b> hört man die Endung → nur <b>ein l</b>: ${hlDiff(a,b)}.`,'Endung hörbar (-ons, -ez, -er) → ein l. Endung stumm (-e, -es, -ent) → ll.');return out;}
  if(/^appel(e|es|ent)$/.test(DEACC(a))&&/^appell(e|es|ent)$/.test(b)){add(`Hier ist die Endung <b>stumm</b> (-e, -es, -ent). Dann bekommt appeler <b>ll</b>: ${hlDiff(a,b)}.`,'Endung stumm (-e, -es, -ent) → ll. Endung hörbar (-ons, -ez) → ein l.');return out;}
  if(/^t[eé]l[eé]phones./.test(a)&&/^téléphon/.test(b)){add('Der <b>Stamm</b> ist: Infinitiv minus -er → téléphon|er → <b>téléphon-</b>. Daran hängst du nur die Endung (je téléphon<b>e</b>).','Stamm = Infinitiv minus -er.');return out;}
@@ -151,9 +151,18 @@ W.diagnose=diagnose;W.hlDiff=hlDiff;W.DN=DN;
 /* ---------- Satz-Bewertung „Zeile für Zeile“ (tolerant: Akzente, Groß/Klein, Satzzeichen egal) ---------- */
 const LSN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`´ʼ]/g,"'").replace(/[«»"“”„?!.,:;–—()\-]/g,' ').replace(/'\s+/g,"'").replace(/\s+/g,' ').trim();
 function lsScore(given,L){const max=L.max||2,g=LSN(given);const core=L.core||[];
- if(!g)return {pts:0,max,exact:false,hit:[],miss:core.map(c=>c[0]),tips:[]};
- if([].concat(L.sol).some(x=>LSN(x)===g))return {pts:max,max,exact:true,hit:core.map(c=>c[0]),miss:[],tips:[]};
- const hit=[],miss=[];core.forEach(([l,re])=>(re.test(g)?hit:miss).push(l));
+ if(!W.LPAnswers.clean(given))return {pts:0,max,exact:false,hit:[],miss:core.map(c=>c[0]),tips:[]};
+ const options=[].concat(L.sol).map(strip), idx=W.LPAnswers.match(given,options);
+ if(idx>=0)return {pts:max,max,exact:DN(given)===DN(options[idx]),hit:core.map(c=>c[0]),miss:[],tips:[]};
+ // Bei frei formulierten Sätzen auch einzelne, erkennbar gemeinte Kernwörter werten.
+ const vocabulary=[...new Set(options.flatMap(s=>W.LPAnswers.clean(s).split(' ')))];
+ const plain=W.LPAnswers.clean(given);
+ const corrected=plain.split(' ').map(w=>{
+   if(vocabulary.includes(w))return w;
+   const near=vocabulary.filter(t=>W.LPAnswers.sameWord(w,t));
+   return near.length===1?near[0]:w;
+ }).join(' ');
+ const hit=[],miss=[];core.forEach(([l,re])=>([g,plain,corrected].some(t=>re.test(t))?hit:miss).push(l));
  let pts=core.length?Math.floor(hit.length/core.length*max*2)/2:0;
  const tips=[];(L.errs||[]).forEach(([re,m])=>{if(re.test(g)&&!tips.includes(m))tips.push(m);});
  if(tips.length&&pts>=max)pts=max-.5;

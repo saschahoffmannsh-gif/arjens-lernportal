@@ -1,7 +1,7 @@
 /* Lektion: simple present – Fragen, Kurzantworten, Verneinung, 3. Person -s (Klassenarbeit-Vorbereitung, Dez 2026) */
 const {F,merk,attn,tip,hoer,card,spk,reveal}=H;
 const {mc,gap,gapw,ord,wr,mt,seg,det,mul}=X;
-const {tf,tap}=GX;const B=BX;const {badS3,s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
+const {tf,tap}=GX;const B=BX;const {s3,ing,ed,TQ,tapw,pickN,pron,is3,cap}=WS;
 const E=e=>`<span class="big-ic">${e}</span>`;
 window.LESSON={slug:'ws-present',title:'simple present: Fragen, Antworten, Verneinung',kicker:'Klassenarbeit-Vorbereitung · Gegenwart',fr:'Do you …? · Does he …? · I don’t · she doesn’t · he plays',icon:'🔁',color:'#0f766e',testN:8,
  intro:'Das <b>simple present</b> benutzt du für Dinge, die du <b>regelmäßig</b> tust oder die <b>immer</b> stimmen (<i>What time do you get up? – I get up at seven.</i>). Du übst das <b>-s bei he / she / it</b>, die <b>Verneinung</b> mit <b>don’t / doesn’t</b>, <b>Fragen</b> mit <b>Do / Does</b>, <b>Kurzantworten</b> und <b>Fragewörter</b>.'};
@@ -24,10 +24,10 @@ html:card('Wann brauchst du das -s?','🐍','<p>Im <b>simple present</b> bleibt 
  +card('So schreibst du das -s','✏️',TQ([['normal → <b>-s</b>','play – plays · stay – stays · buy – buys'],['s, sh, ch, x, o → <b>-es</b>','miss – misses · wash – washes · watch – watches · fix – fixes · go – goes · do – does'],['Konsonant + y → <b>-ies</b>','try – tries · study – studies · cry – cries · fly – flies'],['Vokal + y → nur <b>-s</b>','play – plays · enjoy – enjoys'],['Sonderfall','have – <b>has</b>']],['Regel','Beispiele']))
  +attn('Nur <b>ein</b> Verb bekommt das -s – nie zwei: <s>He doesn’t plays.</s> → '+F('He doesn’t play.')),
 ex:[
- mc('Welcher Satz ist richtig?',['Ty plays football on Saturdays.','Ty play football on Saturdays.','Ty plaies football on Saturdays.','Ty are playing football on Saturdays.'],'🐍 Ty = he → Verb + <b>-s</b>: plays.',{lv:1,fr:true,must:true}),
- mc('Welcher Satz ist richtig?',['My parents drive to work.','My parents drives to work.','My parents is driving to work.','My parents driveing to work.'],'my parents = they → <b>kein -s</b>.',{lv:1,fr:true}),
+ mc('Welcher Satz ist richtig?',['Ty plays football on Saturdays.','Ty play football on Saturdays.','Ty playing football on Saturdays.','Ty are playing football on Saturdays.'],'🐍 Ty = he → Verb + <b>-s</b>: plays.',{lv:1,fr:true,must:true}),
+ mc('Welcher Satz ist richtig?',['My parents drive to work.','My parents drives to work.','My parents is driving to work.','My parents driving to work.'],'my parents = they → <b>kein -s</b>.',{lv:1,fr:true}),
  ...VS.slice(0,16).map((v,i)=>gapw('Schreibe die Form für he / she / it (simple present).',`She … : ${v} → She {0}`,[[s3(v)]],S3WHY(v),{lv:i<6?1:2,must:i===0})),
- seg('Welche -s-Regel gilt?',['+ s','+ es','y → ies'],[['play','+ s'],['watch','+ es'],['try','y → ies'],['go','+ es'],['study','y → ies'],['stay','+ s'],['fix','+ es'],['buy','+ s']],'Konsonant + y → ies · s / sh / ch / x / o → es · sonst nur s.',{lv:2}),
+ seg('Ergänze das Verb im simple present.',[],[['He … football.','plays','','',['plays','play','playing']],['She … TV.','watches','','',['watch','watches','watching']],['He … hard.','tries','','',['trying','try','tries']],['She … to school.','goes','','',['go','goes','going']],['Lily … English.','studies','','',['studying','study','studies']],['He … at home.','stays','','',['stays','stay','staying']],['Ty … his bike.','fixes','','',['fixing','fixes','fix']],['She … bread.','buys','','',['buys','buying','buy']]],'Bei he, she, it oder einem einzelnen Namen braucht das Verb im simple present die Endung -s oder -es.',{lv:2}),
  gapw('Setze das Verb richtig ein.','Karam {0} (go) to school by bus, but his sisters {1} (walk).',[['goes'],['walk']],'Karam = he → goes · his sisters = they → walk.',{lv:2}),
  gapw('Setze das Verb richtig ein.','My mum {0} (have) a shower in the morning and my dad {1} (have) a bath in the evening.',[['has'],['has']],'have → <b>has</b> bei he / she / it.',{lv:2}),
  gapw('Setze das Verb richtig ein.','Lily {0} (study) English and she {1} (enjoy) it.',[['studies'],['enjoys']],'study → studies · enjoy (Vokal + y) → enjoys.',{lv:3}),
@@ -150,7 +150,7 @@ window.TEST_EX.forEach(e=>{e.sec='Teil 1 · simple present';});
 H.setRun({'regel-s':6,verneinung:6,fragen:9,fragewoerter:6,antworten:5,spiel:1,fehler:5,hoeren:3},{test:[0,3]});
 window.WGAMES=Object.assign(window.WGAMES||{},{
 'race-dodoes':{type:'race',ic:'❓',t:'Do-oder-Does-Blitz',secs:60,sub:'Wie fängt die Frage an?',q:'Wähle den Anfang:',opts:['Do','Does'],items:RQ.map(r=>({p:`… ${r[0]} ${r[1]} ${r[2]}?`,a:is3(r[0])?'Does':'Do',why:`${r[0]} = ${pron(r[0])} → ${is3(r[0])?'Does':'Do'}`}))},
-'race-s3':{type:'race',ic:'⚡',t:'-s-Blitz: Welche Form stimmt?',secs:60,sub:'Das Verb für he / she / it – richtig geschrieben?',items:VS.map(v=>({q:`<b>${v}</b> → He / she / it …`,p:v+' → ?',a:s3(v),o:badS3(v).slice(0,2),why:S3WHY(v).replace(/<[^>]+>/g,''),say:s3(v)}))},
+'race-s3':{type:'race',ic:'⚡',t:'-s-Blitz: Welche Form stimmt?',secs:60,sub:'Welche Form passt im simple present zu he, she oder it?',items:VS.map(v=>({q:`<b>${v}</b> → He / she / it …`,p:v+' → ?',a:s3(v),o:[v,ing(v)],why:S3WHY(v).replace(/<[^>]+>/g,''),say:s3(v)}))},
 'mem-s3':{type:'memory',ic:'🃏',t:'Memory: Grundform ↔ he / she / it',n:6,sub:'Finde die Paare: Grundform ↔ Form mit -s.',pairs:VS.map(v=>[v,s3(v)])},
 'chat-sam':{type:'chat',ic:'💬',t:'Chat-Interview mit Sam',partner:'Sam',sub:'Sam ist neu in deiner Klasse und fragt dich aus. Wähle immer die richtige Frage oder Antwort. Gezählt wird der <b>erste</b> Versuch.',steps:[
  {them:'Hi! I’m Sam. I’m new at this school.'},
