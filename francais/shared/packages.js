@@ -17,6 +17,8 @@
      status    optional 'erledigt' (sonst automatisch: Datum vorbei → erledigt)
      checkliste / lernplan  optional (nur Anzeige auf der Paketseite) */
 window.PACKAGES=[
+ {id:'ferien-grammatik',fach:'francais',typ:'klassenarbeit',titel:'Ferienwiederholung · Unités 1–3',
+  offen:'Zum Üben',teile:[],ferien:true,schwerpunkte:['Sich vorstellen','être & Pronomen','C’est / ce sont','Artikel & Mehrzahl','Familie & Schule','Besitz','-er-Verben']},
  {id:'wochenende-u1-3',fach:'francais',typ:'hausaufgabe',titel:'Wochenend-Training: Unité 1–3',datum:'2026-11-28',abgabe:'2026-11-30',
   schwerpunkte:['Sich vorstellen & Dialoge','être · il / elle / ils / elles · vous','c’est / ce sont','le, la, l’, les · Singular / Plural','mon / ma / mes · ton · son','Familie & Schule','Mini-Spiele'],
   teile:[{t:'Teil 1 · Samstag – Kennenlernen, être & Pronomen',lektionen:['kennenlernen','etre-pronoms','artikel-plural']},

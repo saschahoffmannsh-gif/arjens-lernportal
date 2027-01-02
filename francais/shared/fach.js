@@ -26,8 +26,30 @@ function card(p){const T=PK.TYP[p.typ];const d=PK.days(p),dn=PK.done(p),pg=PK.pr
  <span class="pk-stats"><span class="pk-stat">${pr?ring(pr.n?pr.last.pct:null,'',pr.n?'#c8102e':'#cbd5e1'):''}<span class="pk-sl"><b>${pl}</b>${pr&&pr.n?`<small>${pr.n>1?'zuletzt':'geschrieben'}: ${pr.last.pct} % · Note ${pr.last.grade}${pr.n>1?` · bestes: ${pr.best.pct} %`:''}</small>`:'<small>noch nicht geschrieben</small>'}</span></span>
  <span class="pk-stat">${ring(pg.pct,'',T.c)}<span class="pk-sl"><b>${pg.n} Lektion${pg.n===1?"":"en"}</b><small>${pg.done}/${pg.total} Kapitel ✓</small></span></span></span>
  <span class="pk-go">Öffnen ›</span></a>`;}
-function listPage(){const T=PK.TYP[PG.typ];const L=PK.sorted(PK.list(PG.fach,PG.typ));const up=L.filter(p=>!PK.done(p)),old=L.filter(PK.done);
+function ferienCard(p){
+ let log={};
+ try{log=JSON.parse(localStorage.getItem('fr_ferien_2027_v1')||'{}')||{};}catch(e){}
+ let n=0,days=0;
+ for(let d=0;d<9;d++){
+   let lessons=0;
+   for(let b=0;b<7;b++){
+     const marks=log[d+'-'+b];
+     if(Array.isArray(marks)&&marks.length===4&&marks.every(x=>x>0))lessons++;
+   }
+   if(lessons===7)days++;
+   n+=lessons;
+ }
+ return `<a class="pkcard tap" style="--c:#2456b8" href="../${p.id}/" data-pkg="${p.id}">
+   <span class="pk-top"><span class="pk-date"><b>9</b><small>Tage</small></span><span class="pk-tb"><span class="pk-t">${esc(p.titel)}</span>
+   <span class="pk-d">Pro Tag: 7 kurze Lektionen mit je 4 Aufgaben · 20–30 Min.</span></span></span>
+   <span class="pk-chips">${p.schwerpunkte.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</span>
+   <span class="pk-stats"><span class="pk-stat">${ring(Math.round(100*n/63),'','#05766b')}<span class="pk-sl"><b>${n} von 63 Lektionen</b><small>${days} von 9 Tagen geschafft</small></span></span>
+   <span class="pk-go">${n===63?'Noch einmal üben':n?'Weiterlernen':'Zur Wiederholung'} ›</span></span></a>`;
+}
+function listPage(){const T=PK.TYP[PG.typ];const L=PK.sorted(PK.list(PG.fach,PG.typ));const up=L.filter(p=>!p.ferien&&!PK.done(p)),old=L.filter(p=>!p.ferien&&PK.done(p));
+ const ferien=L.filter(p=>p.ferien);
  let h=`<section class="list-hero" style="--c:${T.c}"><span class="fh-ic">${T.ic}</span><div><div class="ov-k">${FACH.n}</div><h1>${T.t}</h1></div></section>`;
+ if(ferien.length)h+='<div class="section-title"><div class="bar"></div><h2>Zum Üben</h2></div><div class="pklist">'+ferien.map(ferienCard).join('')+'</div>';
  if(!L.length){h+=`<div class="pk-empty"><div class="pe-art">${T.ic}</div><h2>Noch keine ${T.t}</h2><p>${PG.typ==='hausaufgabe'?'Hier erscheinen Übungen zu Hausaufgaben, bei denen etwas noch nicht sitzt – jeweils mit Mini-Probearbeit.':'Hier erscheinen die Lernpakete für die nächsten Klassenarbeiten – mit Lektionen, Probe-Klassenarbeit und Lernplan.'}</p>
   <ul class="pe-how"><li><span>📚</span>Lektionen mit Erklärungen und Übungen</li><li><span>🧪</span>${PG.typ==='hausaufgabe'?'Mini-Probearbeit (ca. 10 Aufgaben) mit Prozent und Note':'Probe-Klassenarbeit mit Punkten und Note'}</li><li><span>📊</span>Fortschritt und Bericht für Eltern</li></ul></div>`;}
  if(up.length)h+=`<div class="section-title"><div class="bar"></div><h2>${PG.typ==='klassenarbeit'?'Kommend':'Aktuell'}</h2></div><div class="pklist">${up.map(card).join('')}</div>`;
@@ -35,5 +57,6 @@ function listPage(){const T=PK.TYP[PG.typ];const L=PK.sorted(PK.list(PG.fach,PG.
  $('#main').innerHTML=h;}
 W.PKCARD=card;if(PG.cardOnly)return; // Englisch-Liste nutzt nur den Karten-Baustein
 const render=()=>{if(PG.mode==='fach')fachPage();else listPage();};
+if(PG.typ==='klassenarbeit')W.addEventListener('pageshow',e=>{if(e.persisted)render();});
 render();if(W.SYNC)W.SYNC.on(render);else if(W.TR&&W.TR.sync)W.TR.sync().then(n=>{if(n)render();});
 })();
