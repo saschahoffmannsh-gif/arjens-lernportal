@@ -24,7 +24,7 @@ Frage einen Mitschüler in einem kurzen Satz mit „tu“.|Bist du neu? (Du frag
 
 Du sprichst über eine Freundin. Was fehlt?|Ma copine ___ Inès.|s’appelle|Die Freundin ist hier „sie“. Deshalb heißt es elle s’appelle.|m’appelle;t’appelles
 Frage, wie der Bruder deines Freundes heißt.|Comment ___ ton frère ?|s’appelle|Auch wenn ton frère hinten steht, ist er die Person, um die es geht: il s’appelle.
-Frag ein Kind mit „comment“ nach seinem Namen. Du sagst „du“.|Wie heißt du?|Comment tu t’appelles ?;Tu t’appelles comment ?;Comment t’appelles-tu ?|Tu und t’ gehören zusammen. Comment kann vorne oder hinten stehen.
+Frag ein Kind mit „comment“ nach seinem Namen. Du sagst „du“.|Wie heißt du?|Comment tu t’appelles ?;Tu t’appelles comment ?;Comment t’appelles-tu ?;Comment est-ce que tu t’appelles ?|Tu und t’ gehören zusammen. Comment kann vorne oder hinten stehen.
 Antworte in einem ganzen Satz mit „je“.|Wie heißt du? Du bist Noé.|Je m’appelle Noé.;Moi, je m’appelle Noé.|Du antwortest über dich. Aus tu t’appelles wird je m’appelle.
 
 Du sagst, in welche Klasse ihr geht.|Nous sommes ___ sixième D.|en|Vor sixième steht hier en. De steht bei der Herkunft.|de;dans la
@@ -49,7 +49,7 @@ Schreibe mit „elle“ und „dans“. Wort: cour.|Sie ist auf dem Schulhof. (e
 
 Dein Freund zeigt ein Gruppenfoto. Wähle die Frage zu mehreren Personen.|___ les élèves de la sixième A ?|Ce sont|Vor der Mehrzahl les élèves stellst du die Gruppe in der Schriftsprache mit ce sont vor.|C’est;Il est
 Ihr antwortet zu zweit. Ergänze „wir sind“.|Oui, ___ en sixième A.|nous sommes;on est|Für „wir“ nimmst du nous sommes. Beim Sprechen hörst du auch on est.
-Frage eine Lehrerin mit „comment“ und „vous“ nach ihrem Namen.|Wie heißen Sie?|Comment vous appelez-vous ?;Vous vous appelez comment ?;Comment vous vous appelez ?|Ein vous bedeutet „Sie“, das andere gehört zu „sich nennen“. Bei der Umstellung steht eines hinter dem Verb.
+Frage eine Lehrerin mit „comment“ und „vous“ nach ihrem Namen.|Wie heißen Sie?|Comment vous appelez-vous ?;Vous vous appelez comment ?;Comment vous vous appelez ?;Comment est-ce que vous vous appelez ?|Ein vous bedeutet „Sie“, das andere gehört zu „sich nennen“. Bei der Umstellung steht eines hinter dem Verb.
 Stelle deinen Freund mit „il“ vor. Verwende s’appeler.|Er heißt Lucas.|Il s’appelle Lucas.|Du sprichst über ihn und nicht mit ihm. Darum heißt es il s’appelle.
 
 Du sprichst eine neue Schülerin an.|Salut, Zoé ! Tu es ___ ?|nouvelle|Du redest mit Zoé. Die Form richtet sich nach ihr, nicht nach dir.|nouveau;nouvelles
@@ -107,7 +107,7 @@ Stelle deine Großeltern vor. Ergänze „Das sind“.|___ mes grands-parents.|C
 Forme in die Mehrzahl um. Es bleiben Freundinnen.|C’est l’amie de Flore.|Ce sont les amies de Flore.|L’amie wird les amies. Das e bleibt, dann kommt das s dazu.
 
 Du zeigst, wer gerade ankommt. Es sind mehrere.|___ les surveillantes.|Ce sont|Das Nomen steht in der Mehrzahl. Stelle die Gruppe mit ce sont vor.|C’est;Il est
-Jetzt beschreibst du dieselben Aufseherinnen. Ergänze „Sie sind“.|___ dans la cour.|Elles sont|Die Gruppe besteht nur aus Frauen. Daher brauchst du elles sont.
+Du beschreibst zwei Aufseherinnen. Ergänze „Sie sind“.|___ dans la cour.|Elles sont|Die Gruppe besteht nur aus Frauen. Daher brauchst du elles sont.
 Du zeigst auf einen Freund. Ergänze „Das ist“.|___ l’ami de Paul.|C’est|L’ami ist eine Person. Darum steht hier c’est.
 Forme in die Einzahl um. Es bleibt ein männlicher Freund.|Ce sont les amis de Léo.|C’est l’ami de Léo.|L’ statt les vor ami, kein Mehrzahl-s und c’est statt ce sont.
 
@@ -132,7 +132,7 @@ Du zeigst auf ein Foto. Ergänze „Das ist“.|___ la photo de mes parents.|C�
 Setze den Satz in die Einzahl. Gemeint ist ein Lehrer.|Ce sont les professeurs de français.|C’est le professeur de français.|Eine Person: c’est. In der männlichen Form wird les professeurs zu le professeur.
 
 Du zeigst auf ein Familienfoto. Ergänze „Das sind“.|___ les cousins de Léo.|Ce sont|Nicht Léo wird vorgestellt, sondern seine Cousins. Deshalb steht hier die Mehrzahl.|C’est;Il est
-Die beiden sind in Paris. Ergänze „Sie sind“.|___ à Paris.|Ils sont|Du beschreibst die beiden, einen Jungen und ein Mädchen. Also ils sont.
+Ein Junge und ein Mädchen sind in Paris. Ergänze „Sie sind“.|___ à Paris.|Ils sont|Du beschreibst die beiden, einen Jungen und ein Mädchen. Also ils sont.
 Du stellst genau eine Person vor. Ergänze „Das ist“.|___ la sœur de mes amis.|C’est|Mes amis ist Mehrzahl, aber vorgestellt wird nur eine Person: la sœur.
 Verbessere den Satz. Es sind mehrere Freundinnen gemeint.|C’est les amies de Jade.|Ce sont les amies de Jade.|Im Gespräch hörst du auch c’est les … In der schriftlichen Übung steht vor der Mehrzahl ce sont.
 `);
